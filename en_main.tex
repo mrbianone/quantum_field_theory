@@ -1,0 +1,2763 @@
+\documentclass[openany]{book}
+\input{config.tex}
+\begin{document}
+\chapter{Relativistic Quantum Mechanics}
+\section{Quantum Mechanics}
+Here, we present the fundamental principles of quantum mechanics:
+\begin{enumerate}
+  \item Physical states are represented by state vectors in a Hilbert space. A Hilbert space is a linear complex vector space; for any pair of vectors $\phi, \psi$, there exists a mapping.
+That is, $(\phi,\psi) \to \mathbb{C}$, satisfying
+    \begin{align}
+      &(\phi,\psi) = (\psi,\phi)^*\\
+      &(\phi,\xi_1\psi_1 + \xi_2 \psi_2) = \xi_1(\phi,\psi_1) + \xi_2(\phi,\psi_2)\\
+      &(\eta_1\phi_1 + \eta_2\phi_2,\psi) = \eta_1^*(\phi_1,\psi) + \eta_2^*(\phi_2,\psi)
+    .\end{align}
+    and $(\psi,\psi) \ge 0$, with $(\psi,\psi) = 0 \Rightarrow \psi = 0$.
+  \item Observables are represented by Hermitian operators. If $\psi$ is an eigenvector of the operator, then
+    \begin{equation}
+      A \psi = \alpha \psi
+    .\end{equation}
+  \item For mutually orthogonal states, the square of the norm represents the probability of being in a certain state.
+\end{enumerate}
+\section{Symmetry}
+\label{sec:Symmetry}
+A symmetry transformation corresponds to the same physical process viewed from different perspectives. That is, for the same state, we can have different bases, but the probability of the same state appearing in equivalent bases is the same. This requires that transformations on the Hilbert space can only be linear and unitary
+\begin{align}
+ & U(\xi\phi + \eta \psi) = \xi U \phi + \eta U \psi\\
+ & (U\phi,U\psi) = (\phi,\psi)
+.\end{align}
+or anti-linear and anti-unitary:
+\begin{align}
+ & U(\xi\phi + \eta \psi) = \xi^* U \phi + \eta^* U \psi\\
+   &(U\phi,U\psi) = (\phi,\psi)^*
+.\end{align}
+For a detailed proof, see Appendix A of Chapter 2 in Weinberg's "The Quantum Theory of Fields". The key point is how the transformation acts on superposition states.
+
+For a linear operator A, its adjoint operator is defined as
+\begin{equation}
+  (\phi,A^\dagger\psi) \equiv(A\phi,\psi) = (\psi,A\phi)^*
+.\end{equation}
+For an anti-linear operator, we cannot use the same definition. If we used the same definition, then for $\phi$, the left side is anti-linear with respect to $\phi$, while on the right side, the two anti-linearities cancel out, resulting in linearity, which is inconsistent. Therefore, we need to define the adjoint of an anti-linear operator A as
+\begin{equation}
+  (\phi,A^\dagger\psi) \equiv (A\phi,\psi)^* = (\psi,A\phi)
+.\end{equation}
+Under this definition, the condition for being unitary or anti-unitary takes the following form:
+\begin{equation}
+  U^\dagger = U^{-1}
+.\end{equation}
+The unitary form may be familiar. Here we look at the anti-unitary condition:
+\begin{equation}
+\begin{aligned}
+ & (\phi,\psi)^* = (U\phi,U\psi) = (U^\dagger U\phi,\psi)^*\\
+  \Rightarrow & U^\dagger U = I\\
+  \Rightarrow &U ^\dagger = U^{-1}
+.\end{aligned}
+\end{equation}
+In Weinberg's book on quantum field theory, "rays" are mentioned. My understanding is that this represents an absolute physical state, meaning that there can be different state vectors in Hilbert spaces with different bases, but they all represent the same physical state. If $T_1$ is a transformation with the effect $\mathscr{R}_n \to  \mathscr{R}_n'$, and $T_2$ is another transformation such that the ray $\mathscr{R}_n' \to \mathscr{R}''_n$. We can call the transformation $\mathscr{R}_n \to  \mathscr{R}_n''$ as $T_2 T_1$.
+
+When studying problems, we need to use mathematical language. $U(T)$ can be understood as the representation of $T$ in Hilbert space. The fundamental principle for state vectors is that their squared modulus remains invariant. We naturally require
+\begin{equation}
+  U(T_2) U(T_1) \psi_n = e^{i\phi_n(T_2,T_1)}U(T_2T_1) \psi_n
+.\end{equation}
+Importantly, the phase should be brought by the transformation and be independent of the state vector. We can provide a proof: consider independent vectors $ \psi_{A}, \psi_{B} $, we have
+ \begin{equation}
+\begin{aligned}
+e^{i \phi_{A B}} U\left(T_{2} T_{1}\right)\left(\psi_{A}+\psi_{B}\right) & =U\left(T_{2}\right) U\left(T_{1}\right)\left(\psi_{A}+\psi_{B}\right) \\
+& =U\left(T_{2}\right) U\left(T_{1}\right) \psi_{A}+U\left(T_{2}\right) U\left(T_{1}\right) \psi_{B} \\
+& =e^{i \phi_{A}} U\left(T_{2} T_{1}\right) \psi_{A}+e^{i \phi_{B}} U\left(T_{2} T_{1}\right) \psi_{B}
+\end{aligned}
+\end{equation}
+Multiplying both sides of the equation by $U\left(T_{2} T_{1}\right)^{-1}$, note that whether U is linear or anti-linear will affect whether a negative sign appears when factoring out the phase. We represent this uniformly here:
+\begin{equation}
+  e^{ \pm i\phi_{A B}}\left(\psi_{A}+\psi_{B}\right)=e^{ \pm i\phi_{A}} \psi_{A}+e^{ \pm i \phi_{B}} \psi_{B}
+.\end{equation}
+We can get $\phi_{A B}=\phi_{A}=\phi_{B} $, which shows that the phase is independent of the state vector.
+More important in physics are connected Lie groups, detailed in another note. The main idea is that the group depends on a continuously varying parameter. The multiplication rule generally satisfies
+\begin{equation}
+  T(\bar{\theta}) T(\theta)=T(f(\bar{\theta}, \theta))
+.\end{equation}
+We generally set $T(0)$ as the identity element, which imposes certain requirements on the function $f$. We have
+\begin{equation}
+  f(\bar{\theta}, 0)=f(0, \theta)=\theta
+.\end{equation}
+For more complex cases, the group may depend on more than one continuous parameter. We add indices here to indicate this. For a Lie group, we can write
+\begin{equation}
+  U(T(\theta))=1+i \theta^{a} t_{a}-\frac{1}{2} \theta^{b} \theta^{c} t_{b} t_{c}+\cdots
+.\end{equation}
+In addition
+\begin{equation}
+  f^{a}(\bar{\theta}, \theta)=\bar{\theta}^{a}+\theta^{a}+f^{a}{ }_{b c} \bar{\theta}^{b} \theta^{c}+\cdots
+.\end{equation}
+Thus we have
+\begin{equation}
+\begin{aligned}
+& {\left[1+i \bar{\theta}^{a} t_{a}-\frac{1}{2} \bar{\theta}^{b} \bar{\theta}^{c} t_{b} t_{c}+\cdots\right] \times\left[1+i \theta^{a} t_{a}-\frac{1}{2} \theta^{b} \theta^{c} t_{b} t_{c}+\cdots\right] } \\
+= & 1+i\left(\bar{\theta}^{a}+\theta^{a}+f^{a}{ }_{b c} \bar{\theta}^{b} \theta^{c}+\cdots\right) t_{a} \\
+& -\frac{1}{2}\left(\bar{\theta}^{b}+\theta^{b}+\cdots\right)\left(\bar{\theta}^{c}+\theta^{c}+\cdots\right) t_{b} t_{c}+\cdots
+\end{aligned}
+\end{equation}
+We finally obtain a relation
+\begin{equation}
+\left[t_{b}, t_{c}\right]=i f^{a}{ }_{b c} t_{a}
+.\end{equation}
+This is the commutation relation of the Lie algebra.
+\section{Quantum Lorentz Transformation - Poincaré Algebra}
+This content is quite familiar, so I won't type it out here. If you want to see it, you can refer to the original book. Prof. Yu's book is also fine.
+\section{Single-Particle States}
+We consider a state vector $\psi$ that satisfies
+\begin{equation}
+  P^{\mu} \psi_{p, \sigma}=p^{\mu} \psi_{p, \sigma}
+.\end{equation}
+Considering only translations, the state $\psi_{p, \sigma} $ satisfies:
+\begin{equation}
+  U(1, a) \psi_{p, \sigma}=e^{-i p \cdot a} \psi_{p, \sigma}
+.\end{equation}
+Next, we observe the homogeneous Lorentz transformation
+\begin{equation}
+  \label{eq:1-24}
+  P^{\mu} U(\Lambda) \psi_{p, \sigma}=U(\Lambda) U^{-1}(\Lambda) P^{\mu} U(\Lambda) \psi_{p, \sigma}=U(\Lambda)\left(\left(\Lambda^{-1}\right)_{\rho}{ }^{\mu} P^{\rho}\right) \psi_{p, \sigma}=\Lambda_{\rho}^{\mu} p^{\rho} U(\Lambda) \psi_{p, \sigma} 
+.\end{equation}
+The meaning of this equation is that the eigenvalue of $U(\Lambda) \psi_{p, \sigma}$ is $\Lambda p$. That is,
+\begin{equation}
+  U(\Lambda) \psi_{p, \sigma}=\sum_{\sigma^{\prime}} C_{\sigma^{\prime} \sigma}(\Lambda, p) \psi_{\Lambda p, \sigma^{\prime}}
+.\end{equation}
+Next, we obtain the structure of the coefficients $ C_{\sigma^{\prime} \sigma}(\Lambda, p) $ under the irreducible representations of the inhomogeneous Lorentz group. We consider proper orthochronous Lorentz transformations. For each value of $p^{2} $, and for each sign of $p^{0}$ (for $p^{2} \leq 0 $), we choose a "standard" four-vector, denoted as $ k^{\mu}$. Then $ p^{\mu} $ can be expressed as
+\begin{equation}
+  p^{\mu}=L_{\nu}^{\mu}(p) k^{\nu} 
+.\end{equation}
+At this point, we can define the state with momentum $ p$, $ \psi_{p, \sigma}$, as
+\begin{equation}
+  \label{eq:1-27}
+  \psi_{p, \sigma} \equiv N(p) U(L(p)) \psi_{k, \sigma} 
+.\end{equation}
+$ N(p)$ is a numerical normalization factor. We can apply an arbitrary homogeneous Lorentz transformation, which gives
+\begin{equation}
+  \label{eq:1-28}
+\begin{aligned}
+U(\Lambda) \psi_{p, \sigma} & =N(p) U(\Lambda L(p)) \psi_{k, \sigma} \\
+& =N(p) U(L(\Lambda p)) U\left(L^{-1}(\Lambda p) \Lambda L(p)\right) \psi_{k, \sigma}
+\end{aligned}
+.\end{equation}
+Using \ref{eq:1-24}, we can see that after the action of $  L^{-1}(\Lambda p) \Lambda L(p) $, the change in $ k $ is $  k \rightarrow p \rightarrow \Lambda p \rightarrow k $ . There exists a Lorentz subgroup that leaves $ k^{\mu}$ invariant, which we denote by the elements $ W^{\mu}{ }_{\nu}$:
+\begin{equation}
+  W_{\nu}^{\mu} k^{\nu}=k^{\mu}
+.\end{equation}
+This subgroup is called the little group. Then we have
+\begin{equation}
+  \label{eq:1-30}
+  U(W) \psi_{k, \sigma}=\sum_{\sigma^{\prime}} D_{\sigma^{\prime} \sigma}(W) \psi_{k, \sigma^{\prime}}
+.\end{equation}
+The coefficients $  D_{\sigma^{\prime} \sigma} $ can be seen as a representation of this group; and for any elements $  \bar{W}, W $, we have
+\begin{equation}
+\begin{aligned}
+\sum_{\sigma^{\prime}} D_{\sigma^{\prime} \sigma}(\bar{W} W) \psi_{k, \sigma^{\prime}} & =U(\bar{W} W) \psi_{k, \sigma}=U(\bar{W}) U(W) \psi_{k, \sigma} \\
+& =U(\bar{W}) \sum_{\sigma^{\prime \prime}} D_{\sigma^{\prime \prime} \sigma}(W) \psi_{k, \sigma^{\prime \prime}}=\sum_{\sigma^{\prime}, \sigma^{\prime \prime}} D_{\sigma^{\prime \prime} \sigma}(W) D_{\sigma^{\prime} \sigma^{\prime \prime}}(\bar{W}) \psi_{k, \sigma^{\prime}}
+\end{aligned}
+.\end{equation}
+We have no requirements on the states, so
+\begin{equation}
+  D_{\sigma^{\prime} \sigma}(\bar{W} W)=\sum_{\sigma^{\prime \prime}} D_{\sigma^{\prime} \sigma^{\prime \prime}}(\bar{W}) D_{\sigma^{\prime \prime} \sigma}(W)
+.\end{equation}
+We can restate \ref{eq:1-28} as
+\begin{equation}
+  \label{eq:1-33}
+\begin{aligned}
+U(\Lambda) \psi_{p, \sigma} & =N(p) U(L(\Lambda p)) U(W) \psi_{k, \sigma}=N(p) \sum_{\sigma^{\prime}} D_{\sigma^{\prime} \sigma}(W) U(L(\Lambda p)) \psi_{k, \sigma^{\prime}} \\
+& =\frac{N(p)}{N(\Lambda p)} \sum_{\sigma^{\prime}} D_{\sigma^{\prime} \sigma}(W) \psi_{\Lambda p, \sigma^{\prime}}
+\end{aligned}
+.\end{equation}
+We have transformed the problem from finding $  D_{\sigma^{\prime} \sigma} $ to finding the coefficients $  C_{\sigma^{\prime} \sigma} $.
+Here we insert a digression to discuss the orthonormalization of some states. We can choose the states with standard momentum $  k^{\mu} $ to be orthogonal, in the sense that
+\begin{equation}
+  \left(\psi_{k^{\prime}, \sigma^{\prime}}, \psi_{k, \sigma}\right)=\delta^{3}\left(k^{\prime}-k\right) \delta_{\sigma^{\prime} \sigma}
+.\end{equation}
+Let's look at the scalar product
+\begin{equation}
+  \left(\psi_{p^{\prime}, \sigma^{\prime}}, \psi_{p, \sigma}\right)= N^*(p)(U^{-1}(L(p))\psi_{p',\sigma'},\psi_{k,\sigma})\\
+.\end{equation}
+where
+\begin{equation}
+  U(L^{-1}(p)) \psi_{p',\sigma'} = \frac{N(p')}{N(L^{-1}(p)p')} \sum_{\sigma''} D_{\sigma'' \sigma'}(W(L^{-1}(p),p')) \psi_{ L^{-1}(p)p',\sigma''} 
+.\end{equation}
+Let $k'\equiv L^{-1}(p)p'$, then we have
+\begin{equation}
+\begin{aligned}
+  \left(\psi_{p^{\prime}, \sigma^{\prime}}, \psi_{p, \sigma}\right) &= \frac{N^*(p)N(p')}{N(L^{-1}(p)p')} \sum_{\sigma''} D^*_{\sigma'' \sigma'}(W(L^{-1}(p),p'))(\psi_{k',\sigma''},\psi_{k,\sigma})\\
+                                                     & = \frac{N^*(p)N(p')}{N(L^{-1}(p)p')} \sum_{\sigma''} D^*_{\sigma'' \sigma'}(W(L^{-1}(p),p'))\delta_{\sigma'' \sigma}\delta^3(k'-k)\\
+                                                                    & = \frac{N^*(p)N(p')}{N(L^{-1}(p)p')} D^*_{\sigma \sigma'}(W(L^{-1}(p),p'))\delta^3(k'-k)
+.\end{aligned}
+\end{equation}
+In particular, when $p' = p$
+ \begin{equation}
+   (\psi_{p,\sigma'},\psi_{p,\sigma}) = |N(p)|^2 \delta_{\sigma \sigma'}
+.\end{equation}
+When $p \neq  p'$, we naturally have $k' \neq  k$, so this scalar product is $0$. Here we add some mathematical trickery to write the scalar product as
+ \begin{equation}
+   (\psi_{p',\sigma'},\psi_{p,\sigma}) = |N(p)|^2 \delta_{\sigma' \sigma} \delta^3(k' - k)
+.\end{equation}
+
+Next, we need to choose the normalization constant. And change $k \to p$, which requires us to find the relationship satisfied by the $\delta$ function under Lorentz transformations. We know that
+\begin{equation}
+  1 = \int \delta^3(\bm{p} - \bm{p}') d^3 \bm{p}'
+.\end{equation}
+Since the left side of the equation is invariant, we just need to find the three-dimensional volume element that is Lorentz invariant. We can give the invariant integral for a scalar function $f(p)$ that satisfies the Lorentz requirement
+\begin{equation}
+  \begin{aligned}
+    &\int d^4p \delta(p^2 + m^2)\theta(p^0)f(p) \\
+    =& \int d^3\bm{p} d p^0 \delta(-\bm{p}^2 + (p^0)^2 - m^2)\theta(p^0) f(\bm{p},p^0)\\
+    =&  \int d^3\bm{p} d p^0 \delta((p^0)^2 -(\bm{p}^2 + m^2 ))\theta(p^0) f(\bm{p},p^0)\\
+    = & \int d^3\bm{p} \frac{d(p^0)^2}{2p^0}\delta((p^0)^2 -(\bm{p}^2 + m^2 ))\theta(p^0) f(\bm{p},p^0)\\
+     = & \int d^3\bm{p} f(\bm{p},\sqrt{\bm{p}^2 + m^2} ) \frac{1}{2 \sqrt{\bm{p}^2 + m^2} }\\
+     =& \frac{1}{2} \int \frac{d^3\bm{p}}{\sqrt{\bm{p}^2 + m^2} }  f(\bm{p},\sqrt{\bm{p}^2 + m^2} ) 
+  \end{aligned}
+.\end{equation}
+We know that a scalar function is invariant under Lorentz transformation, and this integral is also Lorentz invariant, which means this volume element is the invariant volume element we are looking for.
+So the covariant $\delta$ function is
+ \begin{equation}
+ (2\pi)^3 2 p^0\delta^3(\bm{p}'-\bm{p}) 
+.\end{equation}
+Hence we have
+\begin{equation}
+ (2\pi)^3 2 p^0 \delta^3(\bm{p}'- \bm{p}) = (2\pi)^3 2 k^0 \delta^3(\bm{k}' - \bm{k}) 
+.\end{equation}
+Therefore
+\begin{equation}
+   (\psi_{p',\sigma'},\psi_{p,\sigma}) = |N(p)|^2 \frac{p^0}{k^0}\delta_{\sigma' \sigma} (2\pi)^3 2 \delta^3(p' - p)
+.\end{equation}
+We adopt the convention
+\begin{equation}
+ N(p) = \sqrt{\frac{k^0}{p^0}}  
+.\end{equation}
+Finally giving
+\begin{equation}
+  (\psi_{p',\sigma'},\psi_{p,\sigma}) = \delta_{\sigma'\sigma} (2\pi)^3 2 \delta^3(\bm{p}' - \bm{p}) 
+.\end{equation}
+
+We now consider two physically interesting cases: particles with mass $m>0$, and particles with $m = 0$.
+
+\begin{center}
+  \textbf{Positive Mass}
+\end{center}
+
+For a particle with positive mass, we choose the standard momentum to be $k^\mu = (M,0,0,0)$. In Weinberg's book, the time component is placed last, here we will be consistent with other books and I will try to correct for the impact this has. The only operations that can leave a zero-momentum particle's momentum unchanged are rotations (we have already ignored translation operations; since translation operators are generated by momentum operators, they naturally commute with momentum and do not change it).
+Here the little group is the $SO(3)$ group. From group theory, we know its unitary representations can be decomposed into a direct sum of $2j+1$ dimensional irreducible representations $D^{(j)}_{\sigma' \sigma}(R)$. These representations can be constructed from matrices of infinitesimal rotations $R^{ik} = \delta ^{ik} + \Theta^{ik}$. We have
+\begin{align}
+D_{\sigma^{\prime} \sigma}^{(j)}(1+\Theta) & =\delta_{\sigma^{\prime} \sigma}+\frac{i}{2} \Theta_{i k}\left(J_{i k}^{(j)}\right)_{\sigma^{\prime} \sigma}, \\
+\left(J_{23}^{(j)} \pm i J_{31}^{(j)}\right)_{\sigma^{\prime} \sigma} & =\left(J_{1}^{(j)} \pm i J_{2}^{(j)}\right)_{\sigma^{\prime} \sigma} \notag\\
+& =\delta_{\sigma^{\prime}, \sigma \pm 1} \sqrt{(j \mp \sigma)(j \pm \sigma+1)}, \\
+\left(J_{12}^{(j)}\right)_{\sigma^{\prime} \sigma} & =\left(J_{3}^{(j)}\right)_{\sigma^{\prime} \sigma}=\sigma \delta_{\sigma^{\prime} \sigma}
+.\end{align}
+where $\sigma$ takes on all values $j,j-1,\cdots -j$. For a particle with mass $M>0$ and spin $j$, the Lorentz transformation of its state can be written as
+ \begin{equation}
+   \label{eq:1-50}
+   U(\Lambda) \psi_{p,\sigma} = \sqrt{\frac{(\Lambda p)^0}{p^0}} \sum_{\sigma'} D_{\sigma'\sigma}^{(j)}(W(\Lambda,p)) \psi_{\Lambda p,\sigma'}
+.\end{equation}
+For the little group element, we write it as $W(\Lambda,p)$ satisfying
+ \begin{equation}
+  W(\Lambda,p) = L^{-1}(\Lambda p) \Lambda L(p)
+.\end{equation}
+We need to give a form for $L(p)$. The form given in the book is
+\begin{equation}
+\begin{aligned}
+  L^{i}{}_{k} &= \delta_{ik} + (\gamma - 1) \hat{p}_i \hat{p}_k\\
+  L^{i}{}_{0}(p) &= L^{0}{}_{i}(p)  = \hat{p}_i \sqrt{\gamma^2 - 1}\\
+  L^{0}{}_{0}(p) &= \gamma 
+.\end{aligned}
+\end{equation}
+where
+\[
+\hat{p}_i \equiv \frac{p_i}{|\bm{p}|}, \quad \gamma \equiv \frac{\sqrt{\bm{p}^2 + M^2} }{M}
+.\] 
+Written in matrix form
+\begin{equation}
+  \begin{bmatrix}
+\gamma & \hat{p}_1\sqrt{\gamma^2-1} & \hat{p}_2\sqrt{\gamma^2-1} & \hat{p}_3\sqrt{\gamma^2-1} \\
+\hat{p}_1\sqrt{\gamma^2-1} & 1+(\gamma-1)\hat{p}_1\hat{p}_1 & (\gamma-1)\hat{p}_1\hat{p}_2 & (\gamma-1)\hat{p}_1\hat{p}_3 \\
+\hat{p}_2\sqrt{\gamma^2-1} & (\gamma-1)\hat{p}_2\hat{p}_1 & 1+(\gamma-1)\hat{p}_2\hat{p}_2 & (\gamma-1)\hat{p}_2\hat{p}_3 \\
+\hat{p}_3\sqrt{\gamma^2-1} & (\gamma-1)\hat{p}_3\hat{p}_1 & (\gamma-1)\hat{p}_3\hat{p}_2 & 1+(\gamma-1)\hat{p}_3\hat{p}_3
+\end{bmatrix}
+.\end{equation}
+At this point, we can write $L(p)$ as
+ \begin{equation}
+  L(p) = R(\hat{\bm{p}})B(|\bm{p}|)R^{-1}(\hat{\bm{p}})
+.\end{equation}
+Note that here $R(\hat{\bm{p}})$ is a transformation of the coordinate axes that makes the third axis point in the direction of $\bm{p}$. Our usual Lorentz transformation should first rotate to align the direction of the vector, then perform a boost, and finally transform back. This is a transformation on the vector $\bm{p}$. The transformation of the vector and the transformation of the coordinate basis vectors should be inverse to each other. We can thus write $W$ as (for any rotation $\mathscr{R}$)
+ \begin{equation}
+   W(\mathscr{R},p) = R(\mathscr{R}\hat{\bm{p}})B^{-1}(|\bm{p}|) R^{-1}(\mathscr{R}\hat{\bm{p}}) \mathscr{R} R(\hat{\bm{p}}) B(|\bm{p}|) R^{-1}(\hat{\bm{p}})
+ .\end{equation}
+ The transformation between two boosts is a rotation around the third axis. At this point, we have already made the third axis parallel to the momentum direction, so the rotation around the third axis commutes with $B(|\bm{p}|)$. Therefore
+ \begin{equation}
+   W(\mathscr{R},p) = \mathscr{R}
+ .\end{equation}
+ Therefore, the state of a massive moving particle (and the multi-particle states obtained by extension) transforms under rotations in the same way as in non-relativistic quantum mechanics.
+
+\begin{center}
+  \textbf{Zero Mass}
+\end{center}
+
+First, we should obtain the group structure. Consider any little group element $W^{\mu}{}_{\nu}$ with $W^{\mu}{}_{\nu}k^\nu = k^\mu $, where $k^\mu$ is the standard four-vector, defined as
+ \[
+k^\mu = (\kappa,0,0,\kappa)
+.\] 
+We first have
+\begin{equation}
+  W^{\mu}{}_{\nu}k^\nu = k^\mu 
+.\end{equation}
+Second, as a subgroup of the Lorentz group, $W$ must preserve the inner product. Consider its action on a time-like four-vector $t^\mu = (1,0,0,0)$. We should have
+ \begin{align}
+   &(Wt^\mu)(Wt)_\mu = t^\mu t_\mu = 1\\
+   &(Wt)^\mu k_\mu = t^\mu W^\nu_\mu k_\nu = t^\mu k_\mu = \kappa
+.\end{align}
+A four-vector satisfying the second condition can be written as
+\begin{equation}
+  (Wt)^\mu = (1+\zeta,\alpha,\beta,\zeta)
+.\end{equation}
+The first condition gives
+\begin{equation}
+  \zeta = \frac{(\alpha^2 + \beta^2 )}{2}
+.\end{equation}
+Additionally, we give a Lorentz transformation:
+\begin{equation}
+  S^{\mu}{}_{\nu}= \begin{bmatrix} 
+    1 + \xi & \alpha & \beta & -\xi\\
+    \alpha&1&0&-\alpha\\
+    \beta & 0 & 1 & -\beta\\
+    \xi & \alpha & \beta & 1-\xi
+  \end{bmatrix} 
+.\end{equation}
+You can verify the metric-preserving condition of Lorentz transformations. We require this Lorentz transformation to satisfy two conditions
+\begin{align}
+  &S^{\mu}{}_{\nu}t^\nu = (Wt)^\mu \Longleftrightarrow  S^{-1}W t = t\\
+  &S^{\mu}{}_{\nu} k^\nu=k^\mu 
+.\end{align}
+We set the middle four elements to be the identity, which can be thought of as $S$ not changing the first two components. That is
+ \begin{equation}
+  S^{-1}(\alpha,\beta)W = R(\theta)
+.\end{equation}
+$R(\theta)$ is a rotation about the third axis. Thus we have
+ \begin{equation}
+  W(\theta,\alpha,\beta) = S(\alpha,\beta)R(\theta)
+.\end{equation}
+In the case $\theta = 0$ or $\alpha = \beta = 0$, they form subgroups. It can also be verified that
+\begin{align}
+  S(\overline{\alpha},\overline{\beta})S(\alpha,\beta) &= S(\overline{\alpha}+ \alpha, \overline{\beta}+\beta)\\
+  R(\overline{\theta})R(\theta) &= R(\overline{\theta}+ \theta)
+.\end{align}
+Since both forms are present, we can verify
+\begin{equation}
+  R(\theta)S(\alpha,\beta)R^{-1}(\theta) = S(\alpha \cos \theta - \beta \sin\theta, \alpha \sin \theta + \beta \cos \theta)
+.\end{equation}
+
+Let's look at the Lie algebra of this group. For infinitesimal $\theta,\alpha,\beta$, we can write it as
+ \begin{equation}
+  W(\theta,\alpha,\beta)^{\mu}{}_{\nu} = \delta^{\mu}{}_{\nu} + \omega^{\mu}{}_{\nu}   
+.\end{equation}
+It can be found that
+\begin{equation}
+ \omega^{\mu}{}_{\nu} = \begin{bmatrix}  0 & \alpha  & \beta  & 0 \\
+ \alpha  & 0 & \theta  & -\alpha  \\
+ \beta  & -\theta  & 0 & -\beta  \\
+ 0 & \alpha  & \beta  & 0 \\ \end{bmatrix}   
+.\end{equation}
+This can be rewritten as
+\begin{equation}
+  U(W(\theta,\alpha,\beta)) = 1 + i\alpha A + i \beta B + i\theta J_3
+.\end{equation}
+We have
+\begin{equation}
+  A = J_{01} - J_{31} \quad
+B = J_{02} - J_{32} \quad
+J_3 = J_{12} 
+.\end{equation}
+We can calculate the commutators to satisfy
+\begin{align}
+  [A,B] &= 0\\
+  [J_3,A] &= iB\\
+  [J_3,B] &= -iA
+.\end{align}
+Next, let's calculate a transformation
+\begin{equation}
+\begin{aligned}
+  &U(R(\theta)) A U^{-1}(R(\theta))\\ &= U(R(\theta)) (-i \frac{\partial U(W(\alpha,\beta,\theta_1))}{\partial \alpha}|_{\alpha,\beta,\theta_1=0} )U(R(\theta))^{-1}\\
+                                    & = -i \frac{\partial}{\partial \alpha} U(R(\theta))U(W(\alpha,\beta,\theta_1))U(R(\theta))^{-1}|_{\alpha,\beta,\theta_1=0}
+                                    = -i \frac{\partial}{\partial \alpha} U(R(\theta)W(\alpha,\beta,\theta_1)R^{-1}(\theta))|_{\alpha,\beta,\theta_1=0} \\
+                                    & = -i \frac{\partial}{\partial \alpha} U(W(\alpha \cos\theta - \beta \sin\theta, \alpha \sin\theta + \beta \cos \theta, \theta_1))|_{\alpha,\beta,\theta_1=0}
+.\end{aligned}
+\end{equation}
+We then just differentiate with respect to $\alpha$. The key is that differentiating with respect to the first variable as a whole is $A$, that is
+ \begin{equation}
+\begin{aligned}
+  U(R(\theta)) A U^{-1}(R(\theta)) &=  -i \frac{\partial U(W(\dots))}{\partial (\alpha \cos \theta - \beta \sin \theta)} \frac{\partial (\alpha \cos \theta - \beta \sin \theta)}{\partial \alpha} \\
+                                   & +  -i \frac{\partial U(W(\dots))}{\partial (\alpha \sin \theta + \beta \cos \theta)} \frac{\partial (\alpha \sin \theta + \beta \cos \theta)}{\partial \alpha} \\
+                                & = A \cos \theta + B \sin \theta
+.\end{aligned}
+\end{equation}
+The second equality is because we are only taking the partial derivative with respect to the first variable, which is A. Similarly,
+\begin{equation}
+  U(R(\theta))BU^{-1}(R(\theta)) = -A \sin \theta + B \cos \theta
+.\end{equation}
+We can define a basis $\psi^\theta_{k,a,b} = U^{-1}(R(\theta)) \psi_{k,a,b}$, then
+ \begin{equation}
+   A \psi^\theta_{k,a,b} = U(R(\theta))^{-1} A U(R(\theta)) \psi_{k,a,b} = (A \cos\theta - B \sin\theta)\psi_{k,a,b} = (a \cos \theta - b \sin \theta)\psi_{k,a,b}
+.\end{equation}
+Similarly
+\begin{equation}
+  B \psi^\theta_{k,a,b} = (a \sin\theta + b \cos\theta) \psi_{k,a,b}
+.\end{equation}
+
+Experimentally (this is taken directly from the book), no continuous degrees of freedom like $\theta$ are observed. We can only require their eigenvalues to be zero. Here we also remove $a,b$ from the labels and write
+ \begin{equation}
+   A \psi_{k,\sigma} = B \psi_{k,\sigma} = 0 
+.\end{equation}
+The remaining states are distinguished by the generator $J_3$, i.e.,
+ \begin{equation}
+   J_3 \psi_{k,\sigma} = \sigma \psi_{k,\sigma} 
+.\end{equation}
+Since the momentum $k$ is in the 3rd direction, $\sigma$ gives the component of angular momentum in the direction of motion, or in other words, the helicity.
+
+Now we calculate the Lorentz transformation properties of general massless particle states. For finite $\alpha$ and $\beta$, according to the Lie algebra generators, we have
+ \begin{equation}
+ U(S(\alpha,\beta))  = \exp(i \alpha A + i \beta B)
+.\end{equation}
+Also for finite $\theta$, we have
+\begin{equation}
+ U(R(\theta)) = \exp(i \theta J_3) 
+.\end{equation}
+Thus we have
+ \begin{equation}
+   U(W)\psi_{k,\sigma} = \exp(i\alpha A + i \beta B)\exp(i\theta J_3)\psi_{k,\sigma} = \exp(i\theta \sigma) \psi_{k,\sigma}
+.\end{equation}
+We have equation \ref{eq:1-30}, we can take
+\begin{equation}
+  D_{\sigma'\sigma}(W) = \delta_{\sigma'\sigma}\exp(i\theta \sigma) 
+.\end{equation}
+Substituting the above into \ref{eq:1-50}, we get
+\begin{equation}
+  \label{eq:1-88}
+  U(\Lambda)\psi_{p,\sigma} =  \sqrt{\frac{(\Lambda p)^0}{p^0}} \exp(i\sigma \theta(\Lambda,p)) \psi_{\Lambda p, \sigma}
+.\end{equation}
+\section{Space Inversion and Time Reversal}
+The Lorentz group has four connected components. For different components, we can use the space inversion transformation $\mathscr{P}$ and time reversal transformation $\mathscr{T}$ to connect them.
+\begin{equation}
+ \mathscr{P}^{\mu}{}_{\nu} = 
+ \begin{bmatrix} 1&0&0&0\\ 0& -1 & 0 & 0\\ 0& 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{bmatrix} \quad 
+ \mathscr{T}^{\mu}{}_{\nu} = \begin{bmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}  
+.\end{equation}
+
+The fundamental multiplication rule of the Poincaré group was once considered self-evident
+\begin{equation}
+ U(\overline{\Lambda}, \overline{a}) U (\Lambda, a) = U(\overline{\Lambda}\Lambda, \overline{a} + \overline{\Lambda}a)
+.\end{equation}
+The above equation also applies to space inversion and time reversal. Theoretically, there should exist operators corresponding to these transformations
+\begin{equation}
+ P \equiv U(\mathscr{P},0)\quad T \equiv U(\mathscr{T},0) 
+.\end{equation}
+Then for any proper orthochronous Lorentz transformation we have
+\begin{align}
+  PU(\Lambda,a)P^{-1} &= U(\mathscr{P}\Lambda\mathscr{P}^{-1},\mathscr{P}a),\\
+  TU(\Lambda,a)T^{-1} &= U(\mathscr{T} \Lambda \mathscr{T}^{-1}, \mathscr{T} a)
+.\end{align}
+{\color{blue}In the following, we will pretend that the operators P and T actually exist, but it should be kept in mind that this is only an approximation.}
+
+Consider the following infinitesimal transformation,
+\begin{equation}
+ \Lambda^{\mu}{}_{\nu} = \delta^{\mu}{}_{\nu} + \omega^{\mu}{}_{\nu} \quad a^\mu = \epsilon^\mu    
+.\end{equation}
+where $\omega_{\mu\nu} = - \omega_{\nu\mu}$ (antisymmetric because the metric must be preserved under infinitesimal transformations), $\omega_{\mu\nu}$ and $\epsilon_\mu$ are infinitesimal. We have
+\begin{equation}
+  U(1 + \omega,\epsilon) = 1 + \frac{1}{2} i \omega_{\mu\nu}J^{\mu\nu} - i\epsilon_\mu P^\mu + \cdots 
+.\end{equation}
+ Then we have
+ \begin{equation}
+  P U(\Lambda,a) P^{-1} =  P (1 + \frac{1}{2} i \omega_{\mu\nu}J^{\mu\nu} - i\epsilon_\mu P^\mu + \cdots )P^{-1}
+ .\end{equation}
+ and
+ \begin{equation}
+   U(\mathscr{P} \Lambda \mathscr{P}^{-1}, \mathscr{P} a) = U(1 + \mathscr{P}\omega \mathscr{P}^{-1}, \mathscr{P}a) = 1 + \frac{1}{2} i (\mathscr{P}\omega \mathscr{P}^{-1})_{\mu\nu} J^{\mu\nu} - i (\mathscr{P} \epsilon)_\mu P^\mu
+ .\end{equation}
+Thus we have
+\begin{align}
+  \label{eq:1-98}
+ {P} J^{\rho \sigma} {P}^{-1} & =\mathscr{P}_{\mu}{ }^{\rho} \mathscr{P}_{\nu}{ }^{\sigma} J^{\mu \nu}, \\
+\label{eq:1-99}
+{P} P^{\rho} {P}^{-1} & = \mathscr{P}_{\mu}{ }^{\rho} P^{\mu}, \\
+{T} J^{\rho \sigma} {T}^{-1} & = \pm \mathscr{T}_{\mu}{ }^{\rho} \mathscr{T}_{\nu}{ }^{\sigma} J^{\mu \nu}, \\
+{T} P^{\rho} {T}^{-1} & = \pm \mathscr{T}_{\mu}{ }^{\rho} P^{\mu} 
+.\end{align}
+Note that $\mathscr{P}^{-1} = \mathscr{P}, \mathscr{T}^{-1} = \mathscr{T}$. For the representations of the group, we have two choices, linear unitary and anti-linear anti-unitary. How should we handle this? For equation \ref{eq:1-99}, taking the 0 component we have
+\begin{equation}
+ P H P^{-1} = H
+.\end{equation}
+To ensure that negative energies do not appear after the transformation, we must have P be linear and unitary; similarly, T must be anti-linear and anti-unitary. Then we can give
+\begin{align}
+  P\bm{J}P^{-1} &= +\bm{J},\\ 
+  P\bm{K}P^{-1} &= -\bm{K},\\ 
+  P\bm{P}P^{-1} &= -\bm{P},\\ 
+  T\bm{J}T^{-1} &= -\bm{J},\\ 
+  T\bm{K}T^{-1} &= +\bm{K},\\ 
+  T\bm{P}T^{-1} &= -\bm{P}
+.\end{align}
+Now, we need to consider what transformation $P$ and $T$ implement on single-particle states:
+\begin{center}
+  $P:M>0$
+\end{center}
+
+The single-particle state $\psi_{k,\sigma}$ is an eigenstate of $\bm{P},H,J_3$ with eigenvalues $0,M,\sigma$. And the state $P\psi_{k,\sigma}$ should also satisfy these requirements. Therefore, these states can only differ by a phase factor.
+ \begin{equation}
+   P\psi_{k,\sigma} = \eta_\sigma\psi_{k,\sigma}
+.\end{equation}
+The phase factor is first independent of $k$. For the vector $k$ alone, both states should read out a real momentum, so there should be no phase change. Does it depend on spin? We know
+ \begin{equation}
+   \label{eq:1-110}
+   (J_1 \pm iJ_2) \psi_{k,\sigma} = \sqrt{(j\mp \sigma)(j \pm \sigma +1)} \psi_{k,\sigma \pm 1}
+.\end{equation}
+Multiplying by $P$ on both sides gives
+ \begin{equation}
+   \eta_{\sigma} = \eta_{\sigma \pm 1}
+.\end{equation}
+Therefore, $\eta_\sigma$ is actually independent of $\sigma$, and we can write
+ \begin{equation}
+   P \psi_{k,\sigma} = \eta \psi_{k,\sigma}
+.\end{equation}
+where $\eta$ is a phase, which we call the intrinsic parity, depending only on the type of particle on which $P$ acts.
+
+Next, let's look at other momentum states. According to equation \ref{eq:1-27}, we have
+\begin{equation}
+  \psi_{p,\sigma} = \sqrt{\frac{M}{p^0}} U(L(p))\psi_{k,\sigma}  
+.\end{equation}
+Let's look at a derivation
+\begin{equation}
+\begin{aligned}
+ &p = L(p)k\\ 
+  \Rightarrow &\mathscr{P} p= \mathscr{P} L(p) k 
+  \\ \Rightarrow & \mathscr{P}p = \mathscr{P} L(p) \mathscr{P} ^{-1} \mathscr{P}k
+.\end{aligned}
+\end{equation}
+And since $\mathscr{P} k = k$, we can give
+\begin{equation}
+ \mathscr{P} p = (\mathscr{P} L(p) \mathscr{P}^{-1}) k 
+.\end{equation}
+For $\mathscr{P}p$ we should have
+\begin{equation}
+ \mathscr{P}p = L(\mathscr{P}p)k 
+.\end{equation}
+Thus
+\begin{equation}
+  \mathscr{P} L(p) \mathscr{P}^{-1} = L(\mathscr{P}p)
+.\end{equation}
+Hence we have
+\begin{equation}
+\begin{aligned}
+  P \psi_{p,\sigma} &= \sqrt{\frac{M}{p^0}} P U(L(p)) P^{-1} P\psi_{k,\sigma}  \\
+                    & = \sqrt{\frac{M}{p^0}} U(\mathscr{P} L(p) \mathscr{P}^{-1}) \eta \psi_{k,\sigma}\\
+                    & = \eta \sqrt{\frac{M}{p^0}} U(L(\mathscr{P}p)) \psi_{k,\sigma} = \eta \psi_{\mathscr{P}p,\sigma}
+.\end{aligned}
+\end{equation}
+\begin{center}
+  $ T:M>0 $
+\end{center}
+
+For $T$, since it is anti-linear and anti-unitary, we have dealt with it very little, so we need to be careful here:
+First, let's see if the eigenvalues of the single-particle state will change.
+ \begin{equation}
+   \label{eq:1-119}
+\begin{aligned}
+  \bm{P} \psi_{k,\sigma} = 0 \Longrightarrow T \bm{P} T^{-1} T \psi_{k,\sigma} = T 0 \Longrightarrow -\bm{P} T \psi_{k,\sigma} = 0
+.\end{aligned}
+\end{equation}
+\begin{equation}
+  H \psi_{k,\sigma} = M \psi_{k,\sigma} \Longrightarrow T H T^{-1} T\psi_{k,\sigma} = T (M \psi_{k,\sigma}) \Longrightarrow H T\psi_{k,\sigma} = M^* T \psi_{k,\sigma} = M T \psi_{k,\sigma}
+.\end{equation}
+\begin{equation}
+  J_3 \psi_{k,\sigma} = \sigma \psi_{k,\sigma} \Longrightarrow T J_3 T^{-1} T \psi_{k,\sigma} = T (\sigma \psi_{k,\sigma}) \Longrightarrow -J_3 T\psi_{k,\sigma} = \sigma^* T\psi_{k,\sigma} \Longrightarrow J_3 T\psi_{k,\sigma} = -\sigma T \psi_{k,\sigma}
+.\end{equation}
+From this it can be seen that
+\begin{equation}
+  T\psi_{k,\sigma} = \zeta_{\sigma} \psi_{k,-\sigma} 
+.\end{equation}
+Applying the time reversal operator to equation \ref{eq:1-110}, we have
+\begin{equation}
+  \begin{aligned}
+    &T(J_1 \pm iJ_2)T^{-1} T\psi_{k,\sigma} = T(\sqrt{(j \mp \sigma)(j \pm \sigma + 1)} \psi_{k,\sigma \pm 1}) \\
+    \Rightarrow & - (J_1 \mp iJ_2) T\psi_{k,\sigma} = \sqrt{(j \mp \sigma)(j \pm \sigma + 1)} T\psi_{k,\sigma \pm 1} \\
+    \Rightarrow & -(J_1 \mp iJ_2) \zeta_{\sigma}\psi_{k,-\sigma} = \sqrt{(j \mp \sigma)(j \pm \sigma + 1)} \zeta_{\sigma\pm 1}\psi_{k,-\sigma \mp 1} \\
+  \end{aligned}
+.\end{equation}
+{\color{red}PS: Always remember that T is an anti-linear operator; when factoring out a complex number, its conjugate must be taken.}
+
+We get
+\begin{equation}
+  -\zeta_{\sigma} \sqrt{(j \pm (-\sigma))(j \mp (-\sigma) + 1)} = \sqrt{(j \mp \sigma)(j \pm \sigma + 1)} \zeta_{\sigma \pm 1}
+.\end{equation}
+From this it can be seen that the magnitude of the phase is independent of spin, only the sign is related. We can specify the highest one to be positive, then we have $\zeta_{\sigma} = \zeta (-1)^{j-\sigma}$. This phase can be eliminated at any time by redefining the particle states, but we will keep it here. Next, we need to deal with states represented by other momenta. Let's see
+\begin{equation}
+\begin{aligned}
+  &p = L(p)k \\ \Rightarrow &\mathscr{T} p = \mathscr{T} L(p) \mathscr{T}^{-1} \mathscr{T} k\\
+  \Rightarrow & \mathscr{P}p = \mathscr{T}L(p)\mathscr{T}^{-1}k\\
+  \Rightarrow & L(\mathscr{P}p)k = \mathscr{T}L(p)\mathscr{T}^{-1}k\\
+  \Rightarrow & L(\mathscr{P}p) = \mathscr{T} L(p) \mathscr{T}^{-1}
+.\end{aligned}
+\end{equation}
+Then we have
+\begin{equation}
+\begin{aligned}
+  T \psi_{p,\sigma} &= \sqrt{\frac{M}{p^0}} TU(L(p))T^{-1}T \psi_{k,\sigma} \\
+                    &= \sqrt{\frac{M}{p^0}} U(L(\mathscr{P}p))\zeta (-1)^{j-\sigma} \psi_{k,-\sigma} \\
+                    & = (-1)^{j-\sigma}\zeta \psi_{\mathscr{P}p,-\sigma}
+.\end{aligned}
+\end{equation}
+
+\begin{center}
+  P: M = 0
+\end{center}
+
+For the eigenstate of a massless particle, we choose the standard momentum's corresponding eigenstate $\psi_{k,\sigma}$. At this time, the eigenvalue corresponding to $P$ is $k^\mu$, and the eigenvalue of $J_3$ is $\sigma$. According to equation \ref{eq:1-88}, we can confirm that the state produced by the space inversion transformation is $(\mathscr{P}k)^\mu = (\kappa,0,0,-\kappa)$. According to \ref{eq:1-98}, we know that $\sigma$ will not change. This means that the existence of space inversion symmetry requires that any kind of massless particle with non-zero helicity must be accompanied by another kind of particle with opposite helicity.
+
+We expect the standard momentum to be invariant. How should we study space inversion transformations in this case? The idea is to find an operator that includes the $P$ transformation but keeps the standard momentum invariant. The operator given in the book, $U(R_2^{-1})P$, is convenient. The book chooses it as a 180° rotation about the second axis.
+\begin{equation}
+ U(R_2) = \exp(i \pi J_2) 
+.\end{equation}
+Next let's see its effect
+\begin{equation}
+  \label{eq:1-128}
+\begin{aligned}
+ & J_3 \psi_{k,\sigma} = \sigma \psi_{k,\sigma} \\
+  \Rightarrow & U(R_2) J_3 U^{-1}(R_2) U(R_2) \psi_{k,\sigma} = \sigma U(R_2)\psi_{k,\sigma}\\
+  \Rightarrow & -J_3 U(R_2) \psi_{k,\sigma} = \sigma U(R_2) \psi_{k,\sigma}
+.\end{aligned}
+\end{equation}
+We can check that $k$ undergoes a parity transformation, which is consistent with our expectation. Thus we have
+ \begin{equation}
+   U(R_2)P\psi_{k,\sigma} =\eta_\sigma \psi_{k,-\sigma} 
+.\end{equation}
+$\eta_\sigma$ is a phase factor. Next, let's see what changes will happen for general momentum.
+ \begin{equation}
+\begin{aligned}
+  P \psi_{p,\sigma} &= P N(p)U(L(p)) \psi_{k,\sigma} \\ 
+                    & = \sqrt{\frac{\kappa}{p^0}} PU(L(p)) \psi_{k,\sigma}
+.\end{aligned}
+\end{equation}
+For the standard Lorentz transformation that changes $k^\mu = (\kappa,0,0,\kappa)$ to $p^\mu$, we need to fix a convention:
+ \begin{equation}
+ L(p) = R(\hat{\bm{p}})B(\frac{|\bm{p}|}{\kappa}) 
+.\end{equation}
+where $R(\hat{\bm{p}})$ is a pure rotation that turns the 3rd axis towards the direction of the unit vector $\hat{\bm{p}}$. $B(u)$ is a pure boost along the 3rd direction.
+Let's look at the derivation
+\begin{equation}
+  \label{eq:1-134}
+\begin{aligned}
+ &P \psi_{p,\sigma} \\&= \sqrt{\frac{\kappa}{p^0}} PU(L(p)) \psi_{k,\sigma}\\
+                    & = \sqrt{\frac{\kappa}{p^0}} U(\mathscr{P} R(\hat{\bm{p}}) B(\frac{|\bm{p}|}{\kappa})\mathscr{P}^{-1}) P\psi_{k,\sigma}\\
+                    & = \sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})\mathscr{P} B(\frac{|\bm{p}|}{\kappa})\mathscr{P}^{-1}) P\psi_{k,\sigma} \quad \text{$\mathscr{P}$ with $R(\bm{\hat{\bm{p}}})$ gives $R(-\bm{\hat{\bm{p}}})$}\\
+                    & = \sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})R_2 R_2^{-1}\mathscr{P} B(\frac{|\bm{p}|}{\kappa})\mathscr{P}^{-1}) P\psi_{k,\sigma}\\
+                    & = \sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})R_2 B(-\frac{|\bm{p}|}{\kappa})) U(R_2^{-1})P\psi_{k,\sigma} \quad \text{$R_2^{-1}\mathscr{P}$ leaves $k$ invariant, so it can act first then boost}\\
+                    & = \eta_\sigma\sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})R_2 B(-\frac{|\bm{p}|}{\kappa})) \psi_{k,-\sigma} \quad \text{$R_2 = R_2^{-1}$ to be consistent with the book, essentially no difference}
+.\end{aligned}
+\end{equation}
+$R(-\hat{\bm{p}}) R_2$ is a rotation of coordinates by 180 degrees about the second axis, followed by a rotation in the original coordinate system that turns the third axis towards the unit vector $-\hat{\bm{p}}$. For the new coordinate system, this can be considered a rotation towards the $-\hat{\bm{p}}$ direction. However, one cannot simply assume that $R(-\hat{\bm{p}})$ is equal to the operation $R(\hat{\bm{p}})R_2$. From an absolute perspective, the vector directions of the two are not the same.
+First, $U(R(\hat{\bm{p}}))$ can be written as
+\begin{equation}
+  U(R(\hat{\bm{p}})) = \exp(-i\phi J_3)\exp(-i\theta J_2) 
+.\end{equation}
+We can absorb the sign by setting $J$, but the rotation of the axis and the rotation of the vector should differ by a sign. We generally choose the positive one for vector rotation. Then
+\begin{equation}
+  U(R(-\hat{\bm{p}})) = \exp(-i (\phi \pm \pi) J_3)\exp(-i(\pi - \theta) J_2) 
+.\end{equation}
+Here, depending on whether $0 \le \phi < \pi$ or $\pi \le \phi < 2\pi$, the axial angle can be chosen as $\phi + \pi$ or $\phi - \pi$. This essentially just ensures it is within range.
+Then
+\begin{equation}
+\begin{aligned}
+ &U(R(-\hat{\bm{p}}))^{-1}U(R(\hat{\bm{p}})R_2) \\
+  = & \exp(i(\pi - \theta) J_2)\exp(i (\phi \pm \pi) J_3)\exp(-i\phi J_3)\exp(-i\theta J_2)\exp(i\pi J_2) \\
+  = & \exp(i(\pi-\theta)J_2)\exp(\pm i\pi J_3)\exp(-i(\pi - \theta)J_2)
+.\end{aligned}
+\end{equation}
+Following the proof of \ref{eq:1-128}, we can give
+\begin{equation}
+  \exp(\pm i\pi J_3) J_2 \exp(\mp i\pi J_3 ) = -J_2
+.\end{equation}
+Thus
+\begin{equation}
+\begin{aligned}
+  \exp(\pm i\pi J_3) \exp(i(\pi - \theta)J_2) \exp(\mp i\pi J_3 ) &= \exp(\pm i\pi J_3) (\sum_{n=0}^\infty \frac{1}{n!} (i(\pi - \theta))^n (J_2)^n) \exp(\mp i\pi J_3 ) \\
+                                                 & = \sum_{n=0}^\infty \frac{1}{n!} (i(\pi - \theta))^n \exp(\pm i\pi J_3)(J_2)^n\exp(\mp i\pi J_3 )\\
+                                                                & = \sum_{n=0}^\infty \frac{1}{n!} (i(\pi - \theta))^n (-J_2)^n\\
+                                                                 & = \exp(-i(\pi - \theta)J_2)
+.\end{aligned}
+\end{equation}
+Then we have
+\begin{equation}
+  \begin{aligned}
+  U(R(-\hat{\bm{p}}))^{-1}U(R(\hat{\bm{p}})R_2) &= \exp(i(\pi-\theta)J_2) \exp(-i(\pi-\theta)J_2) \exp(\pm i\pi J_3) \\
+                                         &= \exp(\pm i\pi J_3)
+\end{aligned}
+.\end{equation}
+That is
+\begin{equation}
+  \label{eq:1-141}
+ U(R(\hat{\bm{p}})R_2) = U(R(-\hat{\bm{p}})) \exp(\pm i \pi \sigma)
+.\end{equation}
+Substituting back we get
+\begin{equation}
+\begin{aligned}
+  P \psi_{p,\sigma} &= \eta_\sigma\sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})R_2^{-1} B(-\frac{|\bm{p}|}{\kappa})) \psi_{k,-\sigma} \\
+                    & = \eta_\sigma\sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})) \exp(\pm i \pi (-\sigma)) U(B(-\frac{|\bm{p}|}{\kappa})) \psi_{k,-\sigma} \\
+                    & = \eta_\sigma\sqrt{\frac{\kappa}{p^0}} U(R(-\hat{\bm{p}})) U(B(-\frac{|\bm{p}|}{\kappa})) \exp(\mp i \pi \sigma)\psi_{k,-\sigma} \\
+                    & = \eta_\sigma \exp(\mp i \pi \sigma) \psi_{\mathscr{P}p,-\sigma} 
+.\end{aligned}
+\end{equation}
+$J_3$ rotation and boost along the third axis commute. Also $U(R(-\hat{\bm{p}}))  U(B(-\frac{|\bm{p}|}{\kappa}))$ results in $\mathscr{P}p$, so
+\begin{equation}
+  P \psi_{p,\sigma} = \eta_\sigma \exp(\mp i \pi \sigma) \psi_{\mathscr{P}p,-\sigma} 
+.\end{equation}
+Finally, we see this sign was introduced during the rotation. Here we just need to use the phase $-\pi\sigma$ or $+\pi\sigma$ depending on whether the second component of $\bm{p}$ is positive or negative.
+{\color{red}There is still a remaining issue here: the dependence of $\eta_{\sigma}$ on spin is only a possibility.}
+
+\begin{center}
+ $ T:M = 0 $
+\end{center}
+
+We follow the same procedure here. When the time reversal operator acts on the state, it gives $T\psi_{k,\sigma}$, whose eigenvalues are $(\kappa,0,0,-\kappa)$ (see eq. \ref{eq:1-119}). The helicity is $-\sigma$.
+$T$ also does not leave $k$ unchanged. We use $U(R_2^{-1})T$, thus we have
+ \begin{equation}
+   U(R_2^{-1})T\psi_{k,\sigma} = \zeta_\sigma \psi_{k,-\sigma} 
+ .\end{equation}
+ {\color{red}PS: Since T also changes the helicity, the double negative cancels out here. Besides, there might be sign confusion regarding $R_2$, which in itself has no effect because $R_2^{-1} = R_2$. This equality holds because a 180-degree rotation is its own inverse.}
+ Following \ref{eq:1-134}, we get
+ \begin{equation}
+   T\psi_{p,\sigma} = \sqrt{\frac{\kappa}{p^0}} U[R(-\hat{\bm{p}})R_2^{-1} B (-\frac{|\bm{p}|}{\kappa})] \zeta_\sigma \psi_{k,-\sigma}
+ .\end{equation}
+ Finally using \ref{eq:1-141}, we get
+ \begin{equation}
+   T \psi_{p,\sigma} = \zeta_\sigma \exp(\pm i\pi (-\sigma))\psi_{\mathscr{P}p,-\sigma}
+ .\end{equation}
+
+Next, we consider the action of $T^2$ on massive and massless single-particle states.
+  \begin{equation}
+    T^2 \psi_{p,\sigma} = T (\zeta (-1)^{j-\sigma} \psi_{\mathscr{P} p, -\sigma}) =  \zeta^*( -1 )^{j -\sigma} \zeta (-1)^{j+\sigma} \psi_{p,\sigma} = (-1)^{2j} \psi_{p,\sigma}
+ .\end{equation}
+\begin{equation}
+  T^2 \psi_{p,\sigma} = T (\zeta_\sigma \exp(\pm i \pi \sigma) \psi_{\mathscr{P}p,\sigma}) = \zeta^*_\sigma \exp(\mp i \pi \sigma) \zeta_\sigma \exp(\mp i\pi \sigma)\psi_{p,\sigma} = \exp(\mp 2i \pi \sigma)\psi_{p,\sigma}
+.\end{equation}
+For massless particles, we must be extra careful. First, because $T$ is anti-linear, we need to take the conjugate of the exponential from the first action of $T$. Second, after flipping the momentum, to satisfy the range of rotation introduced, the sign must be flipped. This introduces Kramers degeneracy.
+For more details, please refer to the book.
+
+\section{Projective Representations}
+A symmetry group can be projectively represented on the physical states. The elements $T,\overline{T}$ of the symmetry group can be represented in the physical Hilbert space by unitary operators $U(T),U(\overline{T})$, which should satisfy
+\begin{equation}
+ U(T)U(\overline{T}) = \exp\left( i\phi (T,\overline{T}) \right) U(T\overline{T})
+.\end{equation}
+$\phi$ is a real number. The above equation must first satisfy the associative law
+\begin{equation}
+ U(T_3)\left( U(T_2)U(T_1) \right)  = \left( U(T_3) U(T_2) \right) U(T_1)
+.\end{equation}
+The corresponding phase should then satisfy
+\begin{equation}
+ \phi(T_2,T_1) + \phi(T_3,T_2T_1) = \phi(T_3,T_2) + \phi(T_3T_2,T_1)
+.\end{equation}
+Of course, any phase of the form
+\begin{equation}
+ \phi(T,\overline{T}) = \alpha(T\overline{T}) - \alpha(T) - \alpha(\overline{T}) 
+.\end{equation}
+will automatically satisfy the equation. We make the following substitution
+\begin{equation}
+ \tilde{U}(T) \equiv U(T) \exp(i\alpha(T)) 
+.\end{equation}
+Then
+\begin{equation}
+\begin{aligned}
+  \tilde{U}(T)\tilde{U}(\overline{T}) &= U(T) \exp(i\alpha(T)) U(\overline{T})\exp(i\alpha(\overline{T})) \\
+                                      & = \exp(i(\alpha(T) + \alpha(\overline{T}))) \exp(i\phi(T,\overline{T}))U(T\overline{T})\\
+                                       & = \exp(i\alpha(T\overline{T}))U(T\overline{T})\\
+                                      & = \tilde{U}(T \overline{T})
+.\end{aligned}
+\end{equation}
+We have eliminated the phase by redefinition. The next question is whether there is a representation on the physical Hilbert space that is intrinsically projective, in the sense that the phase $\phi(T,\overline{T})$ cannot be eliminated.
+
+To answer this question, we first examine the commutation relations of the infinitesimal generators. When $T$ or $\overline{T}$ is the identity operator, the phase $\phi$ is
+ \begin{equation}
+  \phi(T,1) = \phi(1,\overline{T}) = 0
+.\end{equation}
+%TODO remember to add this
+{\color{red}Temporarily omitted}
+\chapter{Scattering Theory}
+\section{"In" and "Out" States}
+A state consisting of several non-interacting particles can be regarded as a state that transforms under the inhomogeneous Lorentz group as a direct product of single-particle states. To label this single-particle state, we use its four-momentum $p^\mu$, spin $z$-component $\sigma$, and since we may be dealing with more than one type of particle, an additional discrete label $n$ to identify the particle type, which includes specifications of its mass, spin, charge, etc.
+\begin{equation}
+  \label{eq:2-1}
+  \begin{aligned}
+    U(\Lambda, a) \boldsymbol{\Psi}_{p_{1}, \sigma_{1}, n_{1} ; p_{2}, \sigma_{2}, n_{2} ; \cdots}&=\exp \left(-i a_{\mu}\left((\Lambda p_{1})^{\mu}+(\Lambda p_{2})^{\mu}+\cdots\right)\right) \\
+        &\quad \times \sqrt{\frac{\left(\Lambda p_{1}\right)^{0}\left(\Lambda p_{2}\right)^{0} \cdots}{p_{1}^{0} p_{2}^{0} \cdots}} \sum_{\sigma_{1}^{\prime} \sigma_{2}^{\prime} \cdots} D_{\sigma_{1}^{\prime} \sigma_{1}}^{\left(j_{1}\right)}\left(W\left(\Lambda, p_{1}\right)\right) D_{\sigma_{2}^{\prime} \sigma_{2}}^{\left(j_{2}\right)}\left(W\left(\Lambda, p_{2}\right)\right) \cdots \\
+                        &\quad \times \boldsymbol{\Psi}_{\Lambda p_{1}, \sigma_{1}^{\prime}, n_{1} ; \Lambda p_{2}, \sigma_{2}^{\prime}, n_{2} ; \cdots}
+\end{aligned}
+.\end{equation}
+To explain this formula, first, the exponential factor is the phase read from the translation. Then, using formula \ref{eq:1-33} for a multi-particle state, the operator should act linearly on each single-particle state. $W(\Lambda,p)$ is the Wigner rotation, and $D^{(j)}_{\sigma'\sigma}(W)$ is the conventional $(2j+1)$-dimensional unitary matrix representation of the three-dimensional rotation group. (This is only for massive particles; for massless particles, it should be replaced with $\delta_{\sigma'\sigma} \exp(i\sigma \theta(\Lambda,p))$). Furthermore, this state should be normalized
+\begin{equation}
+  (\Psi_{p_1',\sigma_1',n_1';p_2', \sigma_2', n_2'; \cdots},\Psi_{p_1,\sigma_1,n_1;p_2, \sigma_2, n_2; \cdots}) = \delta^3(\bm{p}_1' - \bm{p}_1) \delta_{\sigma_1'\sigma_1} \delta_{n_1'n_1}\delta^3(\bm{p}_2' - \bm{p}_2) \delta_{\sigma_2'\sigma_2} \delta_{n_2'n_2} \cdots
+.\end{equation}
+There are too many symbols, so the book uses a shorthand notation, another Greek letter $\alpha$, to represent the entire set $p_1,\sigma_1,n_1;p_2,\sigma_2,n_2;\cdots$. Thus the above equation can be written as
+\begin{equation}
+  (\Psi_{\alpha'},\Psi_\alpha) = \delta(\alpha' - \alpha) 
+.\end{equation}
+For summation over states, we write
+\begin{equation}
+  \int d\alpha\cdots \equiv \sum_{n_1\sigma_1n_2 \sigma_2\cdots} \int d^3p_1 d^3p_2 \cdots 
+.\end{equation}
+
+In a typical scattering experiment, we start with particles at time $t\to -\infty$, which are so far apart that they can be considered non-interacting. At $t\to + \infty$, after the particles have interacted, they are again so far apart that there is no interaction. We call these "in" states $\Psi_\alpha^+$ and "out" states $\Psi_\alpha^-$. Here we adopt the Heisenberg picture, where the states do not change with time, so we {\color{red}do not} call $\Psi_\alpha^{\pm}$ the time-dependent state vectors in the limit of time going to infinity.
+
+States defined this way imply a choice of observer. Specifically, assume a standard observer $\mathcal{O}$ sets his clock so that the collision occurs at $t = 0$. For another observer, who is at rest relative to the first and sets $t' = 0$ at the same time as $t = \tau$, the time coordinates between the two observers are related by:
+ \begin{equation}
+ t' = t -\tau 
+.\end{equation}
+Now, suppose $\mathcal{O}$ observes the system to be in state $\Psi$. Then the state seen by $\mathcal{O}'$ is $U(1,a_0(\tau)) \Psi = \exp(-iH\tau)\Psi$. If the state is an energy eigenstate, then the transformation of the state can be understood as a phase shift of $\exp(-i E_\alpha \tau)$. To explain this meaning, let's first consider a superposition state $\int d\alpha g(\alpha) \Psi_\alpha$, where $g(\alpha)$ is non-zero and smooth within a certain finite range of energy $\Delta E$. Then for the superposition of in and out states we have
+ \begin{equation}
+   \exp(-i H \tau) \int d \alpha g(\alpha) \Psi_\alpha^{\pm} = \int d\alpha e^{-i E_\alpha \tau} g(\alpha) \Psi_{\alpha}^{\pm} 
+.\end{equation}
+We can generally divide the generator of time translation, the Hamiltonian $H$, into two terms: the free particle Hamiltonian $H_0$ and the interaction $V$, i.e.,
+ \begin{equation}
+ H = H_0 + V 
+.\end{equation}
+We give the eigenstates of $H_0$, $\Phi_\alpha$, satisfying
+ \begin{equation}
+\begin{aligned}
+  H_0 \Phi_\alpha &= E_\alpha \Phi_\alpha\\ 
+  (\Phi_{\alpha'}, \Phi_\alpha) &= \delta(\alpha'- \alpha)
+.\end{aligned}
+\end{equation}
+There is an implicit assumption here that $H_0$ has the same spectrum as $H$. This requires that the masses in $H_0$ must be the actual measured masses. Any differences from the masses that might appear in the free Hamiltonian are attributed to the effects of $V$.
+
+Subsequently, we can define the in and out states as eigenstates of $H$
+ \begin{equation}
+   \label{eq:2-9}
+   H \Psi_\alpha^{\pm} = E_\alpha \Psi_\alpha^\pm
+.\end{equation}
+For $|\tau| \to \infty$, the superposition of states approaches a superposition of free states, i.e.,
+\begin{equation}
+  \label{eq:2-10}
+  \int d \alpha e^{-i E_\alpha \tau} g(\alpha) \Psi_{\alpha}^{\pm} \to \int d \alpha e^{-i E_\alpha \tau}g(\alpha) \Phi_{\alpha} 
+.\end{equation}
+Furthermore, for $|\tau \to \infty|$, we can write the time translation of the state as
+\begin{equation}
+ \exp(-iH\tau) \int d \alpha g(\alpha) \Psi_\alpha^\pm \to \exp(-iH_0 \tau) \int d \alpha g(\alpha) \Phi_\alpha
+.\end{equation}
+We summarize this as
+\begin{equation}
+  \label{eq:2-12}
+  \Psi^{\pm}_\alpha = \Omega(\mp\infty) \Phi_{\alpha}
+.\end{equation}
+where
+\begin{equation}
+  \label{eq:2-13}
+ \Omega(\tau) \equiv \exp(+iH \tau) \exp(-i H_0 \tau) 
+.\end{equation}
+We have previously chosen the states to be time-independent, so the inner product (norm) should be independent of time. We should have
+\begin{equation}
+  \int d\alpha d\beta \exp(-i(E_\alpha-E_\beta)\tau)g(\alpha) g^*(\beta)(\Psi_{\beta}^\pm,\Psi^\pm_\alpha) = 
+  \int d\alpha d\beta \exp(-i(E_\alpha-E_\beta)\tau)g(\alpha) g^*(\beta)(\Phi_{\beta},\Phi_\alpha)  
+.\end{equation}
+The above equation should hold for any smooth $g(\alpha)$, so we must require the scalar products to be equal.
+ \begin{equation}
+   \label{eq:2-15}
+   (\Psi_{\beta}^{\pm}, \Psi_{\alpha}^{\pm}) = (\Phi_\beta,\Phi_\alpha) = \delta(\beta - \alpha)
+.\end{equation}
+It is useful to obtain a formal solution of the energy eigenvalue equation that satisfies \ref{eq:2-10}. To do this, write equation \ref{eq:2-9} as
+\begin{equation}
+  (E_\alpha - H_0)\Psi^{\pm}_\alpha = V \Psi^{\pm}_{\alpha} 
+.\end{equation}
+The operator $E_\alpha - H_0$ annihilates the corresponding state when acting on $\Phi_\alpha$. In addition, other states with eigenvalue $E_\alpha$ will also have their continuity destroyed by this operator. The main reason is the existence of a zero; besides, when $V\to 0$, both in and out states become $\Phi_{\alpha}$. Due to the existence of the value $0$, we need to extend to the complex plane and use the $i\epsilon$ trick to give a formal solution
+ \begin{equation}
+   \label{eq:2-17}
+   \Psi_\alpha^{\pm} = \Phi_\alpha + (E_\alpha -H_0 \pm i\epsilon)^{-1} V \Psi_\alpha^\pm 
+.\end{equation}
+Alternatively, we can expand $V \Psi_\alpha^{\pm}$ in the complete set of free particle states,
+\begin{equation}
+  \label{eq:2-18}
+\begin{aligned}
+  \Psi_\alpha^\pm &= \Phi_\alpha + \int d\beta \frac{T_{\beta \alpha}^\pm\Phi_\beta}{E_\alpha - E_\beta \pm i\epsilon}\\
+  T_{\beta\alpha}^{\pm} &\equiv (\Phi_\beta,V \Psi_\alpha^{\pm})
+.\end{aligned}
+\end{equation}
+$\epsilon$ is a small positive number. These equations are the Lippmann-Schwinger equations. The next task is to prove whether our trick affects the validity of equation \ref{eq:2-10}. For this purpose, we first consider the superposition state
+\begin{align}
+  \label{eq:2-19}
+  \Psi_{g}^\pm(t) &\equiv \int d\alpha e^{-iE_\alpha t} g(\alpha) \Psi^\pm_\alpha \\
+  \label{eq:2-20}
+  \Phi_g(t) & \equiv \int d \alpha e^{-i E_\alpha t} g(\alpha) \Phi_\alpha
+.\end{align}
+We should show that as $|t| \to \infty$, $\Psi_{g}^\pm(t) \to \Phi_{g}(t)$. Substituting \ref{eq:2-18} into \ref{eq:2-19}
+\begin{equation}
+  \label{eq:2-21}
+\Psi_{g}^{\pm}(t) = \Phi_g(t) + \int d \alpha d \beta \frac{e^{-iE_\alpha t} g(\alpha) T_{\beta\alpha}^\pm \Phi_\beta}{E_\alpha - E_\beta \pm i\epsilon}
+.\end{equation}
+The book here first considers the integral
+\begin{equation}
+  \mathscr{I}_\beta^\pm (t) \equiv \int d \alpha \frac{e^{-i E_\alpha t} g(\alpha) T_{\beta\alpha}^{\pm}}{E_\alpha - E_\beta \pm i \epsilon} 
+\end{equation}
+OK, let's analyze this qualitatively: Extend $E_\alpha$ to the complex plane. We first consider $\mathscr{I}_\beta^+$, which means $t\to -\infty$. This implies that only the path in the upper half-plane tends to 0 at infinity, because we can split $E_\alpha$ into real and imaginary parts. In the upper half-plane $Im E_\alpha >0$, so $e^{Im E_\alpha t}\to 0$. The real part oscillates rapidly but is suppressed by the imaginary part. The conclusion is that our integral on the real axis can ultimately be understood as calculating the contribution from the singularity in the upper half-plane. But the singularity is at $E_\alpha = E_\beta -i\epsilon$. The small positive number shifts the singularity to the lower half-plane. We can conclude that $\mathscr{I}^+_\beta = 0$. For $\mathscr{I}_\beta^-$, we calculate in the lower half-plane. The singularity is at $E_\alpha = E_\beta + i\epsilon$, which is shifted to the upper half-plane, so it is also 0. The final conclusion is
+ \begin{equation}
+   \lim_{t\to \mp \infty}\Psi^{\pm}_g(t) = \Phi_g(t)
+.\end{equation}
+
+Here we give a convenient notation,
+\begin{equation}
+  (E\pm i\epsilon)^{-1} = \frac{\mathscr{P}}{E} \mp i \pi \delta(E)
+.\end{equation}
+where
+\begin{align}
+  \label{eq:2-25}
+  \frac{\mathscr{P}_\epsilon}{E} & \equiv \frac{E}{E^2 + \epsilon^2}\\
+  \label{eq:2-26}
+  \delta_{\epsilon}(E) & \equiv \frac{\epsilon}{\pi(E^2 + \epsilon ^2)}
+.\end{align}
+Let's verify this
+\begin{equation}
+\begin{aligned}
+  \frac{\mathscr{P}}{E} \mp i \pi \delta(E) & = \frac{E}{E^2 + \epsilon^2} \mp i \pi \frac{\epsilon}{\pi(E^2 + \epsilon ^2)}\\
+                                               & = \frac{E \mp i\epsilon}{E^2 + \epsilon^2}\\
+                                                              & = (E\pm i\epsilon)^{-1}
+.\end{aligned}
+\end{equation}
+Why write it this way? Because these two functions have special meanings. First, let's look at function \ref{eq:2-25}. When $|E|\gg\epsilon$, the function behaves like $\frac{1}{E}$. The key is that when $|E| \to 0$, it can be understood as $\frac{E}{\epsilon^2}$ over a very small range, approaching 0 linearly, so it excludes the divergent part. $\mathscr{P}$ is the principal value function, which is meaningful in the context of integration. That is, for any smooth function $f(E)$, we have:
+ \begin{equation}
+   \label{eq:2-28}
+   \int^{+\infty}_{-\infty} \frac{\mathscr{P}}{E}f(E) dE = \lim_{\epsilon\to 0^+} \left( \int_{-\infty}^{-\epsilon} \frac{f(E)}{E}dE + \int^{+\infty}_{+\epsilon} \frac{f(E)}{E}dE \right) 
+ .\end{equation}
+ We need to prove that under integration
+ \begin{equation}
+   \lim_{\epsilon\to 0^+} \frac{E}{E^2 + \epsilon^2} = \frac{\mathscr{P}}{E}
+ .\end{equation}
+Let's see
+\begin{equation}
+  \int^{\infty}_{-\infty} \lim_{\epsilon \to 0^+} \frac{E}{E^2 + \epsilon^2} f(E) dE
+.\end{equation}
+We can use the properties of even and odd functions. Any function can be split into the sum of an even and an odd function as follows
+\begin{equation}
+  f(E) = \frac{f(E)+ f(-E)}{2} + \frac{f(E)-f(-E)}{2}  = f_{\text{even}}(E) + f_{\text{odd}}(E)
+.\end{equation}
+For $f_{\text{even}}$, the integral is 0, consistent. For $f_{\text{odd}}$, let's look
+\begin{equation}
+  \begin{aligned}
+  \int^{\infty}_{-\infty}\lim_{\epsilon \to 0^+} \frac{E}{E^2 + \epsilon^2} f_{\text{odd}}(E)dE &= 2 \int_0^{+\infty} \lim_{\epsilon \to 0^+} \frac{E}{E^2 + \epsilon^2} f_{\text{odd}}(E)dE\\
+                                                                   & = 2 \lim_{\epsilon \to 0^+}\left(\int_0^{+\epsilon}  \frac{E}{E^2 + \epsilon^2} f_{\text{odd}}(E)dE+\int_{+\epsilon}^{+\infty}  \frac{E}{E^2 + \epsilon^2} f_{\text{odd}}(E)dE\right)\\
+\end{aligned}
+.\end{equation}
+In the first integral, we have $\epsilon > E$, so in this sense, when $\epsilon \to 0 $, the first term of the above equation is 0. For the second term, we can first let the denominator's epsilon go to 0 while keeping the integral term, because it is a higher-order infinitesimal.
+Thus the above equation can be written as
+\begin{equation}
+  \begin{aligned}
+    \int^{\infty}_{-\infty}\lim_{\epsilon \to 0^+} \frac{E}{E^2 + \epsilon^2} f_{\text{odd}}(E)dE &= 2\lim_{\epsilon \to 0^+} \int^{+\infty}_{+\epsilon} \frac{f_{\text{odd}}(E)}{E}dE\\
+                                                                                            & =  \lim_{\epsilon\to 0^+} \left( \int_{-\infty}^{-\epsilon} \frac{f(E)}{E}dE + \int^{+\infty}_{+\epsilon} \frac{f(E)}{E}dE \right) 
+  \end{aligned}
+.\end{equation}
+Here we have shown their equivalence.
+
+Next, let's see that the second term is a form of the $\delta$ function. We verify the $\delta$ function in three steps:
+ \begin{enumerate}
+   \item For $E\neq 0$, $\lim_{\epsilon \to 0^+} \frac{\epsilon}{\pi(E^2+ \epsilon^2)} = 0$. When $E = 0$, $\lim_{\epsilon \to 0^+} \frac{\epsilon}{\pi(\epsilon^2)} \to +\infty$ ($\epsilon$ is a small positive number).
+   \item Normalization. We calculate the integral
+     \begin{equation}
+     \begin{aligned}
+       \int^{+\infty}_{-\infty} \frac{\epsilon}{\pi(E^2 + \epsilon^2)} dE
+     .\end{aligned}
+     \end{equation}
+Make the substitution $x = \frac{E}{\epsilon}$, then we have
+\begin{equation}
+\begin{aligned}
+  \int^{+\infty}_{-\infty} \frac{\epsilon}{\pi(E^2 + \epsilon^2)} dE &= \int^{+\infty}_{-\infty} \frac{\epsilon^2}{\pi(\epsilon^2 x^2+ \epsilon^2)}dx\\
+                                                       & =\frac{1}{\pi} \int^{+\infty}_{-\infty} \frac{1}{( x^2+ 1)}dx
+.\end{aligned}
+\end{equation}
+We can extend to the complex domain for calculation. We choose the upper semicircle. Since it is $0$ at infinity, this integral is just the residue at the pole in the upper semicircle multiplied by $2\pi i$. The pole in the upper half-plane is a simple pole at $x=i$. Thus the residue is
+ \begin{equation}
+   \lim_{x\to i}(x - i) \frac{1}{x^2 +1} = \frac{1}{2i}
+.\end{equation}
+The final result of the integral is $2\pi i \times \frac{1}{2i} = \pi$. Noting the $\frac{1}{\pi}$ in front, normalization is satisfied. This shows that this is indeed the $\delta$ function as we defined it.
+\end{enumerate}
+
+Summarizing the above understanding, we can drop the $\epsilon$ notation and write
+ \begin{equation}
+   \label{eq:2-37}
+   (E\pm i\epsilon)^{-1} = \frac{\mathscr{P}}{E}  \mp i\pi \delta(E)
+.\end{equation}
+
+\section{The S-matrix}
+In generally, we have a definite particle state at $t \to  -\infty$, which is the in state $\psi_\alpha^+$. We can measure the out state  $\psi_\beta^-$. The probability amplitude for the transition  $\alpha \to  \beta$ is thus scalar product
+\begin{equation}
+  S_{\beta \alpha} = (\psi_\beta^-,\psi_\alpha^+) = \braket{\psi_\beta^- |\psi_\alpha^+}
+.\end{equation}
+This matrix is known as the S-matrix. If there were no interactions, the in state and out state would be same , and the $S_{\beta\alpha}$ would be  $\delta(\alpha-\beta)$. There is one thing should be stressed that in and out status do not inhabit two different Hilbert spaces. Any 
+in state can be expanded as a sum of out status, with expansion coefficients given by the S-Matrix.
+
+Actually, the  $S_{\beta\alpha}$ must be unitary. To see this in greater detail, write
+ \begin{equation}
+\begin{aligned}
+  \int d\beta S^*_{\beta\gamma} S_{\beta\alpha} &= \int d\beta (\psi_{\beta}^-,\psi_{\gamma}^+)^*(\psi_\beta^-,\psi_\alpha^+)\\
+                                                & = \int d\beta (\psi_{\gamma}^+,\psi_{\beta}^-)(\psi_\beta^-,\psi_\alpha^+)\\
+                                                & = (\psi_{\gamma}^+,\int d\beta \psi_{\beta}^-(\psi_{\beta}^-,\psi_\alpha^+))\\
+                                                & = (\psi_\gamma^+,\psi_\alpha^+)
+.\end{aligned}
+\end{equation}
+The last equation is the completeness relation. Ok, maybe this is not familiar with us. We can use the Dirac-braket:
+\begin{equation}
+\begin{aligned}
+  \int d\beta S^*_{\beta\gamma} S_{\beta\alpha} &= \int d\beta (\psi_{\beta}^-,\psi_{\gamma}^+)^*(\psi_\beta^-,\psi_\alpha^+)\\ 
+                                                & = \int d\beta \braket{\psi_\gamma^+|\psi_\beta^-}\braket{\psi_\beta^- |\psi_\alpha^+}\\
+                                                & = \braket{\psi_\gamma^+| \psi_\alpha^+}
+.\end{aligned}
+\end{equation}
+Use eq.\ref{eq:2-15} we have 
+\begin{equation}
+  \int d\beta S_{\beta\gamma}^* S_{\beta\alpha} = \delta(\gamma - \alpha) \Leftrightarrow S^\dagger S = 1
+.\end{equation}
+
+It is often convenient instead of dealing with the as-matrix to work with an operator S, defined to have matrix elements 
+between free-particle states equal to the corresponding elements of the S-matrix:
+\begin{equation}
+  \label{eq:2-42}
+  \bra{\phi_\beta}S \ket{\phi_\alpha} = (\phi_\beta,S \phi_\alpha) \equiv S_{\beta\alpha} 
+.\end{equation}
+The form of S can get by use the eq.\ref{eq:2-12} combine \ref{eq:2-42}:
+\begin{equation}
+  \bra{\phi_\beta}S\ket{\phi_\alpha} = S_{\beta\alpha} = \braket{\psi_\beta^- | \psi_\alpha^+} =\bra{\phi_\beta}\Omega^\dagger(\infty)\Omega(-\infty) \ket{\phi_\alpha}
+.\end{equation}
+So 
+\begin{equation}
+ S =  \Omega^\dagger(\infty)\Omega(-\infty) \equiv U(+\infty,-\infty)
+.\end{equation}
+where 
+\begin{equation}
+  \label{eq:2-45}
+ U(\tau,\tau_0) \equiv \Omega^\dagger(\tau)\Omega(\tau_0) = \exp(iH_0\tau) \exp(-iH(\tau-\tau_0))\exp(-iH_0\tau_0)
+.\end{equation}
+You can get $\Omega$ from eq. \ref{eq:2-13}
+
+Let's return to eq.\ref{eq:2-21} for the in state $\psi_g^+$, but this time take  $t\to +\infty$. We must now close the contour of integration 
+for $E_\alpha$ in the lower half- $E_\alpha$-plane. By the method of residues, this contribution to the integral over  $E_\alpha$ is given by the value of the integrand at  $E_\alpha = E_\beta - i\epsilon$
+times a factor  $-2i\pi$. That is, in the limit  $\epsilon \to 0^+$, for $t\to +\infty$ the integral over $\alpha$ in  \ref{eq:2-21} has the asymptotic behavior
+\begin{equation}
+  \mathscr{I}^+_\beta \to -2i\pi e^{-iE_\beta t} \int d\alpha \delta(E_\alpha - E_\beta)g(\alpha) T_{\beta\alpha}^+ 
+.\end{equation}
+and hence, for $t\to +\infty$
+\begin{equation}
+  \psi^+_g(t) \to \phi_g(t) + \int d\beta \mathscr{I}_\beta^+ = \int d\beta e^{-iE_\beta t} \phi_{\beta} [g(\beta) - 2i\pi \int d\alpha \delta(E_\alpha - E_\beta)g(\alpha) T_{\beta\alpha}^+
+.\end{equation}
+The equality is because eq.\ref{eq:2-20}. And we can expanding eq.\ref{eq:2-19}:
+\begin{equation}
+  \psi_g^+(t) = \int d\alpha e^{-iE_\alpha t} g(\alpha) \psi_\alpha^+ = \int d\alpha e^{-iE_\alpha t} g(\alpha) \int d\beta \ket{\psi^-_\beta}\braket{\psi^-_\beta| \psi^+_\alpha} = \int d\alpha e^{-iE_\alpha t} g(\alpha) \int d\beta \psi_\beta^- S_{\beta\alpha}
+.\end{equation}
+Due to energy conservation between in and out state, $S_{\beta\alpha}$ must cantains a facctor  $\delta(E_\beta - E_\alpha)$, rearrange the equation above
+\begin{equation}
+  \psi_g^+(t) = \int d\beta \psi_\beta^- e^{-iE_\beta t} \int d\alpha g(\alpha) S_{\beta\alpha} = \int d\beta \phi_\beta e^{-iE_\beta t} \int d\alpha g(\alpha) S_{\beta\alpha}
+.\end{equation}
+The last equation used the defining property eq.\ref{eq:2-10}. Comparing this with our previous result, we find
+\begin{equation}
+  \int d\alpha g(\alpha) S_{\beta\alpha} = g(\beta) - 2i\pi \int d\alpha \delta(E_\alpha - E_\beta)g(\alpha) T_{\beta\alpha}^+
+.\end{equation}
+So 
+\begin{equation}
+  \label{eq:2-51}
+ S_{\beta\alpha} = \delta(\beta-\alpha) - 2i\pi \delta(E_\alpha - E_\beta)T_{\beta\alpha}^+
+.\end{equation}
+where T is eq.\ref{eq:2-18} .
+
+For a weak interaction V, we can neglect the difference between in and free-particle states, which gives
+\begin{equation}
+  S_{\beta\alpha} \approx \delta(\beta-\alpha) - 2i\pi \delta(E_\alpha - E_\beta) \bra{\phi_\beta} V \ket{\phi_\alpha}
+.\end{equation}
+This is known as the Born approximation. 
+
+Next, let us use the Lippann-Schwinger equations eq.\ref{eq:2-17} to give a proof of the orthonolmality of these states and
+the unitarity of the S-matrix without having to deal with limits at $t \to  \mp \infty$.
+
+First, using \ref{eq:2-17} on either the left-hand or  right-hand side of the matrix element $\bra{\psi_\beta^{\pm}} V \ket{\psi^{\pm}_{\alpha}}$, we have 
+\begin{equation}
+\begin{aligned}
+\bra{\psi_\beta^{\pm}} V \ket{\psi^{\pm}_{\alpha}} &= \bra{\psi_\beta^{\pm}} V \ket{\phi_\alpha} +  \bra{\psi_\beta^{\pm}} V(E_\alpha - H_0 \pm i\epsilon)^{-1} V \ket{\psi_\alpha^\pm}
+.\end{aligned}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+  \bra{\psi_\beta^{\pm}} V \ket{\psi^{\pm}_{\alpha}} &= \bra{\phi_\beta} V \ket{\psi_\alpha^\pm} + \bra{\psi_\beta^\pm}((E_\beta - H_0 \pm i\epsilon)^{-1}V)^\dagger V \ket{\psi_\alpha^\pm}\\
+                                                     &= \bra{\phi_\beta} V \ket{\psi_\alpha^\pm} + \bra{\psi_\beta^\pm}V^\dagger((E_\beta - H_0 \pm i\epsilon)^{-1})^\dagger V \ket{\psi_\alpha^\pm}\\
+                                                     &= \bra{\phi_\beta} V \ket{\psi_\alpha^\pm} + \bra{\psi_\beta^\pm}V^\dagger((E_\beta - H_0 \pm i\epsilon)^{-1})^\dagger V \ket{\psi_\alpha^\pm}\\
+                                                     &= \bra{\phi_\beta} V \ket{\psi_\alpha^\pm} + \bra{\psi_\beta^\pm}V(E_\beta - H_0 \mp i\epsilon)^{-1} V \ket{\psi_\alpha^\pm}
+.\end{aligned}
+\end{equation}
+The last equality is because they are ubitary operator and we should have a deeply understand about the operator at denominator. There is a tip is they are linear and you can understand by use index.
+Finally,we get
+\begin{equation}
+  \bra{\psi_\beta^{\pm}} V \ket{\phi_\alpha} +  \bra{\psi_\beta^{\pm}} V(E_\alpha - H_0 \pm i\epsilon)^{-1} V \ket{\psi_\alpha^\pm} = \bra{\phi_\beta} V \ket{\psi_\alpha^\pm} + \bra{\psi_\beta^\pm}V(E_\beta - H_0 \mp i\epsilon)^{-1} V \ket{\psi_\alpha^\pm}
+.\end{equation}
+By using eq.\ref{eq:2-18}
+\begin{equation}
+  (T_{\alpha\beta}^{\pm})^* - T_{\beta\alpha}^\pm =\bra{\psi_\beta^\pm}V(E_\beta - H_0 \mp i\epsilon) V \ket{\psi_\alpha^\pm} - \bra{\psi_\beta^{\pm}} V(E_\alpha - H_0 \pm i\epsilon)^{-1} V \ket{\psi_\alpha^\pm}
+.\end{equation}
+Summing over a complete set $\phi_\gamma$ of interediate states, this gives 
+\begin{equation}
+\begin{aligned}
+  &\quad\bra{\psi_\beta^\pm}V(E_\beta - H_0 \mp i\epsilon) V \ket{\psi_\alpha^\pm} - \bra{\psi_\beta^{\pm}} V(E_\alpha - H_0 \pm i\epsilon)^{-1} V \ket{\psi_\alpha^\pm}\\ &= \int d\gamma \bra{\psi_\beta^\pm}V(E_\beta - H_0 \mp i\epsilon)\ket{\phi_\gamma}\bra{\phi_\gamma} V \ket{\psi_\alpha^\pm} - \bra{\psi_\beta^{\pm}} V(E_\alpha - H_0 \pm i\epsilon)^{-1} \ket{\phi_\gamma}\bra{\phi_\gamma}V \ket{\psi_\alpha^\pm}\\
+  & = \int d\gamma (E_\beta - E_\gamma \mp i\epsilon) \bra{\psi_\beta^\pm} V \ket{\phi_\gamma} \bra{\phi_\gamma} V \ket{\psi_\alpha^\pm} - (E_\alpha - E_\gamma \pm i\epsilon)^{-1} \bra{\psi_\beta^\pm} V\ket{\phi_\gamma}\bra{\phi_\gamma} V \ket{\psi_\alpha^\pm}\\
+  & = - \int d\gamma (T_{\gamma\beta}^{\pm})^* T_{\gamma\alpha}^\pm \times([E_\alpha - E_\gamma \pm i\epsilon]^{-1} - [E_\beta - E_\gamma \mp i\epsilon]^{-1})
+.\end{aligned}
+\end{equation}
+So
+\begin{equation}
+  \label{eq:2-58}
+  (T_{\alpha\beta}^{\pm})^* - T_{\beta\alpha}^\pm = - \int d\gamma (T_{\gamma\beta}^{\pm})^* T_{\gamma\alpha}^\pm \times([E_\alpha - E_\gamma \pm i\epsilon]^{-1} - [E_\beta - E_\gamma \mp i\epsilon]^{-1})
+.\end{equation}
+Divide eq.\ref{eq:2-58} by $E_\alpha - E_\beta \pm 2i\epsilon$, which is the numerator of the expression in parentheses.
+\begin{equation}
+  \left(\frac{T_{\alpha\beta}^{\pm}}{E_\alpha - E_\beta \mp 2i\epsilon} \right)^* + \frac{T_{\beta\alpha}^{\pm}}{E_\beta - E_\alpha \mp 2i\epsilon} =  \int d\gamma \left( \frac{T_{\gamma\beta}^{\pm}}{E_\beta -E_\gamma \pm i\epsilon} \right) ^* \frac{T_{\gamma \alpha}^{\pm}}{E_\alpha  -E_\gamma \pm i\epsilon}
+.\end{equation}
+The $2\epsilon$s in the denominators on the left-hand side can be replaced with  $\epsilon$ s,
+\begin{equation}
+  \label{eq:2-60}
+  \left(\frac{T_{\alpha\beta}^{\pm}}{E_\beta - E_\alpha \pm i\epsilon} \right)^* + \frac{T_{\beta\alpha}^{\pm}}{E_\alpha - E_\beta \pm i\epsilon} = - \int d\gamma \left( \frac{T_{\gamma\beta}^{\pm}}{E_\beta -E_\gamma \pm i\epsilon} \right) ^* \frac{T_{\gamma \alpha}^{\pm}}{E_\alpha  -E_\gamma \pm i\epsilon}
+.\end{equation}
+Next, let us use \ref{eq:2-60} and \ref{eq:2-17} to get the {\color{red}orthonormal}
+\begin{equation}
+  \braket{\psi_\beta^\pm|\psi_\alpha^{\pm}} = \braket{\phi_\beta|\phi_\alpha} + \left(\frac{T_{\alpha\beta}^{\pm}}{E_\beta - E_\alpha \pm i\epsilon} \right)^* + \frac{T_{\beta\alpha}^{\pm}}{E_\alpha - E_\beta \pm i\epsilon} + \int d\gamma \left( \frac{T_{\gamma\beta}^{\pm}}{E_\beta -E_\gamma \pm i\epsilon} \right) ^* \frac{T_{\gamma \alpha}^{\pm}}{E_\alpha  -E_\gamma \pm i\epsilon}
+.\end{equation}
+Here we just use \ref{eq:2-17} to expand the inner product. We can get from the algebra that 
+\begin{equation}
+  \braket{\psi_\beta^\pm|\psi_\alpha^{\pm}} = \braket{\phi_\beta|\phi_\alpha} = \delta(\beta - \alpha)
+.\end{equation}
+
+We can prove the unitary of S in the same way
+\begin{equation}
+  S_{\beta\alpha} = (\psi_\beta^-,\psi_\alpha^+) = \braket{\psi_\beta^- |\psi_\alpha^+} 
+.\end{equation}
+Using \ref{eq:2-17}
+\begin{equation}
+\begin{aligned}
+  S_{\beta\alpha} &= \braket{\phi_\beta + (E_\beta - H_0 -i\epsilon)^{-1}V\psi_\beta^- | \phi_\alpha + (E_\alpha -H_0 + i\epsilon)^{-1}V \psi^+_\alpha}\\
+                  & = \braket{\phi_\beta|\phi_\alpha} + \braket{\phi_\beta| (E_\alpha -H_0 + i\epsilon)^{-1}V \psi^+_\alpha} + \braket{(E_\beta - H_0 -i\epsilon)^{-1}V\psi_\beta^- |\phi_\alpha} \\ &\quad+ \braket{(E_\beta - H_0 -i\epsilon)^{-1}V\psi_\beta^- | (E_\alpha - H_0 +i\epsilon)V \psi^+_\alpha}\\
+                  & = \braket{\phi_\beta|\phi_\alpha} + (E_\alpha -E_\beta + i\epsilon)^{-1}\braket{\phi_\beta| V \psi^+_\alpha} + (E_\beta - E_\alpha +i\epsilon)^{-1}\braket{V\psi_\beta^- |\phi_\alpha} \\ &\quad+ \int d\gamma (E_\beta - H_0 +i\epsilon)^{-1}\braket{V\psi_\beta^- |\phi_\gamma} (E_\alpha -H_0 + i\epsilon)^{-1}\braket{\phi_\gamma| (E_\alpha -H_0 + i\epsilon)^{-1}V \psi^+_\alpha}\\
+                  & = \delta(\beta-\alpha) + (E_\alpha -E_\beta + i\epsilon)^{-1}T_{\beta\alpha}^+ + (E_\beta - E_\alpha +i\epsilon)^{-1}(T_{\alpha\beta}^-)^*\\ &\quad+ \int d\gamma (E_\beta - E_\gamma +i\epsilon)^{-1}(T_{\gamma\beta}^-)^* (E_\alpha -E_\gamma + i\epsilon)^{-1}T_{\gamma \alpha}^+
+.\end{aligned}
+\end{equation}
+This time multiply  \ref{eq:2-58} with $\delta(E_\alpha - E_\beta)$ 
+\begin{equation}
+  \begin{aligned}
+    \delta(E_\alpha - E_\beta) [(T_{\alpha\beta}^{\pm})^* - T_{\beta\alpha}^\pm] &= - \int d\gamma (T_{\gamma\beta}^{\pm})^* T_{\gamma\alpha}^\pm \times([E_\alpha - E_\gamma \pm i\epsilon]^{-1} - [E_\beta - E_\gamma \mp i\epsilon]^{-1})\delta(E_\alpha - E_\beta)\\
+\end{aligned}
+.\end{equation}
+In truly physical process, $E_\alpha$ must be equal with  $E_\beta$.
+So 
+ \begin{equation}
+ S_{\beta\alpha} = \delta(E_\alpha - E_\beta) S_{\beta\alpha}
+.\end{equation}
+Then we can simplify by using \ref{eq:2-37}
+\begin{equation}
+\begin{aligned}
+ &\delta(E_\alpha - E_\beta)\left((E_\alpha -E_\beta + i\epsilon)^{-1}T_{\beta\alpha}^+ + (E_\beta - E_\alpha +i\epsilon)^{-1}(T_{\alpha\beta}^-)^*\right)\\
+  =&\delta(E_\alpha -E_\beta)\left[\left( \frac{\mathscr{P}}{E_\alpha - E_\beta} -i\pi\delta(E_\alpha -E_\beta)\right)T_{\beta\alpha}^+ +    \left(\frac{\mathscr{P}}{E_\beta - E_\alpha} -i\pi\delta(E_\alpha -E_\beta)\right) (T_{\alpha\beta}^-)^*\right] \\
+  =&-i\pi\delta(E_\alpha -E_\beta)(T^+_{\beta\alpha} + (T_{\alpha\beta}^-)^*)
+.\end{aligned}
+\end{equation}
+The last equation is because eq.\ref{eq:2-28},$0$ is not within demoin. There is another term
+\begin{equation}
+  \begin{aligned}
+  &\int \delta(E_\alpha - E_\beta) d\gamma (E_\beta - E_\gamma +i\epsilon)^{-1}(T_{\gamma\beta}^-)^* (E_\alpha -E_\gamma + i\epsilon)^{-1}T_{\gamma \alpha}^+ \\
+  =& \int d \gamma \delta(E_\alpha -E_\beta) (T_{\gamma \beta}^-)^* T_{\gamma\alpha}^+ \frac{1}{E_\alpha - E_\beta}\left( \frac{1}{E_\beta - E_\gamma + i\epsilon} - \frac{1}{E_\alpha - E_\gamma + i\epsilon} \right) \\
+  =& \frac{1}{E_\alpha - E_\beta} \delta(E_\alpha -E_\beta)[(T_{\alpha\beta}^-)^* - T_{\beta\alpha}^+]\\
+  % =& \mp i\pi \delta(E_\alpha - E_\beta)[(T_{\alpha\beta}^-)^* - T_{\beta\alpha}^+]
+\end{aligned}
+.\end{equation}
+T-Matrix is unitary, and the spectrum is same at $t\to \infty$. So $(T_{\alpha\beta}^-)^* - T_{\beta\alpha}^+ = 0$
+You can get eq.\ref{eq:2-51}
+
+\section{Symmetries of the S-Matrix}
+In this section we will consider both what is meant by the invariance of the S-matrix under various symmetries, and what are the conditions on
+the Hamiltonian that will ensure such invariance properties.
+\begin{center}
+  \color{red} Lorentz Invariance
+\end{center}
+Suppose we define a unitary operator $U(\Lambda,a)$, when we say a theory is Lorentz-invariant, we mean the inner-product is invariance. We can write
+ \begin{equation}
+   S_{\beta\alpha} = (\psi_\beta^-,\psi_\alpha^+) = (U(\Lambda,a)\psi_\beta^-, U(\Lambda,a)\psi_\alpha^+)
+.\end{equation}
+Then using eq.\ref{eq:2-1}, we obtain the Lorentz covariance property of the S-matrix,
+\begin{equation}
+  \label{eq:2-70}
+\begin{aligned}
+ &S_{p_{1}^{\prime}, \sigma_{1}^{\prime}, n_{1}^{\prime} ; p_{2}^{\prime}, \sigma_{2}^{\prime}, n_{2}^{\prime} ; \cdots, p_{1}, \sigma_{1}, n_{1} ; p_{2}, \sigma_{2} ; \cdots} \\
+ &=\exp \left(i a_{\mu} \Lambda^{\mu}{}_{\nu} \left((p'_{1})^{\nu}+(p'_{2})^{\nu}+\cdots-p_{1}^{\nu}-p_{2}^{\nu}-\cdots\right)\right) \\
+ &\quad \times \sqrt{\frac{\left(\Lambda p_{1}\right)^{0}\left(\Lambda p_{2}\right)^{0} \cdots\left(\Lambda p_{1}^{\prime}\right)^{0}\left(\Lambda p_{2}^{\prime}\right)^{0} \cdots}{p_{1}^{0} p_{2}^{0} \cdots p_{1}^{\prime 0} p_{2}^{\prime 0} \cdots}} \\
+ &\quad \times \sum_{\bar{\sigma}_{1} \bar{\sigma}_{2} \cdots} D_{\bar{\sigma}_{1} \sigma_{1}}^{\left(j_{1}\right)}\left(W\left(\Lambda, p_{1}\right)\right) D_{\bar{\sigma}_{2} \sigma_{2}}^{\left(j_{2}\right)}\left(W\left(\Lambda, p_{2}\right)\right) \cdots \\
+ &\quad \times \sum_{\bar{\sigma}_{1}^{\prime} \bar{\sigma}_{2}^{\prime} \cdots} D_{\bar{\sigma}_{1}^{\prime} \sigma_{1}^{\prime}}^{\left(j_{1}^{\prime}\right) *}\left(W\left(\Lambda, p_{1}^{\prime}\right)\right) D_{\bar{\sigma}_{2}^{\prime} \sigma_{2}^{\prime}}^{\left(j_{2}^{\prime}\right) *}\left(W\left(\Lambda, p_{2}^{\prime}\right)\right) \cdots \\
+ &\quad \times S_{\Lambda p_{1}^{\prime}, \bar{\sigma}_{1}^{\prime}, n_{1}^{\prime} ; \Lambda p_{2}^{\prime}, \bar{\sigma}_{2}^{\prime}, n_{2}^{\prime} ; \cdots, \Lambda p_{1}, \bar{\sigma}_{1}, n_{1} ; \Lambda p_{2}, \bar{\sigma}_{2}, n_{2} ; \cdots}
+.\end{aligned}
+\end{equation}
+Primes are used to distinguish final from initial particles. In particular, since the left-hand side is independent of $a^\mu$ so must be the right-hand side.  And the S-matrix must vanishes when the four-momentum is unconserved. Therefore, we can write the
+part of the S-matrix that represents actual interactions among the particles in the form
+\begin{equation}
+  S_{\beta\alpha} - \delta(\beta - \alpha) =  -2\pi i M_{\beta\alpha} \delta^4(p_\beta-p_\alpha)
+.\end{equation}
+
+Eq.\ref{eq:2-70} is the definition of Lorentz invariance of the S-matrix. We need to
+formulate conditions on the Hamiltonian that would ensure the Lorentz invariance of the S-matrix. For this purpose, it will be convenient to work with the operator S
+\begin{equation}
+  S_{\beta\alpha} = \bra{\phi_\beta} S \ket{\phi_\alpha} 
+.\end{equation}
+We can use the unitary operator $U_0(\Lambda,a)$ to induces the transformation on these states:
+ \begin{equation}
+   \begin{aligned}
+    U(\Lambda, a) {\phi}_{p_{1}, \sigma_{1}, n_{1} ; p_{2}, \sigma_{2}, n_{2} ; \cdots}&=\exp \left(-i a_{\mu}\Lambda^{\mu}{}_{\nu} \left(p_{1}^{\nu}+p_{2}^{\nu}+\cdots\right)\right) \\
+        &\quad \times \sqrt{\frac{\left(\Lambda p_{1}\right)^{0}\left(\Lambda p_{2}\right)^{0} \cdots}{p_{1}^{0} p_{2}^{0} \cdots}} \sum_{\sigma_{1}^{\prime} \sigma_{2}^{\prime} \cdots} D_{\sigma_{1}^{\prime} \sigma_{1}}^{\left(j_{1}\right)}\left(W\left(\Lambda, p_{1}\right)\right) D_{\sigma_{2}^{\prime} \sigma_{2}}^{\left(j_{2}\right)}\left(W\left(\Lambda, p_{2}\right)\right) \cdots \\
+                        &\quad \times {\phi}_{\Lambda p_{1}, \sigma_{1}^{\prime}, n_{1} ; \Lambda p_{2}, \sigma_{2}^{\prime}, n_{2} ; \cdots}
+\end{aligned}
+.\end{equation}
+Then, to ensure \ref{eq:2-70} still holds, we obtain the commutor-relation.
+\begin{equation}
+  \label{eq:2-73}
+  U_0(\Lambda,a)^{-1} S U_0(\Lambda,a) = S
+.\end{equation}
+From eq.\ref{eq:2-73}, the commutor-relation of a momentum $P_0$, an angular momentum  $J_0$ , a boost generator  $K_0$ , and  $H_0$ with  $S$ can be induced, which is
+ \begin{equation}
+   [H_0,S] = [P_0,S] = [J_0,S] = [K_0,S] = 0 
+.\end{equation}
+
+In virtually all known field theories, the effect of interaction is to add an interaction term $V$ to the Hamiltonian, whilr leave the momentum and angular momentum unchanged:
+ \begin{equation}
+ H = H_0 + V, \quad P = P_0 ,\quad J=J_0 
+.\end{equation}
+We konw 
+\begin{equation}
+  [H_0,P_0] = [H_0,J_0] = 0 
+.\end{equation}
+For physical consistency, we must ask 
+ \begin{equation}
+  [V,P_0] = [V,J_0] = 0 
+.\end{equation}
+So it is easy to see $P_0$ and  $J_0$ commute with the operator  $U(t,t_0)$ defined by eq.\ref{eq:2-45} This leaves just the boost generator $K_0$ which we need to show commutes with S-operator.
+It is impossible to set the boost generator $K$  equal to its free-particle counterpart  $K_0$, because  $K$ and  $H$ is not commuute with each other. If  $K_0 = K$, we can induce  $H_0 = H$. Thus there is not the interaction.
+Thus we must also add a correction  $W$ to the boost generator:
+\begin{equation}
+  K = K_0 + W
+.\end{equation}
+With operator $V$ for  $H_0$, we find $P_0 = P$. So 
+\begin{equation}
+  \begin{aligned}
+    &[K_0^i,H_0] = [K^i,H]\\
+    \Rightarrow & [K_0,V] = -[W,H]
+  .\end{aligned}
+.\end{equation}
+Let us consider the commutator of $K_0$ with the operator  $U(t,t_0)$ fora finite  $t$ and  $t_0$. First:
+\begin{equation}
+  \begin{aligned}
+    {[K_0,\exp(iH_0t)]} &= [K_0,\sum^\infty_{n=0}(iH_0 t)^n]\\
+                        & =0+ [K_0,\sum^\infty_{n=1}\frac{1}{n!}(iH_0 t)^n]\\
+                        & = [K_0,H_0]\sum^\infty_{n=1} (it)^n\frac{1}{n!}(H_0)^{n-1} + H_0[K_0,\sum^\infty_{n=1}(it)^n\frac{1}{n!}(H_0t)^{n-1}]\\
+                        & = \sum_{n = 1}^\infty \sum_{k = 0}^{n-1}\frac{(it)^n}{n!} (H_0)^k[K_0,H_0](H_0)^{n-1-k}\\
+                        & = \sum_{n = 1}^\infty \sum_{k = 0}^{n-1}tP_0\frac{(it)^{n-1}}{n!} (H_0)^{n-1}\\
+                        & = \sum_{n = 1}^\infty tP_0\frac{(it)^{n-1}}{(n-1)!} (H_0)^{n-1}\\
+                        & = t P_0 \exp(iH_0t)
+  \end{aligned}
+.\end{equation}
+So does 
+\begin{equation}
+  [K,\exp(iHt)] = t P \exp(iHt) = tP_0 \exp(iHt)
+.\end{equation}
+Then we can caculate
+\begin{equation}
+  \label{eq:2-83}
+\begin{aligned}
+  {[K_0,U(\tau,\tau_0)]} &= [K_0,\exp(iH_0 \tau)]\exp(-iH(\tau-\tau_0))\exp(-iH_0\tau_0)\\
+  &\quad +\exp(iH_0 \tau)[K_0,\exp(-iH(\tau-\tau_0))]\exp(-iH_0\tau_0)\\
+  &\quad +\exp(iH_0 \tau)\exp(-iH(\tau-\tau_0))[K_0,\exp(-iH_0\tau_0)]\\
+  &= \tau P_0 U(\tau,\tau_0) -(\tau - \tau_0)P_0 U(\tau -\tau_0) - \tau_0 P_0 U(\tau,\tau_0) \\
+  &\quad- \exp(iH_0\tau)(W\exp(-iH(\tau - \tau_0))-\exp(-iH(\tau - \tau_0))W)\exp(-iH_0\tau_0)\\
+  &= -W(\tau) U(\tau,\tau_0) + U(\tau,\tau_0)W(\tau_0)
+.\end{aligned}
+\end{equation}
+The last equation is use $I = \exp(-iH_0\tau) \exp(i\eta_0\tau)$, and 
+\begin{equation}
+ W(t) \equiv \exp(iH_0 t) W \exp(-iH_0t)
+.\end{equation}
+$\lim_{t\to \infty} W(t)$ must vanish, since the interaction vanish at the infinite space. So 
+\begin{equation}
+  0 = [K_0,U(\infty,-\infty)] = [K_0,S]
+.\end{equation}
+
+We can use eq.\ref{eq:2-83} with $\tau = 0$ and  $\tau_0 = \mp \infty$ to show that
+\begin{equation}
+\begin{aligned}
+  &{[K_0,U(0,\mp \infty)]} = -W U(0,\mp \infty)\\
+ \Rightarrow & K \Omega(\pm \infty) = \Omega(\pm \infty) K_0
+.\end{aligned}
+\end{equation}
+It has the wonderful meaning in the physics. It is easily to get other relation
+\begin{equation}
+\begin{aligned}
+  P \Omega(\pm \infty) &= \Omega(\pm \infty) P_0 \\
+  J \Omega(\pm \infty) &= \Omega(\pm \infty) J_0 \\
+  H \Omega(\pm \infty) &= \Omega(\pm \infty) H_0 
+.\end{aligned}
+\end{equation}
+
+\begin{center}
+  \color{red} Internal Symmetries
+\end{center}
+There are various symmetries have nothing directly to do with Lorentz invariance, and further appear 
+the same in all inertial frames. Such a symmetry transformation T acts on the Hilbert space of physical
+states as a unitary operator U(T) that induces linear transformations on
+the indices labelling particle species
+\begin{equation}
+  \label{eq:2-88}
+  U(T)\psi_{p_1\sigma_1n_1;p_2\sigma_2n_2;\cdots}= \sum_{\overline{n}_1 \overline{n}_2\cdots} \mathscr{D}_{\overline{n}_1 n_1 }(T) \mathscr{D}_{\overline{n}_2 n_2 }(T)\cdots \psi_{p_1\sigma_1\overline{n}_1;p_2\sigma_2\overline{n}_2\cdots} 
+.\end{equation}
+In accordance with the general discuss in section \ref{sec:Symmetry}, the $U(T)$ must satisfy the group multiplication rule
+\begin{equation}
+ U(\overline{T})U(T) = U(\overline{T}T) 
+.\end{equation}
+Acting on \ref{eq:2-88} with $U(\overline{T})$, we see that the matries $\mathscr{D}$ satisfy the same rule
+\begin{equation}
+ \mathscr{D}(\overline{T}) \mathscr{D}(T) = \mathscr{D}(\overline{T}T) 
+.\end{equation}
+To ensure the scalar product normlization,  $\mathscr{D}(T$ must be unitary
+\begin{equation}
+ \mathscr{D}^\dagger(T) = \mathscr{D}^{-1}(T) 
+.\end{equation}
+Finally, taking the scalar product of the states obtained by acting with U(T) on one out state and one in state shows that $\mathscr{D}$ commutes with
+the S-matrix, in the sense that
+\begin{equation}
+  \label{eq:2-92}
+\begin{aligned}
+& \sum_{\bar{N}_{1} \bar{N}_{2} \cdots} \sum_{\bar{N}_{1}^{\prime} \bar{N}_{2}^{\prime} \cdots} \mathscr{D}_{\bar{N}_{1}^{\prime} n_{1}^{\prime}}^{*}(T) \mathscr{D}_{\bar{N}_{2}^{\prime} n_{2}^{\prime}}^{*}(T) \cdots \mathscr{D}_{\bar{N}_{1} n_{1}}(T) \mathscr{D}_{\bar{N}_{2} n_{2}}(T) \cdots \\
+&\quad \times S_{p_{1}^{\prime} \sigma_{1}^{\prime} \bar{N}_{1}^{\prime} ; p_{2}^{\prime} \sigma_{2}^{\prime} \bar{N}_{2}^{\prime} ; \cdots, p_{1} \sigma_{1} \bar{N}_{1} ; p_{2} \sigma_{2} \bar{N}_{2} ; \cdots} \\
+&=S_{p_{1}^{\prime} \sigma_{1}^{\prime} n_{1}^{\prime} ; p_{2}^{\prime} \sigma_{2}^{\prime} n_{2}^{\prime} ; \cdots, p_{1} \sigma_{1} n_{1} ; p_{2} \sigma_{2} n_{2} ; \cdots} 
+.\end{aligned}
+\end{equation}
+Eq.\ref{eq:2-92} is the definition of what we mean by a theory being invariant under the interal symmetry T, thus to derive eq.\ref{eq:2-92} we need to show that the same unitary operator $U(T)$ will induce transformation \ref{eq:2-88} on 
+both in and out states. This will be the case if there is an 'unperturbed' transformation operator $U_0(T)$ that induces
+these transformations on free-particle states
+\begin{equation}
+  U_0(T)\phi_{p_1\sigma_1n_1; p_2 \sigma_2 n_2\cdots} = \sum_{\overline{N}_1 \overline{N}_2\cdots}  \mathscr{D}_{\overline{N}_1 n_1}(T) \mathscr{D}_{\overline{N}_2 n_2}(T)\cdots \phi_{p_1\sigma_1 \overline{N}_1;p_2 \sigma_2 \overline{N}_2;\cdots}
+.\end{equation}
+and that commutes with both the free-particle and interaction parts of the Hamiltonian
+\begin{equation}
+  \begin{aligned}
+  U^{-1}_0(T)H_0 U_0(T) &= H_0\\
+  U^{-1}_0(T) V U_0(T) &= V
+\end{aligned}
+.\end{equation}
+From either the Lippmann-Schwinger equation eq.\ref{eq:2-17} or either eq.\ref{eq:2-12}, we see that the operator $U_0(T)$ will induce the transformations on in and out states as well as free-particles states, 
+ \begin{equation}
+ \Omega(\mp\infty) U_0(T) \phi_\alpha = U_0(T) U_0^{-1}(T) \Omega(\mp\infty) U_0(T) \phi_\alpha = U_0(T) \psi_\alpha
+.\end{equation}
+So we can taking $U_0(T)$ as  $U(T)$.
+
+As shown in Section \ref{sec:Symmetry}, we must take the form
+ \begin{equation}
+ U(T(\theta)) = \exp(i Q \theta) 
+.\end{equation}
+We can get the the form of $\mathscr{D}_{n'n}$ 
+\begin{equation}
+  \label{eq:2-97}
+  \mathscr{D}_{n'n}(T(\theta)) = \delta_{n'n} \exp(i q_n\theta) 
+.\end{equation}
+where $q_n$ are a set of real species-dependent numbers. Subsitude \ref{eq:2-97} into \ref{eq:2-92} we can get
+S must vanishes unless 
+ \begin{equation}
+   q_{n_1'} + q_{n_2'} + \cdots = q_{n_1} + q_{n_2} + \cdots 
+.\end{equation}
+which is the Conservation of Charge.
+
+\begin{center}
+  {\color{red} Parity} 
+\end{center}
+To the extent that the symmetry under the transformation $x\to -x$ is really valid, there must exist a unitary operator $P$ under which both in and out stats transform as a direct product of single-particle stats:
+ \begin{equation}
+   \label{eq:2-99}
+   P \psi^{\pm}_{p_1\sigma_1n_1;p_2\sigma_2n_2;\cdots} = \eta_{n_1}\eta_{n_2} \cdots \psi^\pm_{\mathscr{P}p_1 \sigma_1 n_1; \mathscr{P}p_2 \sigma_2 n_2;\cdots}
+.\end{equation}
+where $\eta_n$ is the intrinsic parity of particles. This is for massive particles. The parity conservation condition for the S-matrix is then
+ \begin{equation}
+   S_{p_1'\sigma_1'n_1';p_2'\sigma_2'n_2';\cdots, p_1\sigma_1n_1;p_2\sigma_2n_2;\cdots} = \eta^*_{n_1'}\eta_{n_2'}^* \cdots \eta_{n_1}\eta_{n_2} \cdots    S_{\mathscr{P}p_1'\sigma_1'n_1';\mathscr{P}p_2'\sigma_2'n_2';\cdots, \mathscr{P}p_1\sigma_1n_1 ;\mathscr{P}p_2\sigma_2n_2;\cdots}
+.\end{equation}
+Just the same as internal symmetries, an operator P satisfying eq.\ref{eq:2-99} will exist if the operator $P_0$ which is defined to act this way on
+free-particle states commutes with $V$ as well as $H_0$.
+
+There are others symmetry, but it is introduced with some physis facts that I don't know. So please see more detail on the book of weinberg.
+
+\section{Rates and Cross-Sections}
+The S-matrix $S_{\beta\alpha}$ is the probability amplitude for the transition  $\alpha\to \beta$, but what does this have to do with the transition rates and cross-sections measured by experimentailists? In what follows we will instead give a quick and
+easy derivation of the main results, actually more a mnemonic than a
+derivation.
+
+We consider our whole system of physical particles to be enclosed in a large box with a macroscopic volume V. For instance, we can take this box as a cube, but with points on opposite sides identified, so that the single-valuedness of the spatial wave function 
+requires the momenta to be quantized
+\begin{equation}
+  \label{eq:2-101}
+ p = \frac{2\pi}{L}(n_1,n_2,n_3) 
+.\end{equation}
+where $n_i$ are integers, and  $L^3 = V$. Then all three-dimensional delta-functions become
+ \begin{equation}
+   \label{eq:2-102}
+   \delta^3_V(p'-p) \equiv \frac{1}{(2\pi)^3} \int_V d^3x e^{i(p-p')x} = \frac{V}{(2\pi)^3}\delta_{p',p}
+.\end{equation}
+where $\delta_{p',p}$ is an ordinary Kronecker delta symbol. The last equality holds because eq.\ref{eq:2-101}
+In this case, when we have scalar products in a box which are not just sums of products of Kronecker deltas, but also contain a factor $\left( \frac{V}{(2\pi)^3} \right) ^N$, where N is the number of particles in the state.
+To calculate transition probabilties we should use states of unit norm, so let us introduce states normalized approximately for our box
+\begin{equation}
+\label{eq:2-103}
+  \psi^{Box}_\alpha \equiv \left(\frac{(2\pi)^3}{V}\right)^{\frac{N_\alpha}{2}} \psi_\alpha
+.\end{equation}
+with norm
+\begin{equation}
+  (\psi^{Box}_\beta,\psi^{Box}_\alpha) = \delta_{\beta\alpha}
+.\end{equation}
+Using eq.\ref{eq:2-103}, the S-matrix may be written
+\begin{equation}
+  S_{\beta\alpha} = [\frac{V}{(2\pi)^3}]^{\frac{(N_\alpha + N_\beta)}{2}} S_{\beta\alpha}^{Box}
+.\end{equation}
+
+If we just leave our particles in the box forever, then every poosible transition will occur again and again. To caculate a meaningful transition probability, we need to put our system in a time box. Here, we sippose that the interaction is tured on for only a time T.
+The immediate consequence is
+\begin{equation}
+  \label{eq:2-106}
+  \delta_T(E_\alpha-E_\beta) = \frac{1}{2\pi} \int^{\frac{T}{2}}_{-\frac{T}{2}} \exp(i(E_\alpha - E_\beta)t)dt
+.\end{equation}
+here $\frac{1}{2\pi}$ is to normalize the function when $t\to \infty$. The probability that a multi-particle system, which is a state $\alpha$ before the interaction is turned on, is found in a state  $\beta$ after the interaction is turned off, is
+ \begin{equation}
+   P(\alpha\to \beta) = | S_{\beta\alpha}^{Box} |^2 = \left[ \frac{(2\pi)^3}{V} \right]^{N_\alpha + N_\beta} |S_{\beta\alpha}|^2 
+.\end{equation}
+The number of one-particle box states in a momentum-space $d^3p$ is  $\frac{V d^3p}{(2\pi)^3}$. The reason is 
+\begin{equation}
+  p_i = \frac{2\pi n_i}{L}
+.\end{equation}
+When $n_i$ plus 1,  $\Delta p = \frac{2\pi}{L}$. So the number of states lies in the momentum-space volume $d^3p$  is  $\frac{V d^3p}{(2\pi)^3}$. We shall define the final-state interval $d\beta$ as a product of  $d^3p$ for each final particle, so the total number of states in 
+this range is 
+ \begin{equation}
+   d \mathscr{N}_\beta = \left[ \frac{V}{(2\pi)^3} \right]^{N_\beta} d\beta 
+.\end{equation}
+where 
+\begin{equation}
+  d\beta = d^3p_1 d^3 p_2 \cdots d^3p_N
+.\end{equation}
+Hence the total probability for the system to wind up in a range $d\beta$ of final states is
+ \begin{equation}
+   \label{eq:2-111}
+ dP(\alpha\to \beta) = P(\alpha\to \beta) d \mathscr{N}_\beta = \left[ \frac{(2\pi)^3}{V} \right]^{N_\alpha} |S_{\beta\alpha}|^2 d \beta
+.\end{equation}
+In this section, we are considering only the connected part of the S-matrix. For such states, we may define a delta function-free matrix element $M_{\beta\alpha}$:
+ \begin{equation}
+   \label{eq:2-112}
+   S_{\beta\alpha} \equiv -2i\pi \delta^3_V (\bm{p}_\beta - \bm{p}_\alpha) \delta_T(E_\beta-E_\alpha) M_{\beta\alpha}
+.\end{equation}
+eq.\ref{eq:2-102} and eq.\ref{eq:2-106}allows us to interpret the squares of delta functions in $|S_{\beta\alpha}|^2$ for  $\beta \neq \alpha|$ as
+\begin{equation}
+\begin{aligned}
+  {[\delta^3_V(\bm{p}_\beta - \bm{p}_\alpha)]^2} &=  \delta^3_V(\bm{p}_\beta - \bm{p}_\alpha)\delta^3_V(0) = \delta^3_V(\bm{p}_\beta - \bm{p}_\alpha) \frac{V}{(2\pi)^3}\\
+  [\delta_T(\bm{E}_\beta - \bm{E}_\alpha)]^2 &=  \delta_T(\bm{E}_\beta - \bm{E}_\alpha)\delta_T(0) = \delta_T(\bm{E}_\beta - \bm{E}_\alpha) \frac{T}{2\pi}
+.\end{aligned}
+\end{equation}
+Eq.\ref{eq:2-111} can give 
+\begin{equation}
+\begin{aligned}
+  dP(\alpha\to \beta) &= \left[ \frac{(2\pi)^3}{V} \right]^{N_\alpha}(4\pi^2)(\delta^3_V (\bm{p}_\beta - \bm{p}_\alpha) \delta_T(E_\beta-E_\alpha))^2|M_{\beta\alpha}|^2  d \beta\\
+                      & = 4 \pi^2 \left[ \frac{(2\pi)^3}{V} \right]^{N_\alpha -1} \frac{T}{2\pi} \delta^3_V (\bm{p}_\beta - \bm{p}_\alpha) \delta_T(E_\beta-E_\alpha) |M_{\beta\alpha}|^2 d\beta
+.\end{aligned}
+\end{equation}
+The definition of eq.\ref{eq:2-102} and \ref{eq:2-106}tell us if let V and T be very large, the delta function product here may be interpreted as an ordinary four-dimensional delta function $\delta^4(p_\beta - p_\alpha)$. In this limit, the transition probability is simply proportional to the time
+T during which the interaction is acting, with a coefficient that may be interpreted as a differential transition rate:
+ \begin{equation}
+   \label{eq:2-115}
+   \begin{aligned}
+   d \Gamma(\alpha\to \beta) &\equiv \frac{dP(\alpha\to \beta)}{T} \\
+                             &= (2\pi)^{3 N_\alpha -2} V^{1-N_\alpha} |M_{\beta\alpha}|^2 \delta^4(p_\beta - p_\alpha) d\beta
+ \end{aligned}
+.\end{equation}
+where now 
+\begin{equation}
+  S_{\beta\alpha} \equiv -2\pi i \delta^4(p_\beta-p_\alpha) M_{\beta\alpha} 
+.\end{equation}
+This is the master formula which is used to interpret calculations of S-matrix elements interms of predictions for actual experiments.
+
+There are two cases of special importance:\\
+$N_\alpha = 1$\\
+Here the volume $V$ cancels in eq. \ref{eq:2-111}, which gives the transition rate for a single-particle state $\alpha$ to decay into a general multi-particle state  $\beta$ as
+ \begin{equation}
+   \label{eq:2-117}
+   d\Gamma(\alpha \to \beta) = 2\pi |M_{\beta\alpha}|^2 \delta^4(p_\beta - p_\alpha) d\beta
+.\end{equation}
+This progress makes sense only if the time T during the interaction acts is much less than the mean lifetime $\tau_\alpha$ of the particle  $\alpha$ which is we can't ignore. So we can't pass to the 
+limit  $T\to \infty$ in $\delta_T(E_\alpha - E_\beta)$. So there is an unremovable width  $\Delta E \simeq 1 / T \gtrsim 1 / \tau_{\alpha}$. Eq.\ref{eq:2-117} is only useful if the 
+total decay rate $\frac{1}{\tau_\alpha}$ s much less than any of the characteristic
+energies of the process.\\
+$N_\alpha = 2$\\
+The rate is shown below
+ \begin{equation}
+   d\Gamma(\alpha - \beta) = (2\pi )^{4} \frac{1}{V} |M_{\beta\alpha}|^2 \delta^4(p_\beta - p_\alpha) d \beta 
+.\end{equation}
+ The flux of either particle at the position of the other particle is defined as the product of the density $\frac{1}{V}$ and the relative velocity $u_\alpha$:
+  \begin{equation}
+    \label{eq:2-119}
+  \Phi_\alpha = u_\alpha\frac{1}{V} 
+ .\end{equation}
+ Thus the differential cross-section is
+ \begin{equation}
+   \label{eq:2-120}
+   d \sigma(\alpha\to \beta) \equiv \frac{d\Gamma(\alpha\to \beta)}{\Phi_\alpha} = (2\pi)^4 u_\alpha^{-1} |M_{\beta\alpha}|^2 \delta^4(p_\beta - p_\alpha) d\beta
+ .\end{equation}
+
+ We next take up the question of the Lorentz transformation properties of rates and cross-sections. The Lorentz transformation of the relative rule eq.\ref{eq:2-70} for S-matrix is complicated by $D$. 
+ To avoid this complication, consider the absolute-value squard of  \ref{eq:2-70}, and sum over all spins. For instance, let us see an easy example
+ \begin{equation}
+ \begin{aligned}
+   S_{p_1',\sigma_1',p_1,\sigma_1} = \exp(ia_\mu \Lambda^{\mu}{}_{\nu}((p'_1)^\nu - p_1^\nu)) \times \sqrt{(\Lambda p_1)^0 (\Lambda p'_1)^0/(p_1^0 (p'_1)^0} \times \sum_{\overline{\sigma}_1} D_{\overline{\sigma}_1 \sigma_1} \sum_{\overline{\sigma}_1'} D^*_{\overline{\sigma}_1'\sigma_1'} \times S_{\Lambda p_1',\overline{\sigma}'_1,\Lambda p_1,\overline{\sigma}_1}
+ .\end{aligned}
+ \end{equation}
+ Then $|S|^2$ (Here S is a matrix element), and we summerize every spin for $S_{p_1',\sigma_1',p_1,\sigma_1}$, and f contains other terms.
+  \begin{equation}
+    \begin{aligned}
+      \sum_{\text{spin}}|S|^2 &= |f|^2 \sum_{\text{spin}} \left(\sum_{\overline{\sigma}''_1} D_{\overline{\sigma}''_1 \sigma_1} \sum_{\overline{\sigma}_1'''} D^*_{\overline{\sigma}_1'''\sigma_1'}\right)^*\sum_{\overline{\sigma}_1} D_{\overline{\sigma}_1 \sigma_1} \sum_{\overline{\sigma}_1'} D^*_{\overline{\sigma}_1'\sigma_1'} \\
+                              & = |f|^2 \sum_{\overline{\sigma}_1,\overline{\sigma}_1'}\\
+                              & = \sum_{\overline{\text{spin}}}|f|^2 
+    \end{aligned}
+ .\end{equation}
+ Here,we can sum with all the spin, only $p^0_1 \left( p_1' \right)^0 $ are not Lorentz invariant. Let define $R_{\beta\alpha}$
+  \begin{equation}
+    R_{\beta\alpha}\equiv \sum_{\text{spins}} |M_{\beta\alpha}|^2 \prod_{\beta}E \prod_{\alpha}E
+ .\end{equation}
+ which is lorentz-invariant. We can now write the spin-summed single-particle decay rate \ref{eq:2-117} as 
+ \begin{equation}
+   \sum_{\text{spins}} d \Gamma (\alpha\to \beta) = 2\pi E_\alpha^{-1}R_{\beta\alpha}  \delta^4(p_\beta-p_\alpha) d\beta (\prod_\beta E)^{-1}
+ .\end{equation}
+ The factor $d\beta (\prod_\beta E)^{-1}$ can be recognized as the product of the Lorentz-invariant momentum-space volume elements. And $R_{\beta\alpha}$ and  $\delta^4(p_\beta - p_\alpha)$ are Lorentz-invariant. Leaving just the non-invariant factor $\frac{1}{E_\alpha}$. So the last conclusion then is the energy has the same Lorentz transsformation property 
+ as $\frac{1}{E_\alpha}$.
+
+ Similarly, the spin-summed cross-section can be written as 
+ \begin{equation}
+   \sum_{\text{spins}} d \sigma = (2\pi)^4 u_\alpha ^{-1} E_1^{-1} E_2^{-1} R_{\beta\alpha} \delta^4(p_\beta - p_\alpha) d\beta(\prod_{\beta}E)
+ .\end{equation}
+ where $E_1$ and  $E_2$ are the energies of the two parti les in the initial state  $\alpha$. It is conventional to define the cross-section to be (when summed
+over spins) a Lorentz-invariant function of four-momenta, which means we must define the relative velocity  $u_\alpha$ in arbitary inertial frames so that  $u_\alpha E_1 E_2$ is a scalar. We give the definition 
+ \begin{equation}
+   u_\alpha = \frac{\sqrt{(p_1\cdot p_2)^2 - m_1^2m_2^2 }}{E_1E_2}
+.\end{equation}
+where $p_1,p_2$ and  $m_1,m_2$ are the four-momenta and mass of the two particles in the initial state  $\alpha$. Let us check if when particle 1 is at rest, $u_\alpha$ is the velocity of the other particle. In this situation
+ \begin{equation}
+   p_1 = (0,m_1) \quad p_2 = (\bm{p}_2,E_2)
+\end{equation}
+We can caculate
+\begin{equation}
+ u_\alpha = \frac{\sqrt{m_1^2 E_2^2 - m_1^2m_2^2} }{E_1 E_2} = \frac{\sqrt{m_1^2(\bm{p}_2)^2}}{m_1 E_2} = \frac{\bm{p}_2}{E_2} = \frac{\gamma m_2 v_2}{\gamma m_2} = v_2
+.\end{equation}
+The next, Let us check if  $u_\alpha E_1 E_2$ is the scalar.
+ \begin{equation}
+ u_\alpha E_1 E_2 = \sqrt{(p_1\cdot p_2)^2 - m_1^2 m_2^2}  
+.\end{equation}
+$p_1\cdot p_2$ and $m_1m_2$ are Lorenz scalar, so does  $u_\alpha E_1E_2$
+
+We turn to the interpretation of the so-called phase-space factor $\delta^4(p_\beta - p_\alpha) d\beta$, which appears in the general formula eq.\ref{eq:2-115} for transition rates. Here we specialize to the case of the 'center-of-mass' Lorentz
+frame, where the total three-momentum of the initial state vanishes
+\begin{equation}
+ \bm{p}_\alpha = 0 
+.\end{equation}
+If $N_\alpha = 1$, this is just the case of a particle decaying at rest.  Suppose the final state consists of particles with momenta $\bm{p}_1',\bm{p}_2',\cdots$, then 
+\begin{equation}
+ \delta^4(p_\beta - p_\alpha) d\beta = \delta^3(\bm{p}_1' + \bm{p}_2' + \cdots) \delta(E_1' + E_2' + \cdots -E_\alpha) d^3p_1' d^3p_2' \cdots 
+.\end{equation}
+Tomithe $\delta$-function can omit an integral, say $\bm{p}_1'$
+\begin{equation}
+  \delta^4(p_\beta - p_\alpha) d\beta \to \delta(E_1' + E_2' + \cdots - E_\alpha) d^3p_2' \cdots 
+.\end{equation}
+Remenber this identity equation
+\begin{equation}
+ \bm{p}_1' = -  \bm{p}_2' - \bm{p}_3' - \cdots 
+.\end{equation}
+Next let us see a simple case, there are just two particles in the final state, which gives
+\begin{equation}
+ \delta^4(p_\beta - p_\alpha)d\beta \to \delta(E_1' + E_2' - E)d^3 \bm{p} 
+.\end{equation}
+ where E is the energy of the initial particle, just as $E_1'$ and $E_2'$ are the energies of the final-state particles. In more detail, we can say
+\begin{equation}
+  \delta^4(p_\beta - p_\alpha)d\beta \to \delta(\sqrt{|p_1'|^2 + m_1'^2} + \sqrt{|p_1'|^2 + m_2'^2} - E) |\bm{p}_1'|^2 d|\bm{p}_1'| \Omega
+.\end{equation}
+where 
+\begin{equation}
+ \bm{p}_2' = -\bm{p}_1' \quad d\Omega = \sin \theta d\theta d\phi 
+.\end{equation}
+This can be simplified by using the standard formula we proof at other note
+\begin{equation}
+ \delta(f(x)) = \frac{\delta(x-x_0)}{|f'(x_0)|} 
+.\end{equation}
+where $f(x)$ is an arbitrary real function with a single simple zero at $x = x_0$.The zero of $E_1' + E_2' - E$ is 
+ \begin{equation}
+ k' = \frac{\sqrt{(E^2 - (m^\prime_1)^2 - (m^\prime_2)^2)^2 - 4(m^\prime_1)^2(m^\prime_2)^2 } }{2E} 
+.\end{equation}
+With derivative
+\begin{equation}
+\begin{aligned}
+  &\frac{d}{d|\bm{p}_1'|}(\sqrt{|p_1'|^2 + m_1'^2} + \sqrt{|p_1'|^2 + m_2'^2} - E) |_{|\bm{p}_1'| = k'} \\
+  =& \frac{k'}{E_1'} + \frac{k'}{E_2'}\\
+  =& \frac{k' E}{E_1'E_2'}
+.\end{aligned}
+\end{equation}
+we can thus drop the delta function and the differential $d|\bm{p}_1'|$, 
+\begin{equation}
+ \delta^4(p_\beta - p_\alpha) d\beta \to \frac{k'E_1'E_2'}{E}d\Omega 
+.\end{equation}
+So, eq.\ref{eq:2-117} can be rewritten as
+\begin{equation}
+  \frac{d\Gamma(\alpha\to \beta)}{d\Omega} = \frac{2\pi k'E_1'E_2'}{E}|M_{\beta\alpha}|^2 
+.\end{equation}
+and the differential cross-section for the two-body scattering process $12\to 1'2'$ is given by eq.\ref{eq:2-120} as 
+\begin{equation}
+  \frac{d\sigma(\alpha\to \beta)}{d\Omega} = \frac{(2\pi)^4 k'E_1'E_2'}{Eu_\alpha}|M_{\beta\alpha}|^2  
+.\end{equation}
+\section{Perturbation Theory}
+The technique that has historically been most useful in calculating the S-matrix is perturbation theory, an expansion in powers of the interaction
+term $V$ in the Hamiltonian $H= H_0 + V$. We have 
+\begin{equation}
+\begin{aligned}
+  S_{\beta\alpha} &= \delta(\beta - \alpha) - 2i\pi \delta(E_\beta - E_\alpha) T_{\beta\alpha}^+\\
+  T_{\beta\alpha}^+ &= (\phi_\beta, V\psi_\alpha^+)
+.\end{aligned}
+\end{equation}
+where $\psi_\alpha^+ = \phi_\alpha + \int d\gamma \frac{T_{\gamma\alpha}^+ \phi_\gamma}{E_\alpha - E_\gamma + i\epsilon}$. The perturbation series for $T_{\beta\alpha}^+$ is obtained by iteration
+\begin{equation}
+  \label{eq:2-144}
+  T_{\beta\alpha}^+ = V_{\beta\alpha} + \int d\gamma \frac{V_{\beta\gamma}V_{\gamma\alpha}}{E_\alpha - E_\gamma + i\epsilon} + \int d\gamma d\gamma'\frac{V_{\beta\gamma} V_{\gamma\gamma'}V_{\gamma'\alpha}}{(E_\alpha - E_\gamma + i\epsilon)(E_\alpha - E_{\gamma'}+ i\epsilon)} + \cdots 
+.\end{equation}
+The method of calculation based on eq.\ref{eq:2-144}, which dominated calculations of the S-matrix in the 1930s, is today known as old-fashioned
+perturbation theory. We will use another version of $S$ operator, known as time-dependent perturbation theory, which I induced on the other note. The result is
+ \begin{equation}
+   S = T\exp\left(-i \int^\infty_{-\infty} dt V(t)\right)
+.\end{equation}
+What we want is that the S-operator should commute with the operator $U_0(\Lambda,a)$ that produces Lorentz transformations on these free-particle states. Equivalently, the S-operator must commute with the generators of  $U_0(\Lambda,a)$:  $H_0, \bm{P}_0,\bm{J}_0,\bm{K}_0$. To satisfy this requirement, let's suppose $V(t)$ 
+is an integral over three-space
+ \begin{equation}
+   \label{eq:2-146}
+ V(t) = \int d^3x \mathscr{H}(\bm{x},t) 
+.\end{equation}
+and $\mathscr{H}(x)$ is a scalar that satisfy
+\begin{equation}
+  \label{eq:2-147}
+ U_0(\Lambda,a) \mathscr{H}(x) U_0^{-1}(\Lambda,a) = \mathscr{H}(\Lambda x + a) 
+.\end{equation}
+Then S may be written as a sum of four-dimensional integrals
+\begin{equation}
+  S = 1 + \sum^\infty_{n=1} \frac{(-i)^n}{n!} d^4x_1 \cdots d^4 x_n T{\mathscr{H}(x_1)\cdots \mathscr{H}(x_{n})} 
+.\end{equation}
+Everything is now manifestly Lorentz invariant, except for the time-ording of the operator product. Now, the time-ording of two 
+spacetimes points $x_1,x_2$ is Lorentz-invariant unless  $x_1-x_2$ space-like. But the space-like interval have no causal connection.
+We can say the commuator holds for space-like interval.
+ \begin{equation}
+   \label{eq:2-149}
+   [\mathscr{H}(x),\mathscr{H}(x')] = 0 
+.\end{equation}
+% Next, let us give a proof that an interaction \ref{eq:2-146} satisfying eqs.\ref{eq:2-147} \ref{eq:2-149} does leaf to an S-matrix with the correct Lorentz transformation properties. For an infinitesimal boost,
+% \begin{equation}
+%   U(\Lambda) = 1 + i \eta K_0 + \mathcal{O}(\eta^2)
+% .\end{equation}
+% let us use eq.\ref{eq:2-147} 
+% \begin{equation}
+% \begin{aligned}
+%   &\exp(-iK_0 \eta) \mathscr{H}(x) \exp(iK_0 \eta) = \mathscr{H}(x^i + \eta^t, t + \eta x^i)  \\
+%   \Rightarrow & -i [K_0,\mathscr{H}(x,t)] = t \nabla \mathscr{H}(x,t) + x \frac{\partial }{\partial t} \mathscr{H}(x,t) 
+% .\end{aligned}
+% \end{equation}
+% Then integrating over $x$ and setting  $t = 0$,
+%  \begin{equation}
+%    \begin{aligned}
+%      {[K_0,V]} = -[K_0, \int d^3x \mathscr{H}(x,0)] = -i \int d^3x x \left.\frac{\partial}{\partial t} \mathscr{H}(x,t)\right|_{t = 0} =-\int d^3x x[H_0, \mathscr{H}(x,t)]|_{t=0} = [H_0,W]
+%    \end{aligned}
+% .\end{equation}
+% where V is \ref{eq:2-149} and
+% \begin{equation}
+%   W \equiv - \int d^3x x \mathscr{H}(x,0)
+% .\end{equation}
+\section{Implication of Unitarity}
+The unitarity of the S-matrix imposes an interesting condition. Recall that in the general case, where the state $\beta$ may or may not be the same as the state  $\alpha$, the S-matrix can be written as 
+ \begin{equation}
+   S_{\beta\alpha} = \delta(\beta - \alpha) - 2\pi i \delta^4(p_\beta - p_\alpha) M_{\beta\alpha}
+.\end{equation}
+More detail, please check  eq.\ref{eq:2-112}. Then the unitarity condition then gives
+\begin{equation}
+  \begin{aligned}
+    \delta(\gamma - \alpha) &= \int d\beta S_{\beta\gamma}^* S_{\beta\alpha} \\
+                            & = \int d\beta  (\delta(\beta - \gamma) + 2\pi i \delta^4(p_\beta - p_\gamma) M^*_{\beta\gamma}) (\delta(\beta - \alpha) - 2\pi i \delta^4(p_\beta - p_\alpha) M_{\beta\alpha})\\
+                            & = \delta(\gamma - \alpha) + 2\pi i \delta^4(p_\alpha - p_\gamma)M^*_{\alpha\gamma} - 2\pi i \delta^4(p_\gamma - p_\alpha)M_{\gamma\alpha} + 4\pi^2 \int d\beta \delta^4(p_\beta - p_\gamma) \delta^4(p_\beta - p_\alpha) M^*_{\beta\gamma}M_{\beta\alpha}
+  \end{aligned}
+\end{equation}
+Cancelling the term $\delta(\gamma-\alpha)$, and for  $p_\gamma = p_\gamma$, we have
+ \begin{equation}
+   0 = i M^*_{\alpha\gamma} - i M_{\gamma\alpha} + 2\pi \int d\beta \delta^4(p_\beta - p_\alpha)M^*_{\beta\gamma}M_{\beta\alpha}
+.\end{equation}
+Let us consider an important and special case $\alpha = \gamma$
+ \begin{equation}
+  \label{eq:2-153}
+   \text{Im}M_{\alpha\alpha} = -\pi \int d \beta \delta^4(p_\beta - p_\alpha) |M_{\beta\alpha}|^2
+.\end{equation}
+Using eq.\ref{eq:2-115}, this can be expressed as a formula for the total rate for all reactions produced by an initial state $\alpha$ in a volume  $V$
+ \begin{equation}
+  \begin{aligned}
+   \Gamma_\alpha &\equiv \int d\beta \frac{d\Gamma(\alpha \to \beta)}{d\beta}\\
+                 &= (2\pi)^{3 N_\alpha -2} V^{1-N_\alpha}\int d\beta |M_{\beta\alpha}|^2 \delta^4(p_\beta - p_\alpha) \\
+                 & = -\frac{1}{\pi} (2\pi)^{3N_\alpha - 2} V^{1-N_\alpha} \text{Im} M_{\alpha\alpha}
+ \end{aligned} 
+.\end{equation}
+In particular,where $\alpha$ is a two-particular state, we can get
+ \begin{equation}
+   \text{Im}M_{\alpha\alpha} =- V^{2-1} \pi (2\pi)^{2 - 3\times 2} \Gamma_\alpha = -V \frac{1}{16 \pi^3} \Gamma_\alpha = -V \frac{1}{16 \pi^3} \sigma_\alpha \phi_\alpha = - \frac{u_\alpha \sigma_\alpha}{16 \pi^3}
+.\end{equation}
+where $\phi_\alpha$ is from  \ref{eq:2-119}, and $\sigma_\alpha$ is the total cross-section.
+
+The same progress for $SS^\dagger = 1$, we can get
+\begin{equation}
+  \label{eq:2-156}
+  \text{Im} M_{\alpha\alpha} = - \pi \int d\beta \delta^4(p_\beta - p_\alpha) |M_{\beta\alpha}|^2 
+.\end{equation}
+Putting \ref{eq:2-153} and \ref{eq:2-156}together, we can get an equation, called reciprocity relation.
+\begin{equation}
+  \int d \beta \delta^4(p_\beta - p_\alpha) |M_{\beta\alpha}|^2=\int d\beta \delta^4(p_\beta - p_\alpha) |M_{\beta\alpha}|^2 
+.\end{equation}
+or in other words
+\begin{equation}
+  \int d\beta c_\alpha \frac{d\Gamma(\alpha \to \beta)}{d\beta} = \int d\beta c_\beta \frac{d\Gamma(\beta \to \alpha)}{d\alpha}
+.\end{equation}
+We can use this equation to derive the H-theorem. To get more detail,please check P151 of the book.
+
+\chapter{The Cluster Decomposition Principle}
+\begin{enumerate}
+  \item Discuss the basis of statess containing arbitrary numbers of bosons and fermions;
+  \item Define the creation and annihilation operators;
+  \item Construct the Hamiltonians that yield S-matrices satisfying the cluster
+decomposition condition.
+\end{enumerate}
+\section{Bosons and Fermions}
+The Hilbert space of physical system is spanned by states, which can be free-particles , in-states or out states. 
+Here we deal with the free-particle states $\phi_{p_1,\sigma_1,n_1;p_2,\sigma_2,n_2;\cdots}$, but all results wll apply equally to in or out states.
+
+Firstly, let us consder the symmetry properties of these states. As far as we know, all particles are either bosons or fermions. Express in mathematical language, we have
+\begin{equation}
+  \label{eq:3-1}
+  \phi_{\cdots p \sigma n \cdots p' \sigma' n \cdots} = \pm    \phi_{\cdots p' \sigma' n \cdots p \sigma n \cdots}
+.\end{equation}
+where $+$ represent the bosons,  $-$ represent the fermions. In this section we shall offer a non-rigorous argument that all particles must be either bosons or fermions, 
+and then set set up normalization conditions for multi-bosons or multi-fermion states.
+
+Note that if two particles with momenta and spins $p,\sigma$ and  $p',\sigma'$ belong to identical species n, then the state-vectors  $\phi_{\cdots p\sigma n \cdots p'\sigma'n\cdots}$ and $\phi_{\cdots p'\sigma'n \cdots p\sigma n \cdots}$ represent
+the same physical state; If they are not the same state, the particles would be distingushed by their order in the labelling of the state-vector, which is not acceptable in the physics. Since the two 
+state-vectors are physically indistinguishable, they must belong to the same ray, and they must satisfy
+\begin{equation}
+  \label{eq:3-2}
+  \phi_{\cdots p \sigma n \cdots p'\sigma'n\cdots} = \alpha_n \phi_{\cdots p' \sigma' n \cdots p\sigma n\cdots}
+.\end{equation}
+where $\alpha_n$ is a complex number of unit absolute value. 
+
+The crux of the matter is to decide on what the phase factor  $\alpha_n$ may depend. If  $\alpha_n$ depends only on the sepcies index  $n$. Then interchanging the two particles in \ref{eq:3-2}again, we find
+\begin{equation}
+  \phi_{\cdots p \sigma n \cdots p' \sigma' n \cdots} = \alpha_n^2 \phi_{\cdots p \sigma b \cdots p' \sigma' n \cdots} \Rightarrow \alpha_n^2 =1
+.\end{equation}
+yielding \ref{eq:3-1} as the only two possibilities. Please check more detail on P171 of the book. The conclusion is whether the particles are of the same species or not, the state-vector wllbe taken to be symmetric under 
+interchange of any bosons with each other, or any bosons with any fermions, and antisymmetric with respect to interchange of any two fermions with each other.
+
+The normalization of these states must be defined in consistency with these symmetry conditions. For convenient, we use a label $q$ to denote all the quantum numbers of a single particle. The N-particle states are thus labelled $\phi_{q_1\cdots q_N}$.
+For $N = 0$, we have the vaccum state  $\phi_0$. For  $N=0$ and  $N=1$ the question of symmetry does not arise: so
+\begin{equation}
+\begin{aligned}
+  (\phi_0,\phi_0) &= 1\\
+  (\phi_{q'},\phi_{q}) &= \delta(q' - q)
+.\end{aligned}
+\end{equation}
+On the other hand, for $N=2$ , we must take
+ \begin{equation}
+   (\phi_{q_1',q_2'},\phi_{q_1q_2}) = \delta(q_1'-q_1)\delta(q_2'- q_2) \pm \delta(q_1'-q_2) \delta(q_2'-q_1)
+.\end{equation}
+the sign $\pm$ being  $-$ if both particles are fermions and  $+$ otherwise. The reason is  the states  $\phi_{q_1'q_2'}$ and  $\phi_{q'_2q'_1}$ are physically the same. So we have two cases for normalization.
+
+More generally,
+\begin{equation}
+  \label{eq:3-6}
+  (\phi_{q_1'q_2'\cdots q_M'},\phi_{q_1q_2\cdots q_N}) = \delta_{NM} \sum_{\mathscr{P}}\delta_{\mathscr{P}}\prod_{i}\delta(q_i - q'_{\mathscr{P}_i})
+.\end{equation}
+The sum here is over all permutations $\mathscr{P}$ of the integers $1,2,\cdots ,N$. Also, $\delta_{\mathscr{P}}$ is a sign factor equal to $-1$ if  $\mathscr{P}$ involves an odd permutation of fermions and $+1$ otherwise. 
+\section{Creation and Annihilation Operators}
+The creation operator  $a^\dagger(q)$ is defined as the operator that simply adds a particle with quantum $q$ at the front of the list of particles in the state
+ \begin{equation}
+   a^\dagger(q)\phi_{q_1q_2\cdots q_N} \equiv \phi_{qq_1q_2 \cdots q_N}
+.\end{equation}
+We can repeatedly act with operators to obtain multi-particle states $\phi_{q_1\cdots q_N}$
+\begin{equation}
+  a^\dagger(q_1)a^\dagger(q_2) \cdots a^\dagger(q_N)\phi_0 = \phi_{q_1\cdots q_N} 
+.\end{equation}
+The adjoint of $a^\dagger(q)$, which is called $a(q)$, can removes a particle from any state on which it acts, as we shall show. We call  $a(q)$ as an annihilation operator. In particular, when the particles $q,q_1\cdots q_N$ 
+are either all bosons or all fermions, we have
+\begin{equation}
+  \label{eq:3-9}
+  a(q)\phi_{q_1,q_2\cdots q_N} = \sum_{r = 1}^N (\pm)^{r-1}\delta(q-q_r)\phi_{q_1\cdots q_{r-1} q_{r+1}\cdots q_N}
+.\end{equation}
+with $+$ or  $-$ for bosons or fermions.
+
+Let us proof the equation. Calculate the scalar product $(\phi_{q_1'\cdots q'_M},a(q)\phi_{q_1\cdots q_N})$
+\begin{equation}
+\begin{aligned}
+  (\phi_{q_1'\cdots q'_M},a(q)\phi_{q_1\cdots q_N}) &= (a^\dagger\phi_{q_1'\cdots q'_M},\phi_{q_1\cdots q_N})\\
+                                                    & = (\phi_{qq_1'\cdots q'_M},\phi_{q_1\cdots q_N})
+.\end{aligned}
+\end{equation}
+We can using eq.\ref{eq:3-6}and rewritting the permutations as a sum over the inteher r that is permuted into the first place and over the others permutations $\bar{\mathscr{P}}$.
+\begin{equation}
+\begin{aligned}
+  (\phi_{qq_1'\cdots q'_M},\phi_{q_1\cdots q_N}) &= \delta_{M+1,N} \sum_{r = 1}^N (\pm)^{r-1}\sum_{\overline{\mathscr{P}}}\delta_{\bar{\mathscr{P}}}\delta(q-q_r)\prod^M_{i=1}\delta(q_i' - q_{\bar{\mathscr{P}}_i})\\
+                                                 &= \delta_{M,N-1}\sum_{r = 1}^N (\pm)^{r-1}\sum_{\overline{\mathscr{P}}}\delta_{\bar{\mathscr{P}}}\delta(q-q_r)\prod^M_{i=1}\delta(q_i' - q_{\bar{\mathscr{P}}_i})\\
+                                                 &= \sum_{r = 1}^N (\pm)^{r-1} \delta(q-q_r) (\phi_{q_1'\cdots q_M'},\phi_{q_1\cdots q_{r-1}q_{r+1}\cdots q_N})\\
+                                                 &= (\phi_{q_1'\cdots q_M'},\sum_{r = 1}^N (\pm)^{r-1} \delta(q-q_r)\phi_{q_1\cdots q_{r-1}q_{r+1}\cdots q_N})
+.\end{aligned}
+\end{equation}
+We can't ask $\phi_{q_1'\cdots q'_M}\equiv 0$ for every sitiuation, So eq.\ref{eq:3-9} holds for everything.
+
+Eq.\ref{eq:3-1}has an equivalent equation. Do the operator $a(q')q^\dagger(q)$on state $\phi_{q_1\cdots q_N}$
+\begin{equation}
+  a(q')a^\dagger(q)\phi_{q_1\cdots q_N} = \delta(q-q')\phi_{q_1\cdots q_N} + \sum_{r=1}^N(\pm)^r \delta(q'-q_r)\phi_{qq_1\cdots q_{r-1}q_{r+1}\cdots q_N}
+.\end{equation}
+Also, we have
+\begin{equation}
+  \begin{aligned}
+    a^\dagger(q) a(q') \phi_{q_1\cdot q_N} &=a^\dagger(q) \sum_{r=1}^N (\pm)^{r-1}\delta(q'-q_r)\phi_{q_1\cdots q_{r-1}\cdots q_{r+1}\cdots q_N}\\
+                                           & = (\pm)\sum_{r=1}^N (\pm)^{r}\delta(q'-q_r)\phi_{qq_1\cdots q_{r-1}\cdots q_{r+1}\cdots q_N}\\
+  \end{aligned}
+.\end{equation}
+So 
+\begin{equation}
+\begin{aligned}
+  &a(q')a^\dagger(q)\phi_{q_1\cdots q_N} \mp  a^\dagger(q) a(q') \phi_{q_1\cdot q_N}= \delta(q-q')\phi_{q_1\cdots q_N}\\
+  \Rightarrow &[a(q'),a^\dagger(q)]_{\pm} = \delta(q'-q)
+.\end{aligned}
+\end{equation}
+where the $+$ of the subscript represent commutation relation, and  $-$ reprensent anti-commutation relation. The conclusion is the creation and or annihilation operators for particles
+of two different species commute if either particle is a boson, and anticommute if both are fermions.
+
+We will now prove the fundamental theorem: {\color{red} any operator $\mathscr{O}$ may be expressed as a sum of products of creation and annihilation operators} 
+\begin{equation}
+  \mathscr{O} = \sum^\infty_{N=0}\sum^\infty_{M=0}\int dq_1'\cdots dq_N'dq_1\cdots dq_{M} a^\dagger (q_1')\cdots a^\dagger(q_N')a(q_M)\cdots a(q_1) C_{NM}(q_1'\cdots q_N'q_1\cdots q_M) 
+.\end{equation}
+We just need to show that $C_{NM}$ coefficients can be chosen to give the matrix elements of this expression any desired values. First, we can give  $(\phi_0,\mathscr{O} \phi_0)$ any desired value,
+irrespective of the values of $C_{NM}$ with  $N>0$ or  $M>0$.
+\begin{equation}
+\begin{aligned}
+  (\phi_0,\mathscr{O}\phi_0) =  &\sum^\infty_{N=0}\sum^\infty_{M=0}\int dq_1'\cdots dq_N'dq_1\cdots dq_{M}\\&\times(a (q_1')\cdots a(q_N')\phi_0, C_{NM}(q_1'\cdots q_N'q_1\cdots q_M) a(q_M)\cdots a(q_1)\phi_0)\\
+  =& (\phi_0, C_{00}\phi_0)\\
+  = & C_{00}(\phi_0,\phi_0) = C_{00}
+.\end{aligned}
+\end{equation}
+Now suppose that the same is true for all matrix elements of $\mathscr{O}$ between N and M particle states, with $N<L,M\le K$ or  $N\le L, M<K$; that is, these matrix have been given some desired values by
+an appropriate choice of the corresponding coefficients $C_{NM}$. Let us evaluate
+\begin{equation}
+\begin{aligned}
+  (\phi_{q_1'\cdots q_L'},\mathscr{O}\phi_{q_1\cdots q_K}) &= L!K! C_{LK}(q_1'\cdots q_L'q_1\cdots q_K ) + \text{other terms}\\
+.\end{aligned}
+\end{equation}
+where other terms involving with $N<L,M\le K$ or  $N\le L,M<K$.  $C_{NM}$ have already been given. We can give $C_{LK}$ what we need.
+
+For insance, consider any sort of additive operator  $F$ (like momentum,charge, etc.) for which
+ \begin{equation}
+   F_{q_1\cdots q_N} = (f(q_1)+ \cdots + f(q_N))\phi_{q_1\cdots q_N}
+.\end{equation}
+Such an operator can be written as
+\begin{equation}
+  F = \int dq a^\dagger(q)a(q)f(q)
+.\end{equation}
+In particular, the free-particle Hamiltonian is always
+\begin{equation}
+  H_0 = \int dq a^\dagger(q) a(q) E(q)
+.\end{equation}
+where $E(q)$ satisfy
+ \begin{equation}
+  E(q) = E(\bm{p},\sigma,n) = \sqrt{\bm{p}^2 + m_n^2} 
+.\end{equation}
+
+We will give the transformation properties of the creation and annihilation operators for various symmetries. Recall the Lorentz transformation property eq.\ref{eq:2-1}
+\begin{equation}
+\begin{aligned}
+  &U(\Lambda,a) a^\dagger(p,\sigma,n) U(\Lambda,a)^{-1}U(\Lambda,a) \phi_0 = U(\Lambda,a) \phi_{p,\sigma,n} \\
+  =& \exp(-a_\mu(\Lambda p)^\mu)\sqrt{\frac{(\Lambda p)^0}{p^0}} \sum_{\sigma'\sigma}D(W(\Lambda,p)) \phi_{\Lambda p,\sigma',n} \\
+  = &\exp(-a_\mu(\Lambda p)^\mu)\sqrt{\frac{(\Lambda p)^0}{p^0}} \sum_{\sigma'\sigma}D(W(\Lambda,p)) a(\Lambda p,\sigma',n) \phi_0 
+.\end{aligned}
+\end{equation}
+So 
+\begin{equation}
+  \label{eq:3-23}
+  U(\Lambda,a) a^\dagger(p,\sigma,n) U(\Lambda,a)^{-1} = \exp(-a_\mu(\Lambda p)^\mu)\sqrt{\frac{(\Lambda p)^0}{p^0}} \sum_{\sigma'\sigma}D(W(\Lambda,p)) a(\Lambda p,\sigma',n)
+.\end{equation}
+In the same way
+\begin{equation}
+  \label{eq:3-24}
+\begin{aligned}
+  Ca^\dagger(\bm{p},\sigma, n)C^{-1} &= \xi_n a^\dagger(\bm{p},\sigma, n^c)\\
+  Pa^\dagger(\bm{p},\sigma, n)P^{-1} &= \eta_n a^\dagger(-\bm{p},\sigma,n^c)\\
+  Ta^\dagger(\bm{p},\sigma, n)T^{-1} &= \zeta_n (-1)^{j-\sigma}a^\dagger(-\bm{p},-\sigma,n^c)
+.\end{aligned}
+\end{equation}
+For annihilation operator, we just need take the complex conjugate on both sides off the equation.
+\section{Cluster Decomposition and Connected Amplitudes}
+It is one of the fundamental principles of physics that experiments that are sufficiently separated in space have unrelated results.
+If this principle were not valid, then we could never make any predictions about any experiment without knowing everything sbout thr universe.
+
+In S-matrix theory, the cluster decomposition principle states that if multi-particle processes $\alpha_1 \to \beta_1, \alpha_2 \to \beta_2,\cdots ,\alpha_\mathscr{N}\to \beta_\mathscr{N}$ are studied in $\mathscr{N}$ very distant laboratories, then the S-matrix element for the overall process
+factorizes.
+\begin{equation}
+  S_{\beta_1 \alpha_1; \beta_2 \alpha_2; \cdots; \beta_\mathscr{N} \alpha_{\mathscr{N}}} \to S_{\beta_1 \alpha_1} S_{\beta_2 \alpha_2} \cdots S_{\beta_\mathscr{N}\alpha_\mathscr{N}} 
+.\end{equation}
+Suppose we define the connected part of the S-matrix, $S_{\beta\alpha}^C$ by the formula
+ \begin{equation}
+   \label{eq:3-26}
+   S_{\beta\alpha} = \sum_{\text{part}}(\pm)S^C_{\beta_1 \alpha_1}S^C_{\beta_2\alpha_2}\cdots 
+.\end{equation}
+ Here the sum is over all different ways of partitioning the particles in the state $\alpha,\beta$ into clusters $\alpha_1,\alpha_2 \cdots\allowbreak\beta_1\beta_2 \cdots$. The sign of $\pm$ according to whether the reattangments involve altogether an even or an add number of fermion interchanges, respectively. 
+
+If the states $\alpha$ and  $\beta$ each consist of just a single particle, say with quantum with quantum numbers  $q$ and  $q$ respectively, then we have
+ \begin{equation}
+   \label{eq:3-27}
+   S^C_{q'q} \equiv S_{q'q} = \delta(q'-q) 
+.\end{equation}
+
+For transitions between two-particle states, Eq.\ref{eq:3-26}reads 
+\begin{equation}
+  \begin{aligned}
+    S_{q_1'q_2',q_1q_2} &= S^C_{q_1'q_2'q_1q_2} + S^C_{q_1',q_1}S^C_{q_2',q_2} + S^C_{q_1',q_2}S^C_{q_2',q_1}\\
+                        &=  S^C_{q_1'q_2'q_1q_2} \pm \delta(q_1'-q_1)\delta(q_2'-q_2) + \delta(q_1'-q_2)\delta(q_2'-q_1)
+  .\end{aligned}
+.\end{equation}
+At the last equation, we have used \ref{eq:3-27}. The sign $pm$ is  $-$ if both particles are fermions. 
+
+The point of this definition of the connected part of the S-matrix is that the cluster decomposition principle is equivalent to the requirement
+that $S^C_{\beta\alpha}$ must vanish when any one or more of the particles in the states $\beta$ and/or $\alpha$ are far away in space from the others.
+The definition of  \ref{eq:3-26} can be rewritten as 
+\begin{equation}
+  S_{\beta\alpha} \to \sum^{(1)}(\pm)S^C_{\beta_{11}\alpha_{12}}S^C_{\beta_{12}\alpha_{12}}\cdots \times \sum^{(2)}(\pm) S^C_{\beta_{21}\alpha_{22}}\cdots \times \cdots 
+.\end{equation}
+Here $\beta$ and  $\alpha$ are grouped as cluster independent, and  $\sum^{(j)}$ is a sum over all diferent ways of partitioning the clusters  $\beta_j$ and  $\alpha_j$ into subclusters  $\beta_{j1},\beta_{j 2}\cdots$ and $\alpha_{j1},\alpha_{j 2}$.
+
+We have formulated the cluster decomposition principle in coordinate space, as the condition that $S_{\beta\alpha}^C$ vanishes if any particles in the states  $\beta$ or  $\alpha$ are far from any others.
+Let us reexpress this in momentum space. The coordinate space matrix elements are defined as a
+Fourier transform
+ \begin{equation}
+   \label{eq:3-30}
+   S^C_{x_1'x_2'\cdots;x_1x_2\cdots} \equiv \int d^3 \bm{p}_1'd^3 \bm{p}_2'\cdots d^3 \bm{p}_1d^3 \bm{p}_2\cdots S^C_{\bm{p}_1'\bm{p}_2'\cdots\bm{p}_1\bm{p}_2\cdots} e^{i\bm{p}'_1 \bm{x}_1'}e^{i\bm{p}'_2 \bm{x}_2'}\cdot  e^{i\bm{p}_1 \bm{x}_1}e^{i\bm{p}_2 \bm{x}_2}\cdots 
+.\end{equation}
+There are important thing.
+\begin{enumerate}
+  \item $S_{x'_1 x_1} =\braket{x'_1|x_1} =\int d^3p_1' d^3p_1 \braket{x'_1|p'_1} \braket{p_1|x_1} \braket{p_1'|p_1} = \int d^3p_1' d^3p_1 e^{ix_1'p_1'}e^{ix_1p_1} \braket{p_1'|p_1}$. This is why we use Fourier transform to connect position and momentum space.
+\end{enumerate}
+If $|S^C_{\bm{p}_1'\bm{p}_2'\cdots \bm{p}_1 \bm{p}}|$ were sufficiently well behaved then according to the Riemann-Lebesgue theorem7 the integral would vanish when any combination of spatial coordinates goes to infinity. But this constrict is too strong to unacceptable in physical.
+The reason is when we ensure $x_i-x_j$ unchange, and moving them to infinity.  $S^C_{x'_1 x'_2\cdots,x_1 x_2}$ couldn't vanishes. But \ref{eq:3-30} reads it is. We should we do? A $\delta-$function(divergence at some point) can help us. And in physical, we ask the conservation. So
+\begin{equation}
+ S_{\mathbf{p}_{1}^{\prime} \mathbf{p}_{2}^{\prime} \cdots, \mathbf{p}_{1} \mathbf{p}_{2} \cdots}^{\mathrm{C}}=  \delta^{3}\left(\mathbf{p}_{1}^{\prime}+\mathbf{p}_{2}^{\prime}+\cdots-\mathbf{p}_{1}-\mathbf{p}_{2}-\cdots\right) 
+ \times \delta\left(E_{1}^{\prime}+E_{2}^{\prime}+\cdots-E_{1}-E_{2}-\cdots\right) C_{\mathbf{p}_{1}^{\prime} \mathbf{p}_{2}^{\prime} \cdots, \mathbf{p}_{1} \mathbf{p}_{2} \cdots} 
+.\end{equation}
+Loosely speaking then, the cluster decomposition principle simply says that the connected part of the S-matrix, unlike the S-matrix itself, contains just a single momentum-conservation delta function.
+
+\section{Structure of the Interaction}
+What sort of Hamiltonian will yield  an S-matrix that satisfies the cluster decomposition principle? The Hamiltonian can be expressed as 
+\begin{equation}
+  H = \sum_{N=0}^\infty \sum_{M=0}^\infty \int dq_1'\cdots dq_N' dq_1 \cdots dq_M a^\dagger(q_1') \cdots a^\dagger(q_N')a(q_M)\cdots a(q_1)h_{NM}(q_1'\cdots q_N',q_1\cdots q_M)
+.\end{equation}
+with coefficient functions $h_{NM}$ that contain just a single three-dimensional momentum-conservation delta function 
+ \begin{equation}
+   \begin{aligned}
+     h_{NM}(\bm{p}_1'\sigma_1'n_1'\cdots \bm{p}_N'\sigma_N'n_N',\bm{p}_1\sigma_1n_1\cdots\bm{p}_M\sigma_Mn_M)=&\delta^3\left(\mathbf{p}_{1}^{\prime}+\mathbf{p}_{2}^{\prime}+\cdots-\mathbf{p}_{1}-\mathbf{p}_{2}-\cdots\right)\\ & \tilde{h}_{NM}(\bm{p}_1'\sigma_1'n_1'\cdots \bm{p}_N'\sigma_N'n_N',\bm{p}_1\sigma_1n_1\cdots\bm{p}_M\sigma_Mn_M)
+ .\end{aligned}
+.\end{equation}
+where $\tilde{h}_{NM}$ contains no delta function factors. The only single delta function guarantees that the S-matrix satisfies the cluster decomposition principle.
+\chapter{Quantum Fields and Antiparticles}
+We now have all the pieces needed to motivate the introduction of quantum fields. Let us see more detail in this chapter.
+\section{Free Fields}
+In eq.\ref{eq:2-146}, the interaction has been written as
+\begin{equation}
+ V(t) = \int d^3x \mathscr{H}(\bm{x},t) 
+.\end{equation}
+In order to satisfying the cluster decomposition principle we are going to construct $\mathscr{H}(x)$ out of creation and annihilation operators. As shown by eq.\ref{eq:3-23}, under Lorentz transormations each such operator is multiplied by a matrix that 
+depends on the momentum carried by that operator. How can we couple such operators together to make a scalar? The scheme is define annihilation fields $\psi_l^+(x)$ and creation fields  $\psi_l^-(x)$(Here the sign is related to energy):
+ \begin{align}
+   \psi^+_l(x) &= \sum_{\sigma n}\int d^3p\: u_l(x;\bm{p},\sigma,n)a(\bm{p},\sigma,n)\\
+   \psi^-_l(x) &= \sum_{\sigma n}\int d^3p \: v_l(x;\bm{p},\sigma,n)a^\dagger(\bm{p},\sigma,n)
+ .\end{align}
+ We need the cofeeicient to help us get at any time or position to get the same result, so under Lorentz transformations each is multiplied with a {\color{red} position-independent} matrix. 
+ \begin{align}
+   \label{eq:4-4}
+   U_0(\Lambda,a)\psi_l^+(x)U_0^{-1}(\Lambda,a) = \sum_{\overline{l}}D_{l\overline{l}}(\Lambda^{-1})\psi_{\overline{l}}^+(\Lambda x + a)\\
+   \label{eq:4-5}
+   U_0(\Lambda,a)\psi_l^-(x)U_0^{-1}(\Lambda,a) = \sum_{\overline{l}}D_{l\overline{l}}(\Lambda^{-1})\psi_{\overline{l}}^-(\Lambda x + a)
+ .\end{align}
+I'don't know why here choose the $\Lambda^{-1}$, Let us see more detail in the future. From the property of homomorphism, we have
+\begin{equation}
+ D(\Lambda^{-1})D(\overline{\Lambda}^{-1}) = D(\Lambda^{-1} \overline{\Lambda}^{-1}) = D((\overline{\Lambda}\Lambda)^{-1})
+.\end{equation}
+
+Once we have learnd how to construct fields satisfying the Lorentz transormation rules and we will be able to construct the interaction fensity as 
+\begin{equation}
+  \label{eq:4-7}
+  \mathscr{H}(x) = \sum_{NM} \sum_{\ell'_1\cdots \ell'_N}\sum_{\ell_1 \cdots \ell_M}g_{\ell'_1 \cdots \ell'_N,\ell_1 \cdots \ell_M} \psi^-_{\overline{\ell}'_1}(x) \cdots \psi^-_{\overline{\ell}'_N}(x) \psi^+_{\ell_1}(x)\cdots \psi^+_{\ell_M}(x)
+.\end{equation}
+$\mathscr{H}(x)$ is a Lorentz scalar if $g_{\ell'_1\cdots \ell'_N, \ell_1\cdots \ell_M}$ are Lorentz covariant:
+\begin{equation}
+ \sum_{\ell_{1}^{\prime} \cdots \ell_{N}^{\prime}} \sum_{\ell_{1} \cdots \ell_{M}} D_{\ell_{1}^{\prime} \bar{\ell}_{1}^{\prime}}\left(\Lambda^{-1}\right) \cdots D_{\ell_{N}^{\prime} \bar{\ell}_{N}^{\prime}}\left(\Lambda^{-1}\right) D_{\ell_{1} \bar{\ell}_{1}}\left(\Lambda^{-1}\right) \cdots D_{\ell_{M} \bar{\ell}_{M}}\left(\Lambda^{-1}\right) \\
+\quad \times g_{\ell_{1}^{\prime} \cdots \ell_{N}^{\prime} \ell_{1} \cdots \ell_{M}}=g_{\bar{\ell}_{1}^{\prime} \cdots \bar{\ell}_{N}^{\prime} \bar{\ell}_{1} \cdots \bar{\ell}_{M}} . 
+.\end{equation}
+
+Now, what shall we take as the coefficient functions $u_\ell(x;\bm{p},\sigma,n)$ and $v_\ell(x;\bm{p},\sigma,n)$? The key is we must ensure eq.\ref{eq:4-4} and eq.\ref{eq:4-5}. The transformation rules for annihilation are shown by \ref{eq:3-23}. We can
+give the rules for creation and annihilation feilds
+\begin{equation}
+\begin{aligned}
+  U_{0}(\Lambda, b) \psi_{\ell}^{+}(x) U_{0}^{-1}(\Lambda, b)&=\sum_{\sigma \bar{\sigma} n} \int d^{3}(\Lambda p) u_{\ell}(x ; \mathbf{p}, \sigma, n) \\
+  &\quad \times \exp (i(\Lambda p) \cdot b) D_{\sigma \bar{\sigma}}^{\left(j_{n}\right)}\left(W^{-1}(\Lambda, p)\right) \sqrt{p^{0} /(\Lambda p)^{0}} a\left(\mathbf{p}_{\Lambda}, \bar{\sigma}, n\right)
+.\end{aligned}
+\end{equation}
+and 
+\begin{equation}
+\begin{aligned}
+  U_{0}(\Lambda, b) \psi_{\ell}^{-}(x) U_{0}^{-1}(\Lambda, b)&=\sum_{\sigma \bar{\sigma} n} \int d^{3}(\Lambda p) v_{\ell}(x ; \mathbf{p}, \sigma, n) \\
+                                                             &\quad \times \exp (-i(\Lambda p) \cdot b) D_{\sigma \bar{\sigma}}^{\left(j_{n}\right) *}\left(W^{-1}(\Lambda, p)\right) \sqrt{p^{0} /(\Lambda p)^{0}} a^{\dagger}\left(\mathbf{p}_{\Lambda}, \bar{\sigma}, n\right) 
+.\end{aligned}
+\end{equation}
+Here $j_n$ is the spn of particles of species  $n$, and  $\bm{p}_\Lambda$ is the three-vector part of $\Lambda p$. We know  $\frac{d^3 p}{p^0}$ is Lorentz-invariant, so we replace $d^3p$ with  $d^3(\Lambda p) p^0 /(\Lambda p)^0$. So the numerator and denominator under the radical sign are swapped.
+And the coefficients must satisfy
+
+\begin{equation}
+  \begin{aligned}
+    \sum_{\overline{\ell}} D_{\ell\ell}(\Lambda^{-1})u_{\overline{\ell}}(\Lambda x + b; \bm{p}_{\Lambda}, \sigma, n) = \sqrt{p^0 / (\Lambda p)^0}
+                                                                                                     \times \sum_{\bar{\sigma}} D_{\bar{\sigma}\bar{\sigma}}^{(j_n)} \left( W^{-1}(\Lambda, p) \right) \exp \left( +i(\Lambda p) \cdot b \right) u_{\ell}(x; \bm{p}, \bar{\sigma}, n)
+\end{aligned}
+.\end{equation}
+and
+\begin{equation}
+\sum_{\overline{\ell}} D_{\ell\ell}(\Lambda^{-1})v_{\overline{\ell}}(\Lambda x + b; \bm{p}_{\Lambda}, \sigma, n) = \sqrt{p^0 / (\Lambda p)^0} \times \sum_{\bar{\sigma}} D_{\bar{\sigma}\bar{\sigma}}^{(j_n)*} \left( W^{-1}(\Lambda, p) \right) \exp \left( -i(\Lambda p) \cdot b \right) v_{\ell}(x; \bm{p}, \bar{\sigma}, n)
+.\end{equation}
+Both sides multiply $D^{-1}$, can give somewhat more conveniently
+\begin{equation}
+  \label{eq:4-13}
+    \sum_{\bar{\sigma}} u_{\overline{\ell}}(\Lambda x + b; \bm{p}_{\Lambda}, \sigma, n) D_{\bar{\sigma}\bar{\sigma}}^{(j_n)} \left( W(\Lambda, p) \right)= \sqrt{p^0 / (\Lambda p)^0}
+                                                                                                     \times \sum_{\overline{\ell}} D_{\overline{\ell}\ell}(\Lambda) \exp \left( +i(\Lambda p) \cdot b \right) u_{\ell}(x; \bm{p}, \bar{\sigma}, n)
+.\end{equation}
+and
+\begin{equation}
+  \label{eq:4-14}
+\sum_{\bar{\sigma}} v_{\overline{\ell}}(\Lambda x + b; \bm{p}_{\Lambda}, \sigma, n) D_{\bar{\sigma}\bar{\sigma}}^{(j_n)*} \left( W(\Lambda, p) \right)= \sqrt{p^0 / (\Lambda p)^0} \times  \sum_{\overline{\ell}} D_{\overline{\ell}\ell}(\Lambda)\exp \left( -i(\Lambda p) \cdot b \right) v_{\ell}(x; \bm{p}, \bar{\sigma}, n)
+.\end{equation}
+
+Now, sidering in turn three different types of proper orthochonous Lorentz transormation
+
+\begin{center}
+  \color{red} Translations
+\end{center}
+We let $\Lambda = 1$ and  $b$ arbitary. First,  $D_{\overline{\ell}\ell}(\mathbb{I}) = \delta_{\overline{\ell}\ell}$. Using \ref{eq:1-28},we can understand $W(1,p) = 1$. We can induce
+ \begin{equation}
+   \begin{aligned}
+     u_{\overline{\ell}}(x+b;\bm{p},\sigma,n) &= \exp(ip\cdot b)u_\ell(x;\bm{p},\sigma,n) \\
+     v_{\overline{\ell}}(x+b;\bm{p},\sigma,n) &= \exp(-ip\cdot b)v_\ell(x;\bm{p},\sigma,n) 
+   .\end{aligned}
+.\end{equation}
+Set $u_{\ell}(0;\bm{p},\sigma,n)= u(\bm{p},\sigma,n)$, we can give the form of $u,v$, which are 
+ \begin{equation}
+\begin{aligned}
+  u_l(x;\bm{p},\sigma,n) =  (2\pi)^{-\frac{3}{2}} e^{ipx} u_\ell(\bm{p},\sigma,n)\\
+  v_l(x;\bm{p},\sigma,n) =  (2\pi)^{-\frac{3}{2}} e^{-ipx} v_\ell(\bm{p},\sigma,n)
+.\end{aligned}
+\end{equation}
+The coeffcient is just for the normalization. We can write the fields
+\begin{equation}
+  \label{eq:4-17}
+\begin{aligned}
+  \psi_l^+(x) &= \sum_{\sigma,n}(2\pi)^{-\frac{3}{2}} \int d^3 p\, u_\ell(\bm{p},\sigma,n) e^{ip\cdot x} a(\bm{p},\sigma,n) \\ 
+  \psi_l^-(x) &= \sum_{\sigma,n}(2\pi)^{-\frac{3}{2}} \int d^3 p \,v_\ell(\bm{p},\sigma,n) e^{-ip\cdot x} a^\dagger(\bm{p},\sigma,n)
+.\end{aligned}
+\end{equation}
+Subsitude equations above into eq.\ref{eq:4-13} and eq.\ref{eq:4-14} 
+ \begin{align}
+   \label{eq:4-18}
+\sum_{\bar{\sigma}} u_{\bar{\ell}}(\bm{p}_{\Lambda}, \bar{\sigma}, n) D^{(j_n)}_{\bar{\sigma}\sigma}\left(W(\Lambda, p)\right) &= \sqrt{\frac{p^0}{(\Lambda p)^0}} \sum_{\ell} D_{\overline{\ell}\ell}(\Lambda) u_{\ell}(\bm{p}, \sigma, n)\\
+\label{eq:4-19}
+\sum_{\bar{\sigma}} v_{\overline{\ell}}(\bm{p}_{\Lambda}, \bar{\sigma}, n) D^{(j_n)*}_{\bar{\sigma}\sigma}\left(W(\Lambda, p)\right) &= \sqrt{\frac{p^0}{(\Lambda p)^0}} \sum_{\ell} D_{\overline{\ell}\ell}(\Lambda) v_{\ell}(\bm{p}, \sigma, n)
+\end{align} 
+
+\begin{center}
+  \color{red}Boost
+\end{center}
+
+Now take $\bm{p} = 0$, and let $\Lambda$ be the standard boost  $L(q)$ that takes a particle of mass m from rest to some four momentum  $q^\mu$. From eq.\ref{eq:2-18}
+\begin{equation}
+  W(\Lambda,p) \equiv L^{-1}(\Lambda p)\Lambda L(p) = L^{-1}(q) L(q) = 1
+.\end{equation}
+So $D^{(j_n)}_{\overline{\sigma}\sigma}(W(\Lambda,p)) = \delta_{\overline{\sigma}\sigma}$, we can rewrite eq.\ref{eq:4-18} and eq.\ref{eq:4-19}as
+\begin{align}
+  \label{eq:4-21}
+u_{\bar{\ell}}(\bm{q},\sigma, n)  &= \sqrt{\frac{m}{(q)^0}} \sum_{\ell} D_{\overline{\ell}\ell}(L(q)) u_{\ell}(0, \sigma, n)\\
+\label{eq:4-22}
+v_{\bar{\ell}}(\bm{q},\sigma, n)  &= \sqrt{\frac{m}{(q)^0}} \sum_{\ell} D_{\overline{\ell}\ell}(L(q)) v_{\ell}(0, \sigma, n)
+.\end{align}
+If we know the quantities $u_\ell(0,\sigma,n)$ and $v_\ell(0,\sigma,n)$ for zero momnetum, then for a given representation $D(\Lambda) $ , we know  $u_\ell,v_\ell$ for all $\bm{p}$.
+
+\begin{center}
+  \color{red} Rotation
+\end{center}
+We also let $\bm{p} = 0$, but this time we let $\bm{p}_\Lambda = 0 $ too. Obviously, $\Lambda$ is a rotation  $R$. Then, for coeffcients , $u_{\overline{\ell}}$ and $v_{\overline{\ell}}$ satisfy
+\begin{align}
+  \label{eq:4-23}
+  \sum_{\bar{\sigma}} u_{\bar{\ell}}(0, \bar{\sigma}, n) D^{(j_n)}_{\bar{\sigma}\sigma}\left(R\right) &=  \sum_{\ell} D_{\overline{\ell}\ell}(R) u_{\ell}(0, \sigma, n)\\
+  \label{eq:4-24}
+\sum_{\bar{\sigma}} v_{\overline{\ell}}(0, \bar{\sigma}, n) D^{(j_n)*}_{\bar{\sigma}\sigma}\left(R\right) &=  \sum_{\ell} D_{\overline{\ell}\ell}(R) v_{\ell}(0, \sigma, n)
+.\end{align}
+
+Let us now return to the cluster decomposition principle. Inserting eq.\ref{eq:4-17} in eq.\ref{eq:4-7} and integrating over $\bm{x}$, the interaction Hamiltonian is
+\begin{equation}
+\begin{aligned}
+  V &= \int dx \, \mathscr{H}(x)\\
+    &= \int dx \sum_{NM} \sum_{\ell'_1\cdots \ell'_N}\sum_{\ell_1 \cdots \ell_M}g_{\ell'_1 \cdots \ell'_N,\ell_1 \cdots \ell_M} \sum_{\sigma_{1'},n_{1'}}\cdots \sum_{\sigma_{N'},n_{N'}} \sum_{\sigma_{1},n_{1}}\cdots \sum_{\sigma_{M},n_{M}}\int d^3 \bm{p}'_{1}\cdots \int d^3 \bm{p}'_N \int d^3 \bm{p}_{1}\cdots \int d^3 \bm{p}_M\\
+    &\quad \times (2\pi)^{-\frac{3}{2}(M+N)}v_{\ell'_1}(\bm{p}'_1 \sigma_1'n_1')\cdots v_{\ell'_N}(\bm{p}'_N \sigma_N'n_N') u_{\ell_1}(\bm{p}_1 \sigma_1 n_1) \cdots u_{\ell_M}(\bm{p}_M\sigma_M n_M) e^{i(p_1 + \cdots + p_M - p_1'-\cdots p_N')x}\\
+    &\quad \times a^\dagger(\bm{p}'_1 \sigma_1'n_1') \cdots a^\dagger(\bm{p}'_N \sigma_N' n_N') a(\bm{p}_M\sigma_M n_M) \cdots a(\bm{p}_1\sigma_1 n_1) \\
+    &= \sum_{NM} \sum_{\ell'_1\cdots \ell'_N}\sum_{\ell_1 \cdots \ell_M}g_{\ell'_1 \cdots \ell'_N,\ell_1 \cdots \ell_M} \sum_{\sigma_{1'},n_{1'}}\cdots \sum_{\sigma_{N'},n_{N'}} \sum_{\sigma_{1},n_{1}}\cdots \sum_{\sigma_{M},n_{M}}\int d^3 \bm{p}'_{1}\cdots \int d^3 \bm{p}'_N \int d^3 \bm{p}_{1}\cdots \int d^3 \bm{p}_M\\
+    &\quad \times (2\pi)^{3-\frac{3}{2}(M+N)}v_{\ell'_1}(\bm{p}'_1 \sigma_1'n_1')\cdots v_{\ell'_N}(\bm{p}'_N \sigma_N'n_N') u_{\ell_1}(\bm{p}_1 \sigma_1 n_1) \cdots u_{\ell_M}(\bm{p}_M\sigma_M n_M)\\
+    &\quad \times \delta(p_1 + \cdots + p_M - p_1'-\cdots p_N')a^\dagger(\bm{p}'_1 \sigma_1'n_1') \cdots a^\dagger(\bm{p}'_N \sigma_N' n_N') a(\bm{p}_M\sigma_M n_M) \cdots a(\bm{p}_1\sigma_1 n_1) 
+.\end{aligned}
+\end{equation}
+The interaction is manifestly of the form that will guarantee that the S-matrix satisfies the cluster decomposition principle. The cluster decomposition principle together with Lorentz invariance thus makes
+it natural that the interaction density should be constructed out of the annihilation and creation fields.
+
+If all we needed were to construct a scalar interaction density that satisfied the cluster decomposition principle, then we could combine an-
+nihilation and creation operators in arbitrary polynomials. However, for the Lorentz in-
+variance of the S-matrix it is necessary also that the interaction density
+satisfy the commutation condition. 
+\begin{equation}
+\begin{aligned}
+  &\quad[\psi^+_\ell(x),\psi^-_{\overline{\ell}}(y)]_{\mp} \\ &= [\sum_{\sigma',n'}(2\pi)^{-\frac{3}{2}} \int d^3 p\, u_\ell(\bm{p},\sigma,n) e^{ip\cdot x} a(\bm{p},\sigma,n),  \sum_{\sigma,n}(2\pi)^{-\frac{3}{2}} \int d^3 p' \,v_{\overline{\ell}}(\bm{p'},\sigma',n') e^{-ip'\cdot y} a^\dagger(\bm{p}',\sigma',n')]_\mp\\
+  &= \sum_{\sigma',n'}(2\pi)^{-\frac{3}{2}} \int d^3 p\, u_\ell(\bm{p},\sigma,n) e^{ip\cdot x}   \sum_{\sigma,n}(2\pi)^{-\frac{3}{2}} \int d^3 p' \,v_{\overline{\ell}}(\bm{p'},\sigma',n') e^{-ip'\cdot y} [a(\bm{p},\sigma,n),a^\dagger(\bm{p}',\sigma',n')]_\mp \\
+  &= \sum_{\sigma,n}(2\pi)^{-3} \int d^3 p\,u_\ell(\bm{p},\sigma,n)  v_{\overline{\ell}}(\bm{p},\sigma,n)e^{ip\cdot (x - y)}
+.\end{aligned}
+\end{equation}
+In general, the above equation does not vanish even $x-y$ is space-like. Using creation or annihilation fields alone is impossible to aviod causal problem. The last way is to combine annihilation and creation fields in linear combinations:
+ \begin{equation}
+   \label{eq:4-27}
+ \psi_\ell(x) \equiv \kappa_\ell \psi_\ell^+(x) + \lambda_\ell \psi_\ell^-(x) 
+.\end{equation}
+with the constants $\kappa$ and $\lambda$ and any other arbitrary constants in the fields
+adjusted so that for $x-y$ space-like
+\begin{equation}
+  \label{eq:4-28}
+[\psi_\ell(x),\psi_{\overline{\ell}}(y)]_{\mp} = [\psi_\ell(x),\psi^\dagger_{\overline{\ell}}(y)]_{\mp} = 0
+.\end{equation}
+which called causality condition.
+
+There is an obstacle to the construction of fields \ref{eq:4-27}satisfying \ref{eq:4-28}. The particle have some internal properties. For instance, if particles of species $n$ carry  $a$ value  $q(n)$ for the electric charge  $Q$, in the language of operator
+\begin{equation}
+\begin{aligned}
+  \relax
+  [Q,a(\bm{p},\sigma,n)] &= -q(n)a(\bm{p},\sigma,n)\\
+  [Q,a^\dagger(\bm{p},\sigma,n)] &= + q(n)a^\dagger(\bm{p},\sigma,n)
+.\end{aligned}
+\end{equation}
+Annihilate a particle will reduce a charge $q(n)$, otherwise, it will add a charge. So for a field, we must ask
+\begin{equation}
+  \label{eq:4-30}
+  [Q,\psi_\ell(x)] = -q_\ell \psi_\ell(x) 
+.\end{equation}
+then we ask $\mathscr{H}(x)$ commute with $Q$ by constructing it as a sum of products of fields  $\psi_{\ell_1} \psi_{\ell_2} \cdots$ and adjoints $\psi^\dagger_{m_1} \psi^\dagger_{m_2}\cdots$.
+\begin{equation}
+\begin{aligned}
+  \label{eq:4-31}
+  &[Q, \psi_{\ell_1} \psi_{\ell_2} \cdots\psi^\dagger_{m_1} \psi^\dagger_{m_2}\cdots] = (q_{\ell_1} + q_{\ell_2}+ \cdots - q_{m_1} - q_{m_2} - \cdots) \psi_{\ell_1} \psi_{\ell_2} \cdots\psi^\dagger_{m_1} \psi^\dagger_{m_2}\cdots= 0\\
+  \Rightarrow & q_{\ell_1} + q_{\ell_2}+ \cdots - q_{m_1} - q_{m_2} - \cdots = 0 .\end{aligned}
+\end{equation}
+Eq.\ref{eq:4-30}can induce that for a field $\psi_\ell$ we must ask $q(n) = \pm q_\ell$. This means a doubling of particle species carrying non-zero values of such quantum numbers. To ensure \ref{eq:4-31}, we need to give a pair of particles, they contain anti-quantum numbers, which are 
+particles and anti-particles.
+\section{Causal Scalar Fields} 
+We first consider one-component annihilation and creation fields $\phi^+(x)$ and  $\phi^-(x)$. They  are the scalar field with  $D(\Lambda) = 1$. Restricted to ratations, we have
+ \begin{equation}
+   \begin{aligned}
+     &\exp(i\mathscr{S}\theta) \phi = \exp(i s \theta) \phi = \phi \\
+     \Rightarrow & s = 0
+   .\end{aligned}
+\end{equation}
+Thus a scalar field describe particles of zero spin. Assuming for the moment that the field describes a single species of particle, then we can drop the species label n , spin label $\sigma$ and the field label  $\ell$. We can just get a number $u(0)$ and $v(0)$. It is convenient to set they are  $(2m)^{-\frac{1}{2}}$. Then 
+from eq.\ref{eq:4-21} and \ref{eq:4-22} . 
+\begin{equation}
+  u(\bm{p}) = (2p^0)^{-\frac{1}{2}} \quad v(\bm{p}) = (2p^0)^{-\frac{1}{2}}
+.\end{equation}
+Then \ref{eq:4-17} can be written as 
+\begin{align}
+  \label{eq:4-34}
+  &\phi^+(x) =  (2\pi)^{-\frac{3}{2}} \int d^3p \, (2p^0)^{-\frac{1}{2}} e^{ip\cdot x} a(\bm{p})\\
+  \label{eq:4-35}
+  &\phi^-(x) =  (2\pi)^{-\frac{3}{2}} \int d^3p \, (2p^0)^{-\frac{1}{2}} e^{-ip\cdot x} a^\dagger(\bm{p}) = (\phi^+(x))^\dagger
+.\end{align}
+The Hamiltonian density $\mathscr{H}(x)$ that is formed as a polynomial in $\phi^+(x)$ and  $ \phi^-(x)$ should satisfy $\ref{eq:4-7}$, and transform like a scalar. Let us check if  the $\mathscr{H}(x)$ commute  with $\mathscr{H}(y)$. For $\phi^+(x)$ and  $\phi^-(x)$, we have
+\begin{equation}
+  [\phi^+(x),\phi^+(y)]_{\mp} = 0
+  [\phi^-(x),\phi^-(y)]_{\mp} = 0
+.\end{equation}
+but
+\begin{equation}
+\begin{aligned}
+  \relax
+    [\phi^+(x),\phi^-(y)]_{\mp} &=  (2\pi)^{-3} \int d^3p d^3p'(2p^0)^{-\frac{1}{2}} (2p^{\prime 0})^{-\frac{1}{2}} e^{ipx - ip'y} \delta(\bm{p} - \bm{p}')\\
+                                & =  (2\pi)^{-3} \int d^3p \,(2p^0)^{-1}  e^{ip(x - y)}\\
+                                & \equiv G_+(x-y)
+\end{aligned}
+.\end{equation}
+where 
+\begin{equation}
+  \label{eq:4-38}
+  G_+(x) \equiv \frac{1}{(2\pi)^3}\int \frac{d^3p}{2p^0}e^{ipx}
+.\end{equation}
+This is manifestly Lorentz-invariant. We can evaluate $G_+(x)$ for space-like x by chossing the coordinate system so that 
+ \begin{equation}
+ x^0, |\bm{x}| = \sqrt{x^2}  
+.\end{equation}
+Then 
+\begin{equation}
+  \begin{aligned}
+  G_+(x) &= \frac{1}{(2\pi)^3} \int \frac{d^3p}{2\sqrt{\bm{p}^2 + m^2} } e^{i\bm{p}\cdot \bm{x}}\\
+         &= \frac{1}{(2\pi)^3} \int_0^\infty \frac{p^2 dp}{2\sqrt{\bm{p}^2 + m^2} }\int_{0}^{2\pi} d\varphi\int_{0}^{\pi} \sin \theta d\theta e^{i\bm{p}\cdot \bm{x}}\\
+         & = \frac{1}{(2\pi)^3} \int_0^\infty \frac{p^2 dp}{2\sqrt{\bm{p}^2 + m^2} }\int_{0}^{2\pi} d\varphi\int_{0}^{\pi} \sin \theta d\theta e^{ip_r \cos\theta \sqrt{x^2} }\\
+         & = \frac{2\pi}{(2\pi)^3}\int_0^\infty \frac{p^2 dp}{2\sqrt{\bm{p}^2 + m^2} } \int^\pi_0 -(d\cos\theta) e^{ip_r \cos\theta \sqrt{x^2} }\\
+         & = \frac{2\pi}{(2\pi)^3}\int_0^\infty \frac{p^2 dp}{2\sqrt{\bm{p}^2 + m^2} } \left.\frac{e^{ip_r \cos\theta \sqrt{x^2} }}{ip_r \sqrt{x^2} }\right|_\pi^0 \\
+         & = \frac{4\pi}{(2\pi)^3}\int_0^\infty \frac{p^2 dp}{2\sqrt{\bm{p}^2 + m^2} } \frac{\sin(|p| \sqrt{x^2} )}{|p| \sqrt{x^2} }
+\end{aligned}
+\end{equation}
+Changing the variable of integration to $u \equiv \frac{p}{m}$, this is
+\begin{equation}
+  G_+(x) = \frac{m}{4\pi^2 \sqrt{x^2} }\int^\infty_0 \frac{u d u}{\sqrt{1 + u^2}} \sin(m \sqrt{x^2} u )
+.\end{equation}
+This is a Bessel K-function. The important is it isn't 0. So what should we do? Instead of using only $\phi^+(x)$, suppose we try to construct  $\mathscr{H}(x)$ out of a linear combination
+\begin{equation}
+ \phi(x) \equiv \kappa \phi^+(x) + \lambda \phi^-(x) 
+.\end{equation}
+Let us check the commute-relation again:
+\begin{equation}
+\begin{aligned}
+  \relax 
+  [\phi(x),\phi^\dagger(y)]_{\mp} &= |\kappa|^2[\phi^+(x),\phi^-(y)]_\mp + |\lambda|^2 [\phi^-(x),\phi^+(y)]_{\mp}\\
+                                  &= (|\kappa|^2 \mp |\lambda|^2) \Delta_+(x-y)
+.\end{aligned}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+  \relax
+  [\phi(x),\phi(y)]_{\mp} &= \kappa \lambda([\phi^+(x),\phi-(y)] + [\phi^-(x),\phi+(y)])\\
+                          &= \kappa\lambda(1\mp 1) \Delta_+(x-y)
+.\end{aligned}
+\end{equation}
+Both of these will vanish if and only if the particle is a boson and $\kappa$ and  $\lambda$ are equal
+ \begin{equation}
+ |\kappa| = |\lambda| 
+.\end{equation}
+we can redefine the phases of the states to let $\kappa$ and  $\lambda$ equal. Then redefine  $\phi(x)$ to 
+absorb the the factor  $\kappa,\lambda$, which induce
+ \begin{equation}
+  \phi(x) = \phi^+(x) + (\phi^+)^\dagger(x) = \phi^\dagger(x)
+.\end{equation}
+The interaction density $\mathscr{H}(x)$ will commute with $\mathscr{H}(y)$ at space-like separation if
+formed as a normal-ordered polynomial in the self-adjoint scalar field $\phi(x)$.
+
+If the particles described by $\phi(x)$ carry some conserved quantum number, then  $\mathscr{H}(x)$ will
+conserve the quantum number if and only if each term in $\mathscr{H}(x)$ contains equal 
+numbers of operators $a(\bm{p})$ and $a(\bm{p})^\dagger$. But this is impossible if $\mathscr{H}(x)$ is 
+formed as a polynomial in $\phi(x) = \phi^+(x) + (\phi^+)^\dagger(x)$, the reason is expanding the terms of polynoial, we coldn't ensure ervery term have the same number if $\phi^+(x)$ and 
+ $\phi^-(x)$. 
+
+ To deal this problem, we must suppose that there are two spinless bosons, with the same mass m, but charges (the example of quantum number)  $+q$ and  $-q$, respectively. Let  $\phi^+(x)$ and  $\phi^{+c}(x)$ 
+ denote the annihilation fields for these particles, so 
+  \begin{align}
+    &[Q,\phi^+(x)]_- = -q \phi^+(x)\\
+    &[Q,\phi^{+c}(x)]_- = +q \phi^{+c}(x)
+ .\end{align}
+Define $\phi(x)$ as the linear combination
+ \begin{equation}
+   \phi(x) = \kappa \phi^+(x) + \lambda \phi^{+c\dagger}(x)
+.\end{equation}
+which has the same commutator with $Q$ 
+ \begin{equation}
+   [Q,\phi(x)] = -q\phi(x)
+.\end{equation}
+The commutator or anticommutator of $\phi(x)$ with its adjoint is then, at space-like separation
+\begin{equation}
+\begin{aligned}
+  \relax
+  [\phi(x),\phi^\dagger(y)]_{\mp} &= [\kappa \phi^+(x) + \lambda \phi^{+c\dagger}(x),\kappa^\dagger (\phi^+)^\dagger(y) + \lambda^\dagger \phi^{+c}(y)]_{\mp}\\
+                                  &= |\kappa|^2[\phi^+(x),\phi^{+\dagger}(y)]_{\mp} + |\lambda|^2[\phi^{+c\dagger},\phi^{+c}(y)]_{\mp}\\
+                                  &= (|\kappa|^2 \mp |\lambda|^2 )G_+(x-y)
+.\end{aligned}
+\end{equation}
+while $\phi(x)$ and  $\phi(y)$ automatically commute or anticommute with each other for all  $x$ and  $y$ because this fields destroy and create different
+particles. In deriving this result, we have tacitly assumed that the particle and antiparticle have the same mass, so that the commutators or anticommutators involve the same function $G_+(x-y)$. 
+
+By redefining the relative phase of states of those two particles, we can eliminate the common factor by redifining the field  $\phi$, so that
+ \begin{equation}
+   \phi(x) =  \phi^+(x) + \phi^{c+\dagger}(x)
+.\end{equation}
+or
+\begin{equation}
+  \phi(x) = \int \frac{d^3p}{(2\pi)^{\frac{3}{2}}(2p^0)^{\frac{1}{2}}}\left[ a(\bm{p})e^{ip\cdot x}+ a^{c \dagger}(\bm{p}) e^{-ip\cdot x}\right] 
+.\end{equation}
+This formula can be used both for purely neutral spinless particles that are their own antiparticles, in which case we can take $a^c(\bm{p}) = a(\bm{p})$.
+
+Let us now consider the effect of various symmetries on this field. From \ref{eq:3-24}, we can derive
+\begin{equation}
+\begin{aligned}
+  P \phi^+(x)  P^{-1} &= P \left(\int \frac{d^3p}{(2\pi)^{\frac{3}{2}}(2p^0)^{\frac{1}{2}}} a(\bm{p})e^{ip\cdot x}\right) P^{-1}\\
+                      &=  \int \frac{d^3p}{(2\pi)^{\frac{3}{2}}(2p^0)^{\frac{1}{2}}}P a(\bm{p})P^{-1}e^{ip\cdot x} \\
+                      &= \eta^* \int \frac{d^3p}{(2\pi)^{\frac{3}{2}}(2p^0)^{\frac{1}{2}}} a(-\bm{p})e^{ip\cdot x} \\
+                      &= \eta^*\int (-)^4 \frac{d^3p}{(2\pi)^{\frac{3}{2}}(2p^0)^{\frac{1}{2}}} a(\bm{p})e^{-ip\cdot x}\\
+                      & = \eta^*\phi^+(\mathscr{P}x)
+.\end{aligned}
+\end{equation}
+The same progress for $\phi^{c+\dagger}$, we can get
+ \begin{equation}
+   P \phi^{+c\dagger}P^{-1} = \eta^{c}\phi^{c+\dagger}(\mathscr{P}x)
+.\end{equation}
+Then we can do space inversion on the scalar field and get
+\begin{equation}
+ P\phi P^{-1} =  \eta^*\phi^+(\mathscr{P}x) + \eta^{c}\phi^{c+\dagger}(\mathscr{P}x)
+.\end{equation}
+To ensure the Lorentz invariant, we must ask 
+\begin{equation}
+  \eta^c = \eta^*
+.\end{equation}
+We now have
+\begin{equation}
+ P\phi(x)P^{-1} = \eta^* \phi(\mathscr{P}x)
+.\end{equation}
+These results also apply when the spinless particle is its own antiparticle for which $\eta^c = \eta$, and imply the intrinsic parity of such a particle is real $\eta = \pm 1$.
+
+The same progress can be applyed on Charge-conjugation and time revesion:
+ \begin{equation}
+ C \phi(x) C^{-1} = \zeta^* \phi^\dagger(x)
+.\end{equation}
+\begin{equation}
+ T\phi(x) T^{-1} = \zeta^* \phi(-\mathscr{P}x) 
+.\end{equation}
+\section{Causal Vector Fields}
+  We now take up the vector field, which transforms as a four-vector, the simplest non-trivial representation of the homogeneous Lorentz group. Here we are considering only 
+massice particles, for photon we can take limit of very small mass. For the moment we will  suppose  that only one species of particle is described by this field; then we shall
+consider the possibility that the field describes both a particle and a distinct antiparticle.
+
+In the four-vector representation of the Lorentz group, we can write
+\begin{equation}
+ D(\Lambda)^{\mu}{}_{\nu} \equiv \Lambda^{\mu}{}_{\nu}   
+.\end{equation}
+Eq.\ref{eq:4-17}can be rewritten as
+\begin{equation}
+  \label{eq:4-62}
+\begin{aligned}
+  \phi^{+\mu}  = \sum_\sigma(2\pi)^{-\frac{3}{2}}\int d^{3}p\, u^{\mu}(\bm{p},\sigma) a(\bm{p},\sigma) e^{ip\cdot x},\\
+  \phi^{-\mu}  = \sum_\sigma(2\pi)^{-\frac{3}{2}}\int d^{3}p\, v^{\mu}(\bm{p},\sigma) a^\dagger(\bm{p},\sigma) e^{-ip\cdot x},\\
+\end{aligned}
+\end{equation}
+Eqs.\ref{eq:4-21} and eq.\ref{eq:4-22}can be rewritten as 
+\begin{align}
+  \label{eq:4-63}
+  u^\mu(\bm{p},\sigma) = \sqrt{\frac{m}{p^0}}L(p)^{\mu}{}_{\nu}u^\nu (0,\sigma)\\
+  \label{eq:4-64}
+  v^{\mu}(\bm{p},\sigma) = \sqrt{\frac{m}{p^0}} L(P)^{\mu}{}_{\nu} v^\nu(0,\sigma)  
+.\end{align}
+where $\mu,\nu = 0,1,2,3$,respectively, and are field index. Also, the coefficient functions at zero momentum are subject to the condition of eqs.\ref{eq:4-23} and \ref{eq:4-24}.
+Here we let $D_{\overline{\sigma}\sigma}^{(j)} = \exp(iJ\theta)_{\overline{\sigma}\sigma}^{(j)}$ and $D(R) = \exp(i\mathscr{J}\theta)$, so
+\begin{align}
+  \label{eq:4-65}
+  \sum_{\overline{\sigma}} u^\mu(0,\overline{\sigma})J^{(j)}_{\overline{\sigma}\sigma} = \mathscr{J}^{\mu}{}_{\nu}u^\nu(0,\sigma)  \\
+  \label{eq:4-66}
+  -\sum_{\overline{\sigma}} v^\mu(0,\overline{\sigma})J^{(j)*}_{\overline{\sigma}\sigma} = \mathscr{J}^{\mu}{}_{\nu}v^\nu(0,\sigma)
+.\end{align}
+Let us give the rotation generators $\mathscr{J}^{\mu}{}_{\nu} $ in the four-vector represention 
+\begin{equation}
+\begin{aligned}
+  (\mathscr{J}_k)^{0}{}_{0} = (\mathscr{J}_k)^{0}{}_{i} = (\mathscr{J}_k)^{i}{}_{0} = 0\\
+  (\mathscr{J}_k)^{i}{}_{j} =- i\epsilon_{ijk} \equiv -i \epsilon_k{}^i{}_j
+.\end{aligned}
+\end{equation}
+And the square of $\mathscr{J}$ can be given
+\begin{equation}
+  (\mathscr{J}^2)^{0}{}_{0} = (\mathscr{J}^2)^{0}{}_{i} = (\mathscr{J}^2)^{i}{}_{0} = 0\\
+.\end{equation}
+\begin{equation}
+\begin{aligned}
+  (\mathscr{J}^2)^{i}{}_{j} &= (\mathscr{J}_k\mathscr{J}^k)^{i}{}_{j} = (\mathscr{J}_k)^{i}{}_{m}(\mathscr{J}^k)^{m}{}_{j}    \\
+                            &= - \epsilon_k{}^{i}{}_{m} \epsilon^{km}{}_{j}  \\
+                            &= \epsilon^{km}{}_{i} \epsilon_{km}{}^{j}  \\
+                            &= (-1)^0 (3-1)!(1)! \delta^{i}{}_{j} = 2 \delta^{i}{}_{j}  
+.\end{aligned}
+\end{equation}
+Do an operator at both sides of eq.\ref{eq:4-65}, 
+\begin{equation}
+\begin{aligned}
+  &\mathscr{J}^{\mu}{}_{\alpha} \sum_{\overline{\sigma}} u^\alpha(0,\overline{\sigma})J^{(j)}_{\overline{\sigma}\sigma} =\mathscr{J}^{\mu}{}_{\alpha}  \mathscr{J}^{\alpha}{}_{\nu}u^\nu(0,\sigma)  \\
+  \Rightarrow  &\sum_{\overline{\sigma}} \mathscr{J}^{\mu}{}_{\alpha}u^\alpha(0,\overline{\sigma})J^{(j)}_{\overline{\sigma}\sigma} =(\mathscr{J}^2)^{\mu}{}_{\nu} u^\nu(0,\sigma)  \\
+  \Rightarrow & \sum_{\overline{\sigma}} \sum_{{\sigma}\sigma'} u^\mu(0,\sigma') J_{\sigma' \overline{\sigma}}^{(j)}J_{\overline{\sigma}\sigma}^{(j)} = (\mathscr{J}^2)^{\mu}{}_{\nu}u^\nu(0,\sigma) \\
+  \Rightarrow & \sum_{{\sigma}\sigma'} u^\mu(0,\sigma') (J^{(j)})^2_{\sigma'\sigma} = (\mathscr{J}^2)^{\mu}{}_{\nu}u^\nu(0,\sigma)
+.\end{aligned}
+\end{equation}
+The same progress for  \ref{eq:4-66}, we can get
+\begin{equation}
+  \sum_{{\sigma}\sigma'} v^\mu(0,\sigma') (J^{(j)*})^2_{\sigma'\sigma} = (\mathscr{J}^2)^{\mu}{}_{\nu}v^\nu(0,\sigma)
+.\end{equation}
+For generator $(J^{(j)})^2$, we have
+ \begin{equation}
+ J^2 = J_+J_- + J_z^2 - J_z
+.\end{equation}
+we can get $(J^{(j)})^2_{\sigma'\sigma} = j(j+1) \delta_{\sigma'\sigma}$. To ensure eqs.\ref{eq:4-65} and \ref{eq:4-66}, we have two choices.
+\begin{enumerate}
+  \item  $j = 0\; \& \; u^0(0,\sigma) \neq 0, u^i(0,\sigma) = 0\; \& \; v^0(0,\sigma) \neq 0, v^i(0,\sigma) = 0$
+  \item  $j = 1\; \& \; u^0(0,\sigma) = 0, u^i(0,\sigma) \neq  0\; \& \; v^0(0,\sigma) = 0, v^i(0,\sigma) \neq 0$
+\end{enumerate}
+\begin{center}
+  \color{red} Spin Zero
+\end{center}
+By an appropriate choose of normalization of the fields, we can take he
+only non-vanishing component of $u^\mu(0)$ and $v^\mu(0)$ to have the conventional
+values: 
+\begin{equation}
+\begin{aligned}
+  u^0(0) &= i(\frac{m}{2})^{\frac{1}{2}}\\
+  v^0(0) &= -i(\frac{m}{2})^{\frac{1}{2}}
+.\end{aligned}
+\end{equation}
+Then 
+\begin{equation}
+\begin{aligned}
+  u^\mu(\bm{p}) &= \sqrt{\frac{m}{p^0}} L(p)^{\mu}{}_{\nu} u^\nu(0) \\
+                       &= \sqrt{\frac{m}{p^0}} L(p)^{\mu}{}_{0} u^0(0) \\
+                       &= \sqrt{\frac{m}{p^0}}L(p)^{\mu}{}_{0}  i (\frac{m}{2})^{\frac{1}{2}} \\
+                       &= i\sqrt{\frac{1}{2p^0}} L(p)^{\mu}{}_{0} m\\
+                       &= i\sqrt{\frac{1}{2p^0}} p^{\mu} = ip^\mu (2p^0)^{\frac{1}{2}} 
+.\end{aligned}
+\end{equation}
+and
+\begin{equation}
+  v^\mu(\bm{p}) = -ip^\mu(2p^0)^{\frac{1}{2}}
+.\end{equation}
+Comparing with eq.\ref{eq:4-34} and \ref{eq:4-35}, we can say the vector annihilation and creation are the 
+derivatives of the scalar annihilation and creation fields $\phi^\pm$ for a spinless particle
+ \begin{equation}
+   \phi^{+\mu}(x) = \partial^\mu \phi^+(x) \quad \phi^{-\mu}(x) = \partial^\mu \phi^-(x)
+.\end{equation}
+Hence we need not explore this case any further here.
+
+\begin{center}
+  \color{red} Spin one
+\end{center}
+For the second case, we find that the in the 3-direction. By a suitable normlization of the fields, we can value $u^\mu(0,0) = v^\mu(0,0)$ as 
+ \begin{equation}
+   \label{eq:4-77}
+   u^\mu(0,0) = v^\mu(0,0) = (2m)^{-\frac{1}{2}}\begin{bmatrix} 0\\0\\0\\1\\ \end{bmatrix}  
+.\end{equation}
+The reason is eq.\ref{eq:4-65}, $J$ is the spin j-represention of  $\mathscr{J}$. $\mathscr{J}$ is the fundmential represention of SO(3), which is isomorphic to SU(2).
+For  $J_3 and \mathscr{J}_3$.
+\begin{equation}
+  \begin{aligned}
+    &\sum_{\overline{\sigma}} u^\mu(0,\overline{\sigma})(J_3)^{(j)}_{\overline{\sigma}\sigma} =(\mathscr{J}_3)^{\mu}{}_{\nu} u^\nu(0,\sigma)\\
+    \Rightarrow & \sum_{\overline{\sigma}}u^\mu(0,\overline{\sigma})(J_3)^{(j)}_{\overline{\sigma}0} = -i \epsilon_3{}^{\mu}{}_{\nu} u^\nu(0,0)
+  \end{aligned}
+.\end{equation}
+Actually,$(J_3)_{\overline{\sigma}0}$ is an operator to act on the states with spin 0. So we can get 
+\begin{equation}
+  -i \epsilon_3{}^{\mu}{}_{\nu} u^\nu(0,0) = 0
+.\end{equation}
+We only can let $u^3 \neq 0$. Next, let us use some mathematical construction
+\begin{equation}
+  \begin{aligned}
+&  \sum_{\overline{\sigma}} u^\mu(0,\overline{\sigma})(J_1\pm iJ_2)^{(j)}_{\overline{\sigma}\sigma} = (\mathscr{J}_1 \pm i \mathscr{J}_2)^{\mu}{}_{\nu}u^\nu(0,\sigma) \\
+ \Rightarrow & \sum_{\overline{\sigma}} u^\mu(0,\overline{\sigma})(\sqrt{j(j+1)- \sigma(\sigma\pm 1)})\delta_{\overline{\sigma},\sigma \pm 1} = (\mathscr{J}_1 \pm i \mathscr{J}_2)^{\mu}{}_{\nu}u^\nu(0,\sigma) \\
+  \end{aligned}
+.\end{equation}
+Let $j=1,\sigma = 0$, we get
+\begin{equation}
+  \sum_{\overline{\sigma}} u^\mu(0,\overline{\sigma})\sqrt{2} \delta_{\overline{\sigma},\pm 1} = (\mathscr{J}_1 \pm i \mathscr{J}_2)^{\mu}{}_{\nu}u^\nu(0,0) 
+.\end{equation}
+So
+\begin{equation}
+  u^\mu(0,\pm 1) = 2^{-\frac{1}{2}}  (\mathscr{J}_1 \pm i \mathscr{J}_2)^{\mu}{}_{\nu}u^\nu(0,0) 
+.\end{equation}
+To make the progress more clearly, we will compute by using the matrix languange
+ \begin{equation}
+   \mathscr{J}_1 \pm i \mathscr{J}_2 = \begin{bmatrix} 0&0&0&0\\ 0&0&0&0\\0&0&0&-i\\ 0&0&i&0 \end{bmatrix}  \pm i\begin{bmatrix} 0&0&0&0\\ 0&0&0&+i\\0&0&0&0\\ 0&-i&0&0 \end{bmatrix}  = \begin{bmatrix} 0&0&0&0\\ 0&0&0&\mp1\\ 0&0&0&-i\\ 0&\pm 1&i&0 \end{bmatrix} 
+.\end{equation}
+Using eq.\ref{eq:4-77}, 
+\begin{equation}
+  u^\mu(0,+1) = -(4m)^{-\frac{1}{2}} \begin{bmatrix} 0\\1\\i\\0 \end{bmatrix} \quad u^\mu(0,-1) = (4m)^{-\frac{1}{2}}\begin{bmatrix} 0\\ 1 \\ -i \\0\end{bmatrix} 
+.\end{equation}
+Because of eq.\ref{eq:4-66}, we can understand the difference is just a $-$, so
+\begin{equation}
+  v^\mu(0,-1) = (4m)^{-\frac{1}{2}} \begin{bmatrix} 0\\1\\i\\0 \end{bmatrix} \quad v^\mu(0,+1) = -(4m)^{-\frac{1}{2}}\begin{bmatrix} 0\\ 1 \\ -i \\0\end{bmatrix} 
+.\end{equation}
+Using eqs.\ref{eq:4-63} and \ref{eq:4-64}
+\begin{equation}
+\begin{aligned}
+  u^\mu(\bm{p},\sigma) =v^{\mu*}(\bm{p},\sigma)=  (2p^0)^{-\frac{1}{2}}e^\mu(\bm{p},\sigma)
+.\end{aligned}
+\end{equation}
+where
+\begin{equation}
+  \label{eq:4-87}
+ e^\mu(\bm{p},\sigma) \equiv L^{\mu}{}_{\nu}(p)e^\nu(0,\sigma)  
+.\end{equation}
+with
+\begin{equation}
+  \label{eq:4-88}
+  e^\mu(0,0) = \begin{bmatrix} 0\\0\\0\\1 \end{bmatrix}  \quad
+  e^\mu(0,+1) =-2^{-\frac{1}{2}} \begin{bmatrix} 0\\1\\i\\0 \end{bmatrix} \quad 
+  e^\mu(0,-1) = 2^{-\frac{1}{2}}\begin{bmatrix} 0\\1\\-i\\0 \end{bmatrix}  
+.\end{equation}
+We have derived the coeffcients,then the annihilation and creation vector fields eqs.\ref{eq:4-62} here are 
+\begin{equation}
+  \label{eq:4-89}
+  \phi^{+\mu}(x) = \sum_{\sigma}(2\pi)^{-\frac{3}{2}} \int d^3p (2p^0)^{-\frac{1}{2}}e^\mu(\bm{p},\sigma) a(\bm{p},\sigma)e^{ip\cdot x}
+.\end{equation}
+\begin{equation}
+  \phi^{-\mu}(x)= \sum_\sigma(2\pi)^{-\frac{3}{2}} \int d^3p (2p^0)^{-\frac{1}{2}} e^{\mu *}(\bm{p},\sigma) a^\dagger(\bm{p},\sigma) e^{-ip\cdot x}
+.\end{equation}
+We write $\phi^{-\mu}(x)$ as the row vector,then we can get
+\begin{equation}
+  \phi^{-\mu}(x)= \sum_\sigma(2\pi)^{-\frac{3}{2}} \int d^3p (2p^0)^{-\frac{1}{2}} e^{\mu \dagger}(\bm{p,\sigma}) a^\dagger(\bm{p},\sigma) e^{-ip\cdot x}
+.\end{equation}
+and 
+\begin{equation}
+  \phi^{+\mu} = (\phi^{-\mu})^\dagger 
+.\end{equation}
+
+Next, we should consider the commute or anticommute relation for all x and y. For $\phi^{+\mu}(x)$ and  $\phi^{+\nu}(y)$ they are, where we didn't show more detial.
+But for $\phi^{+\mu}(x)$ and  $\phi^{-\nu}(y)$, let us compute
+\begin{equation}
+  \label{eq:4-93}
+\begin{aligned}
+  &[\phi^{+\mu}(x),\phi^{-\nu}(y)]_\mp\\ =& [\sum_{\sigma}(2\pi)^{-\frac{3}{2}} \int d^3p (2p^0)^{-\frac{1}{2}}e^\mu(\bm{p},\sigma) a(\bm{p},\sigma)e^{ip\cdot x},\sum_{\sigma'}(2\pi)^{-\frac{3}{2}} \int d^3p' (2p'^0)^{-\frac{1}{2}} e^{\nu *}(\bm{p}',\sigma') a^\dagger(\bm{p}',\sigma') e^{-ip'\cdot y}]\\
+  =& \sum_{\sigma}(2\pi)^{-\frac{3}{2}} \int d^3p (2p^0)^{-\frac{1}{2}}e^\mu(\bm{p},\sigma) e^{ip\cdot x}\sum_{\sigma'}(2\pi)^{-\frac{3}{2}} \int d^3p' (2p'^0)^{-\frac{1}{2}} e^{\nu *}(\bm{p}',\sigma')  e^{-ip'\cdot x} \delta(\bm{p}-\bm{p'})e^{ip\cdot (x-y)}\\
+  =& \sum_\sigma \int d^3p \frac{1}{2p^0(2\pi)^3}e^{ip(x-y)} e^\mu(\bm{p},\sigma) e^{\nu*}(\bm{p},\sigma)\\
+  =& \int d^3p \frac{1}{2p^0(2\pi)^3}e^{ip(x-y)} \Pi^{\mu\nu}(\bm{p})
+.\end{aligned}
+\end{equation}
+where 
+\begin{equation}
+  \Pi^{\mu\nu}(\bm{p}) = \sum_{\sigma}e^\mu(\bm{p},\sigma) e^{\nu*}(\bm{p},\sigma) 
+.\end{equation}
+Select the rest vector as the standard momentum , which $k^\mu = (m,0,0,0)^T $, we can compute  $\Pi(0)$ from eq.\ref{eq:4-88}
+\begin{equation}
+  \Pi^{\mu\nu}(0) = \eta^{\mu\nu} + \frac{k^\mu k^\nu}{m^2} 
+.\end{equation}
+and from \ref{eq:4-87}
+\begin{equation}
+  \begin{aligned}
+  \Pi^{\mu\nu}(\bm{p}) &= \sum_{\sigma} L(p)^{\mu}{}_{\rho} e^{\rho(0,\sigma)} L^*(p)^{\nu}{}_{\omega}e^{\omega*}(0,\sigma) \\ 
+                       &= L(p)^{\mu}{}_{\rho} L^*(p)^{\nu}{}_{\omega} \Pi^{\rho \omega}(0)\\
+                       &= L(p)^{\mu}{}_{\rho}  \Pi^{\rho\omega}(0)L^\dagger(p)_{\omega}{}^{\nu} \\
+                       &= L(p)^{\mu}{}_{\rho} (\eta^{\rho\omega} + \frac{k^\rho k^\omega}{m^2})  L^\dagger(p)_{\omega}{}^{\nu} \\
+                       &= \eta^{\mu\nu} + \frac{p^\mu p^\nu}{m^2}
+\end{aligned}
+.\end{equation}
+Do a trick, rewriting \ref{eq:4-93} with using eq.\ref{eq:4-38} as 
+\begin{equation}
+  [\phi^{+\mu}(x),\phi^{-\nu}(y)]_\mp = (\eta^{\mu\nu} - \partial^\mu\partial\nu)G_{+}(x-y)
+.\end{equation}
+Here $\partial$ just to get  $p^\mu$, we here choose the symmetry choice through intuition. We know $G_+(x-y)$ does not vanish for x-y space-like. This lead us to
+ \begin{equation}
+   v^\mu(x) \equiv \kappa \phi^{+\mu}(x) + \lambda \phi^{-\mu}(x) 
+.\end{equation}
+for x-y spacelike
+\begin{equation}
+\begin{aligned}
+  \relax
+  [v^\mu(x),v^\nu(y)]_\mp &= [\kappa \phi^{+\mu}(x) + \lambda \phi^{-\mu}(x),\kappa \phi^{+\nu}(y) + \lambda \phi^{-\nu}(y)]_{\mp}\\
+                          &= \kappa \lambda \left( [\phi^{+\nu}(x), \phi^{-\mu}(y)]_{\mp} + [\phi^{-\mu}(x),\phi^{\nu}(y)]_{\mp}\right) \\
+                          &= \kappa\lambda [1\mp 1](\eta^{\mu\nu}-\frac{\partial^\mu \partial^\nu}{m^2})G_+(x-y)
+.\end{aligned}
+\end{equation}
+and 
+\begin{equation}
+\begin{aligned}
+  \relax
+  [v^\mu(x),v^{\nu\dagger}(y)]_\mp &= [\kappa \phi^{+\mu}(x) + \lambda \phi^{-\mu}(x),\kappa^*\phi^{-\nu}(y) + \lambda^* \phi^{+\nu}(y) ]_\mp \\
+                                   &= (\kappa^2 \mp \lambda^{2})(\eta^{\mu\nu} - \frac{\partial^\mu \partial^\nu}{m^2}) G_+(x-y)
+.\end{aligned}
+\end{equation}
+In order for both to vanish for space-like x-y, it is necessary taht the spin one particle be bosons and $|\kappa| = |\lambda|$. By a suitable
+choice of phase, we can let  $\kappa = \lambda$, and can be dropped by redfining the normlization.
+ \begin{equation}
+   v^\mu(x) = \phi^{+\mu}(x) + \phi^{+\mu\dagger}(x)
+.\end{equation}
+If the particle carry a quantum number at least. The same problem we have met at the causal scalar fields. We use two fields to construct the vector fields 
+\begin{equation}
+  v^\mu(x) = \phi^{+\mu}(x) + \phi^{+c\mu\dagger}(x) 
+.\end{equation}
+in more detail
+\begin{equation}
+   v^{\mu}(x)=  (2 \pi)^{-3 / 2} \sum_{\sigma} \int \frac{d^{3} p}{\sqrt{2 p^{0}}} \left(e^{\mu}(\mathbf{p}, \sigma) a(\mathbf{p}, \sigma) e^{i p \cdot x}+e^{\mu^{*}}(\mathbf{p}, \sigma) a^{c \dagger}(\mathbf{p}, \sigma) e^{-i p \cdot x}\right)
+.\end{equation}
+where the superscript c indicates operators that create the antiparticle that is charge-conjugate to the particle annihilated by $\phi^{+\mu}(x)$. 
+This is a complex causal field. When we set $a^c(\bm{p}) = a(\bm{p})$, the field describe spin one, purely neutral particle. In other case, the particle carry the quantum numbers, and 
+\begin{equation}
+  [v^\mu(x),v^{\nu\dagger}(y)] = \left[ \eta^{\mu\nu} - \frac{\partial^\mu \partial^\nu}{m^2} \right]  G(x-y)
+.\end{equation}
+where 
+\begin{equation}
+  G(x) = G_+(x) - G_+(-x)
+.\end{equation}
+
+We have constructed the real and complex fields for a massive, spin one particle. There are other things need to be shown.
+First, the four-momentum is on-shell, which is $p^2 = -m^2$ for the metric of  $\text{diag}(-1,+1,+1,+1)$.  We can ask \ref{eq:4-89} satisfy Klein-Gordon equation
+\begin{equation}
+   (\Box - m^2)\phi^\mu(x) = 0 
+.\end{equation}
+In addition,
+\begin{equation}
+\begin{aligned}
+  e^\mu(\bm{p},\sigma)p_\mu &= L^{\mu}{}_{\nu}(\bm{p})e^\nu(0,\sigma)p_\mu  \\
+                            & = -\frac{p^\mu k_\nu}{m^2} e^\nu(0,\sigma)\\
+                            & = -\frac{p^\mu}{m^2} k_\nu e^\nu(0,\sigma)\\
+                            & = -\frac{p^\mu}{m^2} \cdot 0 = 0 
+.\end{aligned}
+\end{equation}
+which equvalent form is 
+\begin{equation}
+  \partial_\mu v^\mu(x) = 0
+.\end{equation}
+
+Next, let us consider the case when the mass go to zero. The intercation density is a Lorentz-scalar, we can write as $\mathscr{H} = J_\mu v^\mu$, where $J_\mu$ is an arbitary four-vector current. 
+\begin{equation}
+\begin{aligned}
+\bra{f} J_\mu \phi^\mu \ket{i} = <J_\mu> e^\mu(p,\sigma)
+.\end{aligned}
+\end{equation}
+\begin{equation}
+  \sum_\sigma |<J_\mu> e^\mu(\bm{p,\sigma}^*)|^2 = <J_\mu> <J_\nu>^* \Pi^{\mu\nu}(\bm{p})
+.\end{equation}
+When $m\to 0$, this cause a blow up. The only way is let $<J_\mu> p^\mu \Rightarrow J_\mu p^\mu = 0$, which is  $\partial_\mu p^\mu = 0$.
+
+To evaluate the effect of space inversion, we need a formula for $e^\mu(-\bm{p},\sigma)$. Using $L^{\mu}{}_{\nu}(-\bm{p}) = \mathscr{P}^{\mu}{}_{\rho}L^{\rho}{}_{\tau}(\bm{p})\mathscr{P}^{\tau}{}_{\nu} $,
+\begin{equation}
+  \begin{aligned}
+    e(-\bm{p},\sigma) &= L^{\mu}{}_{\nu}(-\bm{p}) e^\nu(\bm{p},\sigma)  \\
+                      &= -\mathscr{P}^{\mu}{}_{\rho}L^{\rho}{}_{\tau}(\bm{p})\mathscr{P}^{\tau}{}_{\nu} e^\nu(0,\sigma)\\
+                      &= -\mathscr{P}^{\mu}{}_{\nu} e^\nu(\bm{p},\sigma) 
+.\end{aligned}
+\end{equation}
+Alao, to evaluate the effect of time-reversal we need a formula of $(-1)^{1+\sigma} e^{\mu*}(-\bm{p},-\sigma)$. you can check $(-1)^{1+\sigma}\times \allowbreak e^{\mu*}(0,-\sigma) = -e^\mu(0,\sigma)$ holds for the formula \ref{eq:4-87}. And 
+\begin{equation}
+  \begin{aligned}
+    (-1)^{1+\sigma} e^{\mu*}(-\bm{p},-\sigma) &= -(-1)^{1+\sigma} \mathscr{P}^{\mu}{}_{\nu}  e^{\nu*}(\bm{p},-\sigma) \\
+                                              &= -\mathscr{P}^{\mu}{}_{\nu} L(p)^{\nu}{}_{\rho}(- e^\mu(0,\sigma))\\
+                                              & = \mathscr{P}^{\mu}{}_{\nu} e^\nu(0,\sigma)
+  \end{aligned}
+.\end{equation}
+Using the two equations, we can give the inversion transformation properties
+\begin{equation}
+\begin{aligned}
+ &P v^\mu(x) P^{-1} = -\eta^*\mathscr{P}^{\mu}{}_{\nu} v^\nu(\mathscr{P}x)\\
+ &C v^\mu(x) C^{-1} = \xi^* v^{\mu\dagger}(x)\\
+ &T v^\mu(x) T^{-1} = \zeta^* \mathscr{P}^{\mu}{}_{\nu} v^\nu(-\mathscr{P}x) 
+.\end{aligned}
+\end{equation}
+\section{The Dirac Formalism}
+By a represention of the homogenous Lorentz group, the matrices 
+\begin{equation}
+ D(\overline{\Lambda})D(\Lambda) = D(\overline{\Lambda}\Lambda) 
+.\end{equation}
+For the Unitary operators $U(\Lambda)$, we can study the properties of these matrices by considering the infinitesimal case, where
+ \begin{equation}
+ \Lambda^{\mu}{}_{\nu} = \delta^{\mu}{}_{\nu} + \omega^{\mu}{}_{\nu}    
+.\end{equation}
+and $\omega_{\mu\nu} = - \omega_{\nu\mu}$ for unitary. Then
+ \begin{equation}
+   D(\Lambda) = 1 + \frac{i}{2} \omega_{\mu\nu} \mathscr{J}^{\mu\nu}
+.\end{equation}
+We can say $\mathscr{J}^{\mu\nu} = -\mathscr{J}^{\nu\mu}$ because of $\omega_{\mu\nu} = -\omega_{\nu\mu}$. The commutation relations will be given, and more detial can be found at the book of Yu.
+\begin{equation}
+  i[\mathscr{J}^{\mu\nu},\mathscr{J}^{\rho\sigma}] = \eta^{\nu\rho} \mathscr{J}^{\mu\sigma} - \eta^{\mu\rho} \mathscr{J}^{\nu\sigma} - \eta^{\sigma\mu}\mathscr{J}^{\rho\nu} + \eta^{\sigma\nu}\mathscr{J}^{\rho\mu}
+.\end{equation}
+To find such set a set of matrices, suppose we first construct matrices $\gamma^\mu$ that satisfy the anticommutation relations
+ \begin{equation}
+   \label{eq:4-118}
+   \{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}
+.\end{equation}
+and tentatively define 
+\begin{equation}
+  \label{eq:4-119}
+  \mathscr{J}^{\mu\nu} = -\frac{i}{4}[\gamma^\mu,\gamma^\nu]
+.\end{equation}
+Then
+\begin{equation}
+\begin{aligned}
+  \relax
+  [\mathscr{J}^{\mu\nu},\gamma^\rho] &= [-\frac{i}{4}[\gamma^\mu,\gamma^\nu], \gamma^\rho] \\
+                                     &= -\frac{i}{4} [\gamma^\mu \gamma^\nu - \gamma^\nu \gamma^\mu,\gamma^\rho]\\
+                                     &= -\frac{i}{4}(\gamma^\mu\gamma^\nu\gamma^\rho - \gamma^\nu\gamma^\mu \gamma^\rho - \gamma^\rho \gamma^\mu\gamma^\nu + \gamma^\rho \gamma^\nu \gamma^\mu)\\
+                                     &= -\frac{i}{4}(\gamma^\mu\gamma^\nu\gamma^\rho - \gamma^\nu\gamma^\mu \gamma^\rho -  (2\eta^{\rho\mu}-\gamma^\mu\gamma^\rho)\gamma^\nu + (2\eta^{\rho\nu} - \gamma^\nu \gamma^\rho) \gamma^\mu)\\
+                                     &= -\frac{i}{4}(\gamma^\mu\gamma^\nu\gamma^\rho - \gamma^\nu\gamma^\mu \gamma^\rho -  2\eta^{\rho\mu}\gamma^\nu + \gamma^\mu\gamma^\rho\gamma^\nu + 2\eta^{\rho\nu}\gamma^\mu - \gamma^\nu \gamma^\rho \gamma^\mu)\\
+                                     &= -\frac{i}{4}(2\gamma^\mu \eta^{\rho\nu} - 2\gamma^\nu \eta^{\rho\mu} - 2\eta^{\rho\mu}\gamma^\nu + 2 \eta^{\rho\nu}\gamma^\mu)\\
+                                     &= i(\gamma^\nu\eta^{\mu\rho}-\gamma^\mu\eta^{\nu\rho})
+.\end{aligned}
+\end{equation}
+We can check the define does satisfy the commutation-relation.
+\begin{equation}
+\begin{aligned}
+  i[\mathscr{J}^{\mu\nu},\mathscr{J}^{\rho\sigma}] &= i[\mathscr{J}^{\mu\nu}, -\frac{i}{4}[\gamma^\mu,\gamma^\nu]] = \frac{1}{4}\left[[\mathscr{J}^{\mu\nu},\gamma^\rho \gamma^\sigma] - [\mathscr{J}^{\mu\nu}, \gamma^\sigma\gamma^\rho]\right]\\
+                                                   &= \frac{1}{4}\left(\gamma^\rho [\mathscr{J}^{\mu\nu},\gamma^\sigma] + [\mathscr{J}^{\mu\nu},\gamma^\rho]\gamma^\sigma - \gamma^\sigma[\mathscr{J}^{\mu\nu},\gamma^\rho] - [\mathscr{J}^{\mu\nu},\gamma^\sigma]\gamma^\rho \right) \\
+                                                   &= \frac{i}{4}\left(\gamma^\rho(\gamma^\nu\eta^{\mu\sigma} - \gamma^\mu \eta^{\nu\sigma}) + (\gamma^\nu\eta^{\mu\rho}- \gamma^\mu \eta^{\nu\rho})\gamma^\sigma - \gamma^\sigma (\gamma^\nu \eta^{\mu\rho} - \gamma^\mu \eta^{\nu\rho}) - (\gamma^\nu \eta^{\mu\sigma} - \gamma^\mu \eta^{\nu\sigma})\gamma^\rho\right)\\
+                                                   &= \frac{i}{4}\left(\gamma^\rho \gamma^\nu \eta^{\mu\sigma} - \gamma^\rho \gamma^\mu \eta^{\nu\sigma} + \gamma^\nu  \gamma^\sigma\eta^{\mu\rho} - \gamma^\mu\gamma^\sigma \eta^{\nu\rho} - \gamma^\sigma \gamma^\nu \eta^{\mu\rho} + \gamma^\sigma \gamma^\mu \eta^{\nu\rho} - \gamma^\nu  \gamma^\rho\eta^{\mu\sigma} + \gamma^\mu \gamma^\rho\eta^{\nu\sigma} \right) \\
+                                                   &= \frac{i}{4}([\gamma^\rho,\gamma^\nu]\eta^{\mu\sigma} + [\gamma^\mu,\gamma^\rho]\eta^{\nu\sigma} + [\gamma^\nu,\gamma^\sigma]\eta^{\mu\rho} + [\gamma^\sigma,\gamma^\mu]\eta^{\nu\rho})\\
+                                                   &= -\frac{i}{4}(\eta^{\nu\rho} [\gamma^\mu,\gamma^\sigma] - \eta^{\mu\rho} [\gamma^\nu,\gamma^\sigma] - \eta^{\sigma\mu}[\gamma^\rho,\gamma^\nu] + \eta^{\sigma\nu}[\gamma^\rho,\gamma^\mu])\\
+                                                   &= \eta^{\nu\rho} \mathscr{J}^{\mu\sigma} - \eta^{\mu\rho} \mathscr{J}^{\nu\sigma} - \eta^{\sigma\mu}\mathscr{J}^{\rho\nu} + \eta^{\sigma\nu}\mathscr{J}^{\rho\mu}
+.\end{aligned}
+\end{equation}
+There are lots of choices for $\gamma^\mu$, the best choice is the irrducible choice. 
+
+Any set of martices satisfying a relation like eq.\ref{eq:4-118}is called a \emph{Clifford algebra}.The superscript of $\gamma^\rho$ can be seen as a Lorenntz index. So  $\gamma^\rho$ is a Lorentz vector. 
+ \begin{equation}
+ D(\Lambda) \gamma^\rho D^{-1}(\Lambda) = \Lambda^{\rho}{}_{\sigma} \gamma^\sigma  
+.\end{equation}
+and $\mathscr{J}^{\rho\sigma}$ is an antisymmetric tensor and satisfy
+\begin{equation}
+  D(\Lambda) \mathscr{J}^{\mu\nu} D^{-1}(\Lambda) = \Lambda^{\mu}{}_{\rho} \Lambda^{\nu}{}_{\sigma} \mathscr{J}^{\rho\sigma}  
+.\end{equation}
+The matrices $\gamma^\mu$ can be used  to construct other totally antisymmetric tensors 
+ \begin{align}
+   \mathscr{A}^{\rho\sigma\tau} &\equiv \gamma^{[\rho}\gamma^\sigma \gamma^{\tau]}\\
+   \mathscr{P}^{\rho\sigma\tau\eta}&\equiv \gamma^{[\rho}\gamma^\sigma \gamma^\tau \gamma^{\eta]}
+.\end{align}
+  We couldn't do it any more, because $\gamma^\mu = 0,1,2,3$. This formalism automically contains a parity transformation, conventionally take as 
+   \begin{equation}
+   \beta \equiv i \gamma^0 
+  .\end{equation}
+  From \ref{eq:4-118}, we can get 
+  \begin{equation}
+  \begin{aligned}
+    2\gamma^0\gamma^0 = -2 \Rightarrow \beta\beta = 1 \Rightarrow \beta = \beta^{-1}
+  .\end{aligned}
+  \end{equation}
+  Applied to the Dirac matrices, this gives 
+  \begin{equation}
+  \begin{aligned}
+   &\beta\gamma^0\beta^{-1} = - \gamma^0 \gamma^0 \gamma^0 = \gamma^0  \\
+   &\beta \gamma^i \beta^{-1} = - \gamma^0 \gamma^i \gamma^0 = \gamma^i \gamma^0 \gamma^0 = -\gamma^i
+  .\end{aligned}
+  \end{equation}
+  The same
+similarity transformation, applied to any product of y-matrices, then yields just a plus or minus sign, according to whether the product contains an
+even or an odd number of ys with space-like indices, respectively. 
+
+For four space time dimensions, we have $\gamma^\rho,\mathscr{J}^{\rho\sigma}, \mathscr{A}^{\rho\sigma\tau},\mathscr{P}^{\rho\sigma\tau\eta}$. Each of these 
+tensors transorms differently under Lorentz transformations, so they are linear independent. We have 16 independent components. The matrices have at least 4 rows and columns. 
+We shall take the $\gamma^\mu$ to be  $4\times 4$ matrices. One very convenient choice is
+\begin{equation}
+  \gamma^0 = -i \begin{bmatrix} 0&1\\ 1&0 \end{bmatrix}, \quad
+  \bm{\gamma} =  -i \begin{bmatrix} 0& \bm{\sigma}\\ -\bm{\sigma}&0 \end{bmatrix}  \\
+.\end{equation}
+For the different metrics, we have different definination. But the algebra property didn't change. Here $1$ is the unit  $2\times 2$ matrix, and the components of  $\sigma$ are the usual Pauli matrices.We have
+\begin{equation}
+\begin{aligned}
+  \{ \sigma_i, \sigma_j\} &= 2 \delta_{ij} I \\
+  [\sigma_i,\sigma_j] &= 2i \epsilon_{ijk} \sigma^k
+.\end{aligned}
+\end{equation}
+We can easily caculate the Lorentz group generators by using \ref{eq:4-119}:
+\begin{equation}
+\begin{aligned}
+  \mathscr{J}^{ij} &= \frac{-i}{4}[\gamma^i,\gamma^j] = \frac{-i}{4}(\gamma^i \gamma^j - \gamma^j \gamma^i)\\
+                   &= \frac{i}{4}\left( \begin{bmatrix} -\sigma^i\sigma^j & 0 \\ 0 & -\sigma^j \sigma^i \end{bmatrix} - \begin{bmatrix}-\sigma^j \sigma^i &0\\0& - \sigma^i \sigma^j   \end{bmatrix} \right)
+.\end{aligned}
+\end{equation}
+\end{document}
