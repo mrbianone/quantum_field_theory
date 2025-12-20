@@ -778,7 +778,7 @@ To answer this question, we first examine the commutation relations of the infin
  \begin{equation}
   \phi(T,1) = \phi(1,\overline{T}) = 0
 .\end{equation}
-%TODO remember to add this
+% TODO:remember to add this
 {\color{red}Temporarily omitted}
 \chapter{Scattering Theory}
 \section{"In" and "Out" States}
@@ -1850,7 +1850,7 @@ Now suppose that the same is true for all matrix elements of $\mathscr{O}$ betwe
 an appropriate choice of the corresponding coefficients $C_{NM}$. Let us evaluate
 \begin{equation}
 \begin{aligned}
-  (\phi_{q_1'\cdots q_L'},\mathscr{O}\phi_{q_1\cdots q_K}) &= L!K! C_{LK}(q_1'\cdots q_L'q_1\cdots q_K ) + \text{other terms}\\
+  (\phi_{q_1'\cdots q_L'},\mathscr{O}\phi_{q_1\cdots q_K}) &= L!K! C_{LK}(q_1'\cdots q_L'q_1\cdots q_K ) + \text{other terms}j
 .\end{aligned}
 \end{equation}
 where other terms involving with $N<L,M\le K$ or  $N\le L,M<K$.  $C_{NM}$ have already been given. We can give $C_{LK}$ what we need.
@@ -2707,6 +2707,7 @@ There are lots of choices for $\gamma^\mu$, the best choice is the irrducible ch
 
 Any set of martices satisfying a relation like eq.\ref{eq:4-118}is called a \emph{Clifford algebra}.The superscript of $\gamma^\rho$ can be seen as a Lorenntz index. So  $\gamma^\rho$ is a Lorentz vector. 
  \begin{equation}
+   \label{eq:4-4-9}
  D(\Lambda) \gamma^\rho D^{-1}(\Lambda) = \Lambda^{\rho}{}_{\sigma} \gamma^\sigma  
 .\end{equation}
 and $\mathscr{J}^{\rho\sigma}$ is an antisymmetric tensor and satisfy
@@ -2715,11 +2716,14 @@ and $\mathscr{J}^{\rho\sigma}$ is an antisymmetric tensor and satisfy
 .\end{equation}
 The matrices $\gamma^\mu$ can be used  to construct other totally antisymmetric tensors 
  \begin{align}
+   \label{eq:4-124}
    \mathscr{A}^{\rho\sigma\tau} &\equiv \gamma^{[\rho}\gamma^\sigma \gamma^{\tau]}\\
+   \label{eq:4-125}
    \mathscr{P}^{\rho\sigma\tau\eta}&\equiv \gamma^{[\rho}\gamma^\sigma \gamma^\tau \gamma^{\eta]}
 .\end{align}
   We couldn't do it any more, because $\gamma^\mu = 0,1,2,3$. This formalism automically contains a parity transformation, conventionally take as 
    \begin{equation}
+     \label{eq:4-126}
    \beta \equiv i \gamma^0 
   .\end{equation}
   From \ref{eq:4-118}, we can get 
@@ -2743,6 +2747,7 @@ For four space time dimensions, we have $\gamma^\rho,\mathscr{J}^{\rho\sigma}, \
 tensors transorms differently under Lorentz transformations, so they are linear independent. We have 16 independent components. The matrices have at least 4 rows and columns. 
 We shall take the $\gamma^\mu$ to be  $4\times 4$ matrices. One very convenient choice is
 \begin{equation}
+  \label{eq:4-129}
   \gamma^0 = -i \begin{bmatrix} 0&1\\ 1&0 \end{bmatrix}, \quad
   \bm{\gamma} =  -i \begin{bmatrix} 0& \bm{\sigma}\\ -\bm{\sigma}&0 \end{bmatrix}  \\
 .\end{equation}
@@ -2755,9 +2760,552 @@ For the different metrics, we have different definination. But the algebra prope
 \end{equation}
 We can easily caculate the Lorentz group generators by using \ref{eq:4-119}:
 \begin{equation}
+  \label{eq:4-131}
 \begin{aligned}
   \mathscr{J}^{ij} &= \frac{-i}{4}[\gamma^i,\gamma^j] = \frac{-i}{4}(\gamma^i \gamma^j - \gamma^j \gamma^i)\\
-                   &= \frac{i}{4}\left( \begin{bmatrix} -\sigma^i\sigma^j & 0 \\ 0 & -\sigma^j \sigma^i \end{bmatrix} - \begin{bmatrix}-\sigma^j \sigma^i &0\\0& - \sigma^i \sigma^j   \end{bmatrix} \right)
+                   &= \frac{i}{4}\left( \begin{bmatrix} -\sigma^i\sigma^j & 0 \\ 0 & -\sigma^i \sigma^j \end{bmatrix} - \begin{bmatrix}-\sigma^j \sigma^i &0\\0& - \sigma^j \sigma^i   \end{bmatrix} \right)\\
+                   &= \frac{i}{4} \begin{bmatrix} [\sigma^j,\sigma^i]&0\\  0 & [\sigma^j,\sigma^i]\end{bmatrix} \\
+                   &= \frac{i}{4} \begin{bmatrix}- 2i \epsilon_{ijk}\sigma^k&0 \\ 0 & -2 i \epsilon_{ijk} \sigma^k\end{bmatrix} \\
+                   &= \frac{1}{2}\epsilon_{ijk}\begin{bmatrix}\sigma^k&0 \\ 0 &  \sigma^k\end{bmatrix} 
 .\end{aligned}
 \end{equation}
+and for the $\mathscr{J}^{i0}$, we have
+\begin{equation}
+\begin{aligned}
+  \mathscr{J}^{i 0} &= - \frac{i}{4}[\gamma^i,\gamma^0] = -\frac{i}{4}(\gamma^i \gamma^0 - \gamma^0 \gamma^i)\\
+                    &= \frac{i}{4} \left( \begin{bmatrix} \sigma^i&0\\0&-\sigma^i \end{bmatrix} - \begin{bmatrix} -\sigma^i & 0\\ 0 & \sigma^i \end{bmatrix}   \right) \\
+                    &= \frac{i}{2} \begin{bmatrix} \sigma^i & 0 \\ 0 & -\sigma^i \end{bmatrix} 
+.\end{aligned}
+\end{equation}
+Note that they are all block-diagnoal, which means the Dirac matrices provide a reducible representation of the proper orthochronous Lorentz group.
+
+We would like to define a define a matrix $\gamma^5$
+ \begin{equation}
+   \gamma^5\equiv  \gamma_5 \equiv -i \gamma^0 \gamma^1 \gamma^2 \gamma^3 = i \epsilon_{0123}\gamma^0\gamma^1\gamma^2\gamma^3 = \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \gamma^\nu
+.\end{equation}
+where $\epsilon_{0123} = -1, \epsilon^{0123} = +1$,So 
+\begin{equation}
+\begin{aligned}
+  \epsilon^{\rho\sigma\tau\eta} \gamma^5 &= \epsilon^{\rho \sigma \tau \eta}  \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \gamma^\nu\\
+                                         &= \frac{i}{4!} (-1)^1 (4-0)! 0! \delta^{[\rho}{}_{\alpha}\delta^{\sigma}{}_{\beta}\delta^{\tau}{}_{\mu}\delta^{\eta]}{}_{\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \gamma^\nu \\
+                                         &= -i \gamma^{[\rho} \gamma^\sigma \gamma^\tau \gamma^{\eta]}
+.\end{aligned}
+\end{equation}
+Then, \ref{eq:4-125} can be rewritten as
+\begin{equation}
+  \mathscr{P}^{\rho\sigma\tau\eta} = i \epsilon^{\rho\sigma\tau\eta}\gamma^5 
+.\end{equation}
+Let us compute the transformation of $\gamma^5$, The useful equation is $\{\gamma^\mu,\gamma^5\} = 0$
+ \begin{equation}
+\begin{aligned}
+  \relax
+  [\mathscr{J}^{\mu\nu}, \gamma^5] &= [-\frac{i}{4}[\gamma^\mu,\gamma^\nu],\gamma^5] \\
+                                   &= -\frac{i}{4}[\gamma^\mu \gamma^\nu - \gamma^\nu \gamma^\mu,\gamma^5]\\
+                                   &= -\frac{i}{4}\left( [\gamma^\mu \gamma^\nu,\gamma^5] - [\gamma^\nu\gamma^\mu,\gamma^5]\right) = -\frac{i}{4}(0 - 0) = 0
+.\end{aligned}
+\end{equation}
+and
+\begin{equation}
+ \beta \gamma^5 \beta^{-1} = \gamma^0 \gamma^0 \gamma^5 = -\gamma^5
+.\end{equation}
+The result is $\gamma^5$ is a pseudoscalar. Same way,
+ \begin{equation}
+\begin{aligned}
+  \gamma^5 \gamma_\nu &= \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \gamma^\nu \gamma_\nu = \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \left( \frac{1}{2}\eta_{\nu\eta}(\gamma^\mu\gamma^\eta + \gamma^\eta \gamma^\mu) \right) \\ 
+                      &= \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu (\eta_{\nu\eta}\eta^{\nu\eta})\\
+                      &= \frac{i}{4!} \epsilon_{\alpha\beta\mu\nu} \gamma^\alpha \gamma^\beta \gamma^\mu \times 4
+.\end{aligned} 
+\end{equation} 
+So 
+\begin{equation}
+\begin{aligned}
+  \varepsilon^{\rho\sigma\tau\eta}\gamma^5 \gamma_\eta &= \frac{i}{3!}\varepsilon^{\rho\sigma\tau\eta}  \varepsilon_{\alpha\beta\mu\eta} \gamma^\alpha \gamma^\beta \gamma^\mu\\
+                                                       &= \frac{i}{3!} (-1)^1 (4-1)! 1! \delta^{[\rho}{}_{\alpha} \delta^{\sigma}{}_{\beta}\delta^{\tau]}{}_{\mu}\gamma^\alpha \gamma^\beta \gamma^\mu\\
+                                                       &= -i \gamma^{[\alpha}\gamma^\beta \gamma^{\mu]}
+.\end{aligned}
+\end{equation}
+Using  \ref{eq:4-124} , we get
+\begin{equation}
+  \mathscr{A}^{\rho\sigma\tau} = i\varepsilon^{\rho\sigma\tau\eta}\gamma^5 \gamma_\eta
+.\end{equation}
+For, $\gamma^5$ we have
+ \begin{equation}
+   (\gamma^5)^2 = - \gamma^0 \gamma^1 \gamma^2 \gamma^3 (-1)^6 \gamma^3 \gamma^2 \gamma^1 \gamma^0 = (-1)^10 = 1
+.\end{equation}
+and 
+\begin{equation}
+  \{\gamma^5,\gamma^\mu\} = -i(\gamma^0 \gamma^1 \gamma^2 \gamma^3 \gamma^\mu  + (-1)^3 \gamma^0 \gamma^1 \gamma^2 \gamma^3  \gamma^\mu) = 0
+.\end{equation}
+The notation $\gamma^5$ is particularly appropriate, because  $\gamma^0,\gamma^1,\gamma^2,\gamma^3,\gamma^5$ provide a Clifford algebra in five spacetime diensions.
+For the particular $4 \times 4$ representation \ref{eq:4-129}, we can get
+\begin{equation}
+\begin{aligned}
+  \gamma^5 = -i \gamma^0 \gamma^1 \gamma^2 \gamma^3 = \begin{bmatrix} 1 & 0 \\ 0 & -1  \end{bmatrix} 
+.\end{aligned}
+\end{equation}
+The representation here is not Herminitian matrices. $\mathscr{J}^{i0}$ is anti-Hermitian. Such reality conditions can conveniently be written in a manifestly Lorentz--invariant fashion by the matrix which define by \ref{eq:4-126}, and takes the form 
+\begin{equation}
+  \beta = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}  
+.\end{equation}
+In this selection, we ask the follows to ensure $\gamma^{0\dagger} \gamma^0 = 1$
+\begin{equation}
+\begin{aligned}
+  \gamma^{0\dagger} = - \gamma^0\\
+  \gamma^{i\dagger} = \gamma^i
+.\end{aligned}
+\end{equation}
+Inspection of \ref{eq:4-129} shows that
+\begin{equation}
+\begin{aligned}
+  \beta \gamma^{\mu \dagger} \beta^{-1}=\beta \gamma^{\mu \dagger} \beta = - \gamma^\mu
+.\end{aligned}
+\end{equation}
+And it follows that
+\begin{equation}
+  \label{eq:4-147}
+ \beta \mathscr{J}^{\rho\sigma\dagger} \beta^{-1}= \beta \mathscr{J}^{\rho\sigma\dagger} \beta =\frac{i}{4} \beta [\gamma^{\sigma\dagger},\gamma^{\rho\dagger}]\beta = \frac{i}{4} [\gamma^\sigma,\gamma^\rho] = -\frac{i}{4} [\gamma^\rho,\gamma^\sigma] = \mathscr{J}^{\rho\sigma}
+.\end{equation}
+Using $D(\Lambda) = \exp(i \omega_{\rho\sigma} \mathscr{J}^{\rho\sigma})$ and \ref{eq:4-147} , we can get
+\begin{equation}
+  \label{eq:4-148}
+ \beta D(\lambda)^\dagger \beta^{-1}  = \beta D(\lambda)^\dagger \beta =  D(\Lambda)^{-1}
+.\end{equation}
+ Then let us see the property of $\gamma_5$
+  \begin{equation}
+ \begin{aligned}
+  \beta \gamma_5^\dagger \beta^{-1} = \beta \gamma_5 \beta =  i\gamma^0 \gamma^0 \gamma^1 \gamma^2 \gamma^3 \gamma^0 = i\gamma^0 \gamma^1 \gamma^2 \gamma^3 = -\gamma_5
+ .\end{aligned}
+ \end{equation}
+ Then it follows that
+ \begin{equation}
+  \beta(\gamma_5 \gamma_\mu)^\dagger \beta^{-1} = \beta(\gamma_5 \gamma_\mu)^\dagger \beta = \gamma_\mu \gamma_5 = -\gamma_5 \gamma_\mu
+ .\end{equation}
+
+ Let me give the $\sigma$-matrix
+  \begin{equation}
+   \sigma_1 = \begin{bmatrix} 0&1\\ 1&0 \end{bmatrix}\quad
+   \sigma_2 = \begin{bmatrix} 0& -i \\ i & 0 \end{bmatrix} \quad
+   \sigma_3 = \begin{bmatrix} 1&0\\ 0& -1 \end{bmatrix} 
+ \end{equation}
+ We can find
+ \begin{equation}
+  \gamma_\mu^T = 
+  \begin{cases}
+   +\gamma_\mu\quad \mu = 0,2\\ 
+   -\gamma_\mu\quad \mu = 1,3\\ 
+  \end{cases}
+ .\end{equation}
+ Define $\mathscr{C} \equiv \gamma_2 \beta$, let us compute
+ \begin{equation}
+  -\mathscr{C}\gamma_\mu \mathscr{C}^{-1} = - \gamma_2 \beta \gamma_\mu \beta^{-1} \gamma_2^{-1} = \gamma_2 \gamma_\mu^\dagger \gamma_2^{-1} =
+  \begin{cases}
+   +\gamma_\mu\quad \mu = 0,2\\ 
+   -\gamma_\mu\quad \mu = 1,3\\ 
+  \end{cases} = \gamma_\mu^T
+ .\end{equation}
+It follows immediately that
+\begin{equation}
+\begin{aligned}
+  \mathscr{J}^{T}_{\mu\nu} &= -\mathscr{C}\mathscr{J}_{\mu\nu}\mathscr{C}^{-1}\\ 
+  \gamma_5^T &= + \mathscr{C} \gamma_5 \mathscr{C}^{-1}\\
+  (\gamma_5 \gamma_\mu)^T &= \mathscr{C}\gamma_\mu \gamma_5 \mathscr{C}^{-1}
+.\end{aligned}
+\end{equation}
+The follows are the previous results:
+\begin{equation}
+\begin{aligned}
+  \gamma^\mu &=-\beta \gamma^{\mu \dagger} \beta^{-1}=-\beta \gamma^{\mu \dagger} \beta \\
+  \mathscr{J}^{\rho\sigma} &= \beta \mathscr{J}^{\rho\sigma \dagger}\beta \\
+  \gamma_5 &= - \beta \gamma_5 \beta
+.\end{aligned}
+\end{equation}
+Using them, we can get
+\begin{equation}
+  \label{eq:4-4-43}
+\begin{aligned}
+  \gamma_\mu^* &= \beta \mathscr{C} \gamma_\mu \mathscr{C}^{-1} \beta\\
+  \mathscr{J}_{\mu\nu}^* &= -\beta \mathscr{C} \mathscr{J}_{\mu\nu} \mathscr{C}^{-1} \beta\\
+  \gamma_5^* &= -\beta \mathscr{C} \gamma_5 \mathscr{C}^{-1} \beta\\
+  (\gamma_5\gamma_\mu)^* &= -\beta \mathscr{C} \gamma_5 \gamma_\mu \mathscr{C}^{-1} \beta
+.\end{aligned}
+\end{equation}
+
+\section{Causal Dirac Fields}
+We now want to construct particle annihilation and antiparticle creation fields that transform under the Dirac representation of Lorentz group.
+Let us call back \ref{eq:4-17}
+\begin{align}
+  \psi^+_\ell(x) &= (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3 p u_\ell(\bm{p},\sigma)e^{ip\cdot x} a(\bm{p},\sigma)\\
+  \psi_\ell^{-c}(x) &= (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3 p v_\ell(\bm{p},\sigma) e^{-ip\cdot  x} a^{c^\dagger}(\bm{p},\sigma)
+.\end{align}
+Using \ref{eq:4-131}, we can give the transformation to the coeffcients
+\begin{align}
+  \sum_{\overline{\sigma}} u_{\overline{m}\pm}(0,\overline{\sigma})  J^{(j)}_{\overline{\sigma}\sigma} &= \sum_m \frac{1}{2} \sigma_{\overline{m}m} u_{m\pm}(0,\sigma)\\
+  -\sum_{\overline{_\sigma}} v_{\overline{m}_\pm}(0,\overline{\sigma}) J_{\overline{\sigma}\sigma}^{(j*)} &= \sum_m \frac{1}{2} \sigma_{\overline{m}m}v_{m\pm}(0,\sigma)
+.\end{align}
+We are here dropping the species the species label n, and replacing the four-component index $\ell$ with a pair of indices. And the $-$ is because  $D(R)$ is act on
+the state in different ways.
+
+In other words, if we regard  $u_{m\pm}(0,\sigma)$ and  $v_{m\pm}(0,\sigma)$ as the $m,\sigma$ elements of matrices  $U_\pm$ and  $V_\pm$,  we have in matrix notation
+ \begin{equation}
+   \label{eq:4-161}
+   U_\pm J^{(j)} = \frac{1}{2} \sigma U_\pm 
+.\end{equation}
+and 
+\begin{equation}
+   \label{eq:4-162}
+  -V_\pm J^{(j)*} = \frac{1}{2} \sigma V_{\pm} 
+.\end{equation}
+$J$ and  $\sigma$ all provide irreducible representations of the Lie algebra of the rotation group. The Schur's lemma tells us to make sure  $U$ and  $V$ don't vanish,  $J^{j},-J^{j*}$ must be
+the same as  $\frac{1}{2}\sigma$ up to a similarity transformation.  So we have
+\begin{equation}
+   \label{eq:4-163}
+  J^{j} = J^{\frac{1}{2}} = \frac{1}{2} \sigma 
+.\end{equation}
+and 
+ \begin{equation}
+   \label{eq:4-164}
+   -J^{\frac{1}{2}*} = - (\frac{1}{2}\sigma)^* = - \frac{1}{2} \sigma^* = \frac{1}{2} \sigma_2 \sigma \sigma_2 
+.\end{equation}
+Combine \ref{eq:4-161} and \ref{eq:4-163},  \ref{eq:4-162} and \ref{eq:4-164}respectively, we can get $U_\pm$ and  $V_{\pm} \sigma_2$ must commute with  $\sigma$, and 
+hence must be proportial to the unit matrix:
+ \begin{align}
+   &U_\pm = c_\pm \mathbb{I} \Rightarrow = u_{m,\pm}(0,\sigma) = c_\pm \delta_{m\sigma}\\
+   &V_\pm \sigma_2 =  -i d_\pm \mathbb{I} \Rightarrow V_{\pm} =-i d_\pm \sigma_2 \Rightarrow v_{m,\pm}  = -id_{\pm} (\sigma_2)_{m\sigma}
+.\end{align}
+Here $-i d_\pm$ is just to make sure the coeffcient are real. In the matrix formula
+\begin{equation}
+  u(0,\frac{1}{2}) = \begin{bmatrix} c_+ \\  0 \\ c_- \\ 0 \end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = \begin{bmatrix} 0 \\ c_+ \\ 0 \\ c_-\end{bmatrix} \quad
+  v(0,\frac{1}{2}) = \begin{bmatrix} 0 \\ d_+ \\ 0 \\ d_-\end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = -\begin{bmatrix} d_+ \\  0 \\ d_- \\ 0 \end{bmatrix} 
+.\end{equation}
+and the spinors at finite momentum are
+\begin{align}
+ \label{eq:4-168} 
+  u(\bm{p},\sigma)  = \sqrt{\frac{m}{p^0}} D(L(p)) u(0,\sigma) \quad
+ v(\bm{p},\sigma) = \sqrt{\frac{m}{p^0}} D(L(p)) v(0,\sigma) 
+.\end{align}
+The let us see the relation of $c$ and  $d$. We recall that under a space inversion, the particle annihilation
+and antiparticle creation operators undergo the transformations:
+\begin{align}
+  Pa(\bm{p},\sigma) P^{-1} &= \eta^* a(-\bm{p,\sigma})\\
+  Pa^{c\dagger}(p,\sigma)P^{-1} &= \eta^c a^{c\dagger}(-\bm{p},\sigma)
+.\end{align}
+and so 
+\begin{align}
+  P\psi^+_\ell(x)P^{-1} &= \eta^* (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3 p u_\ell(-\bm{p},\sigma)e^{ip\cdot \mathscr{P}x} a(\bm{p},\sigma)\\
+  P\psi^{-c}_\ell(x)P^{-1} &= \eta^c (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3 p v_\ell(-\bm{p},\sigma)e^{-ip\cdot \mathscr{P}x} a^{c\dagger}(\bm{p},\sigma)
+.\end{align}
+Another, \ref{eq:4-147} can show the space-inversion, which can be shown in a word that
+\begin{equation}
+\begin{aligned}
+ u(-\bm{p},\sigma) &= \sqrt{\frac{m}{p^0}} \beta D(L(\bm{p})) \beta u(0,\sigma)  \\
+ v(-\bm{p},\sigma)  &= \sqrt{\frac{m}{p^0}} \beta D(L(\bm{p})) \beta v(0,\sigma) 
+.\end{aligned}
+\end{equation}
+In order that the parity operator should transform the annihilation and creation fields at the point $x$ into something proportional to these fields
+at  $\mathscr{P}x$, it is that $\beta u(0,\sigma)$ and  $\beta v(0,\sigma)$ be proportional to  $u(0,\sigma)$ and  $v(0,\sigma)$, respectively:
+{\color{red}
+ \begin{equation}
+   \label{eq:4-174}
+ \beta u(0,\sigma) = b_\mu u(0,\sigma), \quad \beta v(0,\sigma) = b_v v(0,\sigma)
+.\end{equation}
+}
+where $b_\mu$ and  $b_\nu$ are sign factors,  $b_\mu^2 = b_\nu^2 = 1$. In this case, the fields have the simple space-inversion properties:
+\begin{align}
+  \label{eq:4-5-19}
+  P \psi^+(x) P^{-1} &= \eta^* b_\mu \beta \psi^+(\mathscr{P}x),\\
+  \label{eq:4-5-20}
+  P \psi^{-c}(x) P^{-1} &= \eta^c b_\nu \beta \psi^{-c}(\mathscr{P}x),
+.\end{align}
+We need to adjust the coeffcients to satisfy \ref{eq:4-174}, the zero momentum have the form
+\begin{equation}
+  u(0,\frac{1}{2}) = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\  0 \\ b_u \\ 0 \end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = \frac{1}{\sqrt{2}} \begin{bmatrix} 0 \\ 1 \\ 0 \\ b_u \end{bmatrix} \quad
+  v(0,\frac{1}{2}) = \frac{1}{\sqrt{2}} \begin{bmatrix} 0 \\ 1 \\ 0 \\ b_v\end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = -\frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\  0 \\ b_v \\ 0 \end{bmatrix} 
+.\end{equation}
+Then, we can combine the annihilation and creation fields in a linear combination
+\begin{equation}
+  \psi(x) = \kappa \psi^+(x) + \lambda \psi^{-c}(x)
+.\end{equation}
+that commutes or anticommutes with itself and its adjoint at space-like separations. 
+\begin{equation}
+\begin{aligned}
+  \relax 
+   [\psi(x),\psi^\dagger(y)]_\mp &= [\kappa \psi^+(x) + \lambda \psi^{-c}(y),(\kappa \psi^+(x) + \lambda \psi^{-c}(y))^\dagger]\\
+                                                       &=(2\pi)^{-3} \int d^3p \left(|\kappa|^2 N(\bm{p}) e^{ip\cdot (x-y)} \mp |\lambda^2 M(\bm{p}) e^{-ip\cdot (x-y)} \right)
+.\end{aligned}
+\end{equation}
+where 
+\begin{align}
+  N(p) \equiv \sum_{\sigma} u(\bm{p},\sigma) u^\dagger (\bm{p},\sigma)\\
+  M(p) \equiv \sum_{\sigma} v(\bm{p},\sigma) v^\dagger (\bm{p},\sigma)
+.\end{align}
+We caculate the zero-momentum
+\begin{equation}
+\begin{aligned}
+  N(0) = \sum_\sigma u_(0,\sigma) u^\dagger(0,\sigma) 
+.\end{aligned}
+\end{equation}
+Notice that
+\begin{equation}
+  \beta N(0) = \sum_\sigma \beta u(0,\sigma) u^\dagger(0,\sigma) = b_\mu N(0) \Rightarrow (\beta - b_\mu \mathbb{I}) N(0) = 0
+.\end{equation}
+Then 
+\begin{equation}
+\begin{aligned}
+  0 = b_u \cdot 0 = (b_u \beta - \mathbb{I}) N(0)
+.\end{aligned}
+\end{equation}
+To give the non-trival $N$, we can give $b_u \beta - \mathbb{I}$ and $N(0)$ are orthorgnal. And
+\begin{equation}
+  (b_u \beta - \mathbb{I})(b_u \beta + \mathbb{I}) = (b_u \beta \beta)^2 - b_u \beta + b_u \beta - 1 = 0
+.\end{equation}
+So 
+\begin{equation}
+  N(0) \propto c (b_u \beta + \mathbb{I}) 
+.\end{equation}
+To find $c$, we can compute the trace
+ \begin{align}
+   \text{Tr}(\sum_\sigma u(0,\sigma),u^\dagger(0,\sigma)) = 2
+.\end{align}
+\begin{align}
+  \text{Tr}(b_u \beta + \mathbb{I}) = 4
+.\end{align}
+So $c = \frac{1}{2}$
+And the same progress for M, we have
+\begin{equation}
+ N(0) = \frac{1+ b_u \beta}{2}, \quad M(0) = \frac{1 + b_v\beta}{2} 
+.\end{equation}
+Using eq.\ref{eq:4-168} we have then
+\begin{align}
+ N(\bm{p}) = \frac{m}{2p^0} D(L(p)) (1+b_u \beta) D^\dagger(L(p))\\
+ M(\bm{p}) = \frac{m}{2p^0} D(L(p)) (1+b_v \beta) D^\dagger(L(p))
+.\end{align}
+The pseudounitarity condition \ref{eq:4-148} yields
+\begin{align}
+  \label{eq:4-5-36}
+  D(L(p)) \beta D^\dagger(L(p)) &= \beta  \\
+  D(L(p)) D^\dagger(L(p)) &= D(L(p)) \beta D^{-1}(L(p))\beta
+.\end{align}
+Because \ref{eq:4-4-9}, we have
+\begin{equation}
+\begin{aligned}
+  \label{eq:4-5-38}
+ D(L(p)) \beta D^\dagger(L(p)) = i L(p)^{0}{}_{\mu} \gamma^\mu = -i \frac{p_\mu \gamma^\mu}{m}
+.\end{aligned}
+\end{equation}
+Putting all them together, we get
+\begin{align}
+ N(\bm{p}) = \frac{1}{2p^0} (-ip^\mu \gamma_\mu + b_\mu m)\beta\\
+ M(\bm{p}) = \frac{1}{2p^0}[-ip^\mu\gamma_\mu + b_\nu m]\beta
+.\end{align}
+Finally, we can give
+\begin{equation}
+  [\psi(x),\psi^\dagger(y)]_\mp = |\kappa|^2[-\gamma^\mu \partial_\mu + b_u m] \beta G_+(x-y) \mp |\lambda|^2 [-\gamma^\mu \partial_\mu + b_v m]\beta G_+(y-x)
+.\end{equation}
+We Knew that for x — y space-like $G_+(x-y)$ is an even function of $x-y$ and, of course, this implies that its first derivatives are odd functions of $x-y$
+Hence, in order that both the derivative and the non-derivative terms in the commutator or anticommutator should vanish at space-like separations, it is necessary and sufficient that
+\begin{equation}
+ |\kappa|^2 = \mp |\lambda|^2 
+.\end{equation}
+and 
+\begin{equation}
+ |\kappa|^2b_u = \pm |\lambda|^2 b_v
+.\end{equation}
+The only choose is $|\kappa|^2 = |\lambda|^2$, because they all are positive. And then we can get  positive. And then we can get $b_u = -b_v$. If we replace $\psi$ with  $\gamma_5 \psi$, the sign of both
+ $b_u$ and  $b_v$ were changed. So we can let
+ \begin{equation}
+   \label{eq:4-5-44}
+   \kappa = \lambda = 1,\quad b_u = -b_v = 1
+ .\end{equation}
+For future use, we record here that the Dirac field is now
+\begin{equation}
+  \label{eq:4-5-45}
+  \psi_\ell(x) = (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3p\left( u_\ell(\bm{p},\sigma)e^{i p\cdot x}a(\bm{p},\sigma) + v_\ell(\bm{p},\sigma) e^{-ip\cdot x} a^{c \dagger}(\bm{p},\sigma) \right) 
+.\end{equation}
+while the coefficient functions at zero momentum are
+\begin{equation}
+  u(0,\frac{1}{2}) = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\  0 \\ 1 \\ 0 \end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = \frac{1}{\sqrt{2}} \begin{bmatrix} 0 \\ 1 \\ 0 \\ 1 \end{bmatrix} \quad
+  v(0,\frac{1}{2}) = \frac{1}{\sqrt{2}} \begin{bmatrix} 0 \\ 1 \\ 0 \\ -1\end{bmatrix} \quad
+  u(0,-\frac{1}{2}) = \frac{1}{\sqrt{2}} \begin{bmatrix} -1 \\  0 \\ 1 \\ 0 \end{bmatrix} 
+.\end{equation}
+The spin sums are 
+\begin{align}
+ N(\bm{p}) = \frac{1}{2p^0} (-ip^\mu \gamma_\mu + m)\beta\\
+ M(\bm{p}) = \frac{1}{2p^0}[-ip^\mu\gamma_\mu - m]\beta
+.\end{align}
+so the anticommutator is 
+\begin{equation}
+\begin{aligned}
+  \relax
+[\psi(x),\psi^\dagger(y)\}]_+
+&=
+\int \frac{d^3p}{(2\pi)^3}\frac1{2p^0}
+\Big[(-ip^\mu\gamma_\mu + m)\beta\,e^{ip\cdot(x-y)}
++ (-ip^\mu\gamma_\mu - m)\beta\,e^{-ip\cdot(x-y)}\Big]
+\\
+&=
+\int \frac{d^3p}{(2\pi)^3}\frac1{2p^0}
+\Big[(-\gamma^\mu\partial_\mu^x + m)\beta\,e^{ip\cdot(x-y)}
++ (\gamma^\mu\partial_\mu^x - m)\beta\,e^{-ip\cdot(x-y)}\Big]
+\\
+&=
+(-\gamma^\mu\partial_\mu^x + m)\beta
+\int \frac{d^3p}{(2\pi)^3}\frac1{2p^0} e^{ip\cdot(x-y)}
+-
+(-\gamma^\mu\partial_\mu^x + m)\beta
+\int \frac{d^3p}{(2\pi)^3}\frac1{2p^0} e^{-ip\cdot(x-y)}
+\\
+&=
+(-\gamma^\mu\partial_\mu^x + m)\beta\, G_+(x-y)
+-
+(-\gamma^\mu\partial_\mu^x + m)\beta\, G_+(y-x)
+\\
+&=
+(-\gamma^\mu\partial_\mu^x + m)\beta\,\big[ G_+(x-y) - G_+(y-x) \big]
+\\
+&=
+(-\gamma^\mu\partial_\mu^x + m)\beta\,\Delta(x-y).
+\end{aligned}
+\end{equation}
+
+Now, let us return to the requirement that a space inversion the field $\psi(x)$ must transform into something 
+proportional to  $\psi(\mathscr{P}x)$. For this to be possible, the phases in \ref{eq:4-5-19} and \ref{eq:4-5-20} must be equal.
+So 
+\begin{equation}
+ \eta^c = -\eta^* 
+.\end{equation}
+Then the transformation of the causal Dirac field under space inversion as
+\begin{equation}
+ P\psi(x) P^{-1} = \eta^* \beta \psi(\mathscr{P}x)
+.\end{equation}
+
+When we combine \ref{eq:4-174}, \ref{eq:4-5-38} and \ref{eq:4-5-44}, we have
+\begin{equation}
+\begin{aligned}
+  &\beta u(0,\sigma)  = u(0,\sigma)\\
+  \Rightarrow & D(L(p)) \beta D(L(p))^{-1} D(L(p)) = D(L(p)) u(0,\sigma)\\
+  \Rightarrow & -\frac{ip_\mu \gamma^\mu}{m} u(\bm{p},\sigma) = u(\bm{p},\sigma)\\
+  \Rightarrow & = (ip_\mu \gamma^\mu + m)  u(\bm{p},\sigma) = 0
+.\end{aligned}
+\end{equation}
+Same for v, we can get
+\begin{equation}
+\begin{aligned}
+  (-ip_\mu \gamma^\mu + m) v(\bm{p},\sigma) = 0 
+.\end{aligned}
+\end{equation}
+It follows then that the field  \ref{eq:4-5-45} satisfy
+\begin{equation}
+  (\gamma_\mu \partial^\mu + m)\psi(x) = 0
+.\end{equation}
+
+In order to work out the charge-conjugation and time-reversal properties of the Dirac field, we will need expressions for the complex-conjugates
+of the u and v coefficient functions.These functions are real for zero momentum, but to obtain the coefficient functions at finite momentum we
+have to multiply with the complex matrix $D(L(p))$. From \ref{eq:4-4-43}we  see that for general real $\omega_{\mu\nu}$
+ \begin{equation}
+   [\exp(\frac{i}{2}\mathscr{J}^{\mu\nu}\omega_{\mu\nu})]^* = \beta \mathscr{C} \exp(\frac{i}{2}\mathscr{J}^{\mu\nu}\omega_{\mu\nu})\mathscr{C}^{-1} \beta 
+.\end{equation}
+which means
+\begin{equation}
+ D(L(p))^* = \beta \mathscr{C} D(L(p)) \mathscr{C}^{-1} \beta 
+.\end{equation}
+You can check $\mathscr{C}^{-1} \beta u(0,\sigma) = - v(0,\sigma)$ and $\mathscr{C}^{-1} \beta v(0,\sigma)= -u(0,\sigma)$ holds, so
+\begin{equation}
+ u^*(\bm{p},\sigma) = (D(L(p))u(0,\sigma))^* = \beta \mathscr{C} D(L(p)) \mathscr{C}^{-1} \beta u(0,\sigma) = - \beta \mathscr{C} D(L(p)) v(0,\sigma) = - \beta \mathscr{C} v(p,\sigma)\\
+\end{equation}
+and
+\begin{equation}
+ v^*(\bm{p},\sigma) = - \beta \mathscr{C}u(\bm{p},\sigma)
+.\end{equation}
+In order for the field to transform under charge conjugation into another field with which it commutes at space-like separations, it is necessary again that the charge conjugation parities of the particle and antiparticle
+be related by 
+\begin{equation}
+ \zeta^c = \zeta^*
+.\end{equation}
+In this case, the field transforms as  
+\begin{equation}
+  C \psi(x) C^{-1} = -\zeta^* \beta \mathscr{C} \psi^*(x)
+.\end{equation}
+We write a state
+\begin{equation}
+  \Phi \equiv \sum_{\sigma,\sigma'} \int d^3p \int d^3 p' \chi(\bm{p},\sigma;\bm{p}',\sigma') a^\dagger(\bm{p},\sigma) a^{c\dagger}(\bm{p}',\sigma')\Phi_0
+.\end{equation}
+where $\Phi$  is the vaccum state. Under charge-conjugation, this state is transformed into
+ \begin{equation}
+   C \Phi = \zeta \zeta^c \sum_{\sigma,\sigma'} \int d^3p \int d^3p' \chi(\bm{p},\sigma; \bm{p}',\sigma') a^{c\dagger}(\bm{p},\sigma) a^\dagger(\bm{p}',\sigma')\Phi_0
+.\end{equation}
+It is equivalent with
+\begin{equation}
+  C \Phi = - \sum_{\sigma,\sigma'} \int d^3p \int d^3p' \chi(\bm{p}',\sigma'; \bm{p},\sigma) a^{\dagger}(\bm{p},\sigma) a^{c\dagger}(\bm{p}',\sigma')\Phi_0
+.\end{equation}
+That is, the intrinsic charge-conjugation parity of a state consisting of a particle described by a Dirac field and its antiparticle is odd.
+
+Then, we come to time-reversal. Recall the transformation properties of the particle annihilation and antiparticle creation operators given by \ref{eq:3-24}
+\begin{align}
+  T a(\bm{p},\sigma)T^{-1} &= \zeta^*(-1)^{\frac{1}{2}-\sigma} a(-\bm{p},-\sigma),\\
+  T a^{c\dagger}(\bm{p},\sigma)T^{-1} &= \zeta^c(-1)^{\frac{1}{2}-\sigma} a^{c\dagger}(-\bm{p},-\sigma)
+.\end{align}
+Thus
+\begin{equation}
+  T\psi_\ell(x)T^{-1} = (2\pi)^{-\frac{3}{2}} \sum_\sigma \int d^3 p(-1)^{\frac{1}{2}-\sigma} \left( \zeta^* u^*_\ell(\bm{p},\sigma)e^{-ipx}a(-\bm{p},-\sigma) + \zeta^c v^*_\ell(\bm{p},\sigma)e^{ip\cdot x}a^{c\dagger}(-\bm{p},-\sigma) \right) 
+.\end{equation}
+In order to get the $\psi_\ell(x)$, we need some trick which are given. The result is
+\begin{equation}
+  T \psi(x) T^{-1} = -\zeta^* \gamma_5 \mathscr{C} \psi(-\mathscr{P}x)
+.\end{equation}
+More detail can check the book.
+
+The Dirac representation is not unitary, so $\psi^\dagger \psi$ is not a scalar. To deal with this complication it is convenient to define a new sort of adjoint:
+\begin{equation}
+  \overline{\psi} = \psi^\dagger \beta
+.\end{equation}
+Using the \ref{eq:4-5-36} and eq.\ref{eq:4-4}, we see the fermion bilinears constructed woth $\overline{\psi}$ have the Lorentz transformation property
+\begin{equation}
+  U_0(\Lambda) [\overline{\psi}(x) M \psi(x)] U^{-1}_0(\Lambda) = \overline{\psi}(\lambda x) D(\Lambda) M D^{-1}(\Lambda) \psi(\Lambda x)
+.\end{equation}
+Also, under a space inversion 
+\begin{equation}
+ P \overline{\psi}(x) M \psi(x) P^{-1} = \overline{\psi}(\mathscr{P}x)\beta M \beta \psi(\mathscr{P}x)
+.\end{equation}
+Taking the matrix $M$ as $\mathbf{1},\ \gamma^\mu,\ \sigma^{\mu\nu},\ \gamma^5\gamma^\mu,\ \text{or }\gamma^5$ yields a bilinear $\bar{\psi} M \psi$ that transforms as a scalar, vector,
+tensor, axial vector, and pseudoscalar, respectively.
+
+\section{The CPT Theorem}
+% TODO:need to plus
+\section{Massless Particle Fields}
+% TODO:need to plus
+\chapter{The Feynman  Rules} 
+\section{Derivation of the Rules}
+First, let is give the starting point
+\begin{equation}
+  \label{eq:6-1-1}
+\begin{aligned}
+  &S_{\bm{p}_1'\sigma_1'n_1';\bm{p}_2'\sigma_2'n_2';\cdots,\bm{p}_1 \sigma_1 n_1;\bm{p}_2 \sigma_2 n_2;\cdots } \\
+  =& \sum_{N=0}^\infty \frac{(-i)^N}{N!}\int d^4x_1 \cdots d^4x_N \\ &\times\bra{\Phi_0} \cdots a(\bm{p}_2'\sigma_2'n_2')a(\bm{p}_1'\sigma_1 n_1')  T \left\{ \mathscr{H}(x_1) \cdots \mathscr{H}(x_N) \right\} a^\dagger(\bm{p}_1 \sigma_1 n_1) a^\dagger(\bm{p}_2 \sigma_2 n_2)\cdots \ket{\Phi_0}
+.\end{aligned}
+\end{equation}
+Here $\mathscr{H}(x)$ is taken as a polynomial in the fields and their adjoints
+\begin{equation}
+  \mathscr{H}(x) = \sum_i g_i \mathscr{H}_i (x)
+.\end{equation}
+each term $\mathscr{H}_i$ being a product of definite numbers of fields and field adjoints of each type. The field of a particle of species n that transforms under a particular representation of the homogeneous Lorentz group is 
+\begin{equation}
+  \psi_\ell(x)  = \sum_\sigma (2\pi)^{-\frac{3}{2}} \int d^3p \left[ u_\ell (\bm{p,\sigma,n}) a(\bm{p},\sigma,n) e^{ip \cdot x} +  v_\ell(\bm{p},\sigma,n)a^\dagger(\bm{p},\sigma,n^c) e^{-ip\cdot x} \right] 
+.\end{equation}
+Here $n^c$ denotes the antiparticle of tje species n, and  $\exp(\pm i \bm{p}\cdot x)$ is calculatedwith $p^0$ set equal to  $\sqrt{p^2 + m_n^2} $. The index $\ell$ on the field shoulf here be understood to indiciate the particle type and the representation of the Lorentz group 
+by which the field transforms. From  our point f view, the derivative of a field is just another field with different $u_\ell$ and $v_\ell$. 
+We define which species are "particles" and which are "antiparticles," and establish the convention that the field operator itself annihilates particles/creates antiparticles, while its adjoint (Hermitian conjugate) annihilates antiparticles/creates particles. Of course, some particle species like the photon and $\pi^0$ are their own
+antiparticles; for these the field adjoinis are proportional to the fields.
+
+We  now proceed to move all annihilation operators to the right in eq.\ref{eq:6-1-1}, which means repeatedly using commutation or anti-commutation relations:
+\begin{align}
+  a(\bm{p},\sigma, n) a^\dagger(\bm{p}',\sigma',n') &= \pm a^\dagger(\bm{p}',\sigma',n') a(\bm{p},\sigma,n) + \delta^3(\bm{p}'-\bm{p})\delta_{\sigma'\sigma}\delta_{n'n} \\
+  a(\bm{p},\sigma ,n) a(\bm{p}',\sigma',n') &= \pm a(\bm{p}',\sigma',n') a(\bm{p},\sigma,n) \\
+  a^\dagger(\bm{p},\sigma ,n) a^\dagger(\bm{p}',\sigma',n') &= \pm a^\dagger(\bm{p}',\sigma',n') a^\dagger(\bm{p},\sigma,n) 
+.\end{align}
+the $\pm$ sign on the right being $-$ if both particles $n,n'$ are fermions, and $^$ if either or both are bosons. 
 \end{document}
